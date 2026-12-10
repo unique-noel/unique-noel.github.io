@@ -453,6 +453,41 @@ function syncEntrance(){
 }
 syncEntrance();
 $('#entrance').onclick=()=>{closeStudio();replayEntrance()};
+const haloCache=new Map();
+function softLight(x,y,r,color,strength){
+ let lamp=haloCache.get(color);
+ if(!lamp){
+  lamp=document.createElement('canvas');lamp.width=lamp.height=96;
+  const brush=lamp.getContext('2d'),fade=brush.createRadialGradient(48,48,0,48,48,48);
+  fade.addColorStop(0,'#ffffff');fade.addColorStop(.09,color+'cc');
+  fade.addColorStop(.32,color+'42');fade.addColorStop(1,color+'00');
+  brush.fillStyle=fade;brush.fillRect(0,0,96,96);
+  if(haloCache.size>24)haloCache.clear();
+  haloCache.set(color,lamp);
+ }
+ const alpha=ctx.globalAlpha;
+ ctx.globalAlpha=alpha*strength;
+ ctx.drawImage(lamp,x-r,y-r,r*2,r*2);ctx.globalAlpha=alpha;
+}
+function rosePetals(t,progress,tint){
+ const {x,y,R,H}=scene;
+ const drift=1-progress;
+ for(let i=0;i<80;i++){
+  const k=geometry[i][4],a=i*golden+t*(.3+k*.4)+drift*3;
+  const b=(i/80+t*.036)%1;
+  const z=(1+Math.sin(a))*.5;
+  const radius=R*(.35+k*1.2+drift*.9);
+  const px=x+Math.cos(a)*radius,py=y+H*(b*1.22-.09)+Math.sin(a*3)*H*.04;
+  const size=H*(.003+.013*z*z)*(.55+drift*2);
+  const opacity=(.16+.78*drift)*Math.sin(b*Math.PI);
+  if(i%3===0){softLight(px,py,size*4,tint,opacity);continue}
+  ctx.save();ctx.globalAlpha*=opacity;ctx.translate(px,py);ctx.rotate(a+b*3);
+  ctx.scale(size,size*(.08+.5*Math.abs(Math.cos(t*1.4+i))));
+  ctx.beginPath();ctx.moveTo(-1,0);ctx.quadraticCurveTo(.1,-1.5,1,0);
+  ctx.quadraticCurveTo(.25,1,-1,0);ctx.fillStyle=tint;ctx.fill();
+  ctx.fillStyle='#fffaff';ctx.beginPath();ctx.moveTo(-1,0);ctx.quadraticCurveTo(.25,.7,1,0);ctx.fill();ctx.restore();
+ }
+}
 function drawArtTree(t,dot){
  const {x,y,H,R}=scene;
  const style=data.shape;
@@ -507,11 +542,15 @@ function drawArtTree(t,dot){
     sparkle(px,py+length,H*(.006+.004*Math.sin(t*3+i)),'#def8ff');
    }
   }
-  const count=cv.clientWidth<720&&!exportEdge?2200:3900;
+  if(rose){
+   rosePetals(t,progress,tint);
+   softLight(x,y+H*.7,R*1.55,tint,.28*progress);
+  }
+  const count=rose?(cv.clientWidth<720&&!exportEdge?4100:6600):3900;
   for(let i=1;i<=count;i++){
    const b=Math.sqrt(i/count),a=i*golden+angle,depth=Math.sin(a);
    const seed=geometry[i][4],wave=(b*9)%1;
-   const tier=silver||gala?.68+.32*wave:1;
+   const tier=rose?.8+.2*wave:silver||gala?.68+.32*wave:1;
    const r=R*b**.86*tier*(.24+.76*Math.sqrt(seed));
    const targetX=x+Math.cos(a)*r,targetY=y+b*H+depth*r*.14;
    const delay=gala?seed:silver?b:1-b;
@@ -527,6 +566,9 @@ function drawArtTree(t,dot){
    const size=H*(.0008+.0019*flash)*(1+depth*.3);
    ctx.fillStyle=i%6===0?'#fff8eece':ink+(depth<0?'48':'a0');
    ctx.fillRect(px-size,py-size,size*2,size*2);
+   if(rose&&i%13===0){
+    softLight(px,py,H*(.009+.029*flash)*(1+depth*.28),tint,.18+.55*flash);
+   }
    if(i%29===0){
     dot(px,py,size*5,ink+'1b');
     sparkle(px,py,size*(2+flash*3),i%3?'#fffaff':activeScene[2]);
@@ -542,23 +584,18 @@ function drawArtTree(t,dot){
     if(silver?b>progress:b<1-progress)continue;
     const a=b*TAU*(rose?4.6:silver?3.5:7)+angle-t*.16;
     const r=R*b**.86,depth=Math.sin(a);
-    const targetX=x+Math.cos(a)*r,targetY=y+b*H+depth*r*.14;
-   const delay=gala?seed:silver?b:1-b;
-   const u=Math.max(0,Math.min(1,(progress-delay*.63)/.37));
-   const flight=1-u*u*(3-2*u);
-   const spin=a+flight*(rose?8:4);
-   const spread=rose?1.75:gala?.19:1.05;
-   const startY=silver?y+H*(.25+.15*Math.sin(spin)+seed*.08):y+H*(gala?.96:1.03)+Math.sin(spin)*R*.12;
-   const px=targetX+(x+Math.cos(spin)*R*spread*seed-targetX)*flight;
-   const py=targetY+(startY-targetY)*flight-Math.sin(flight*Math.PI)*H*(gala?.7:.13);
+    const scatter=geometry[i][4]-.5;
+    const px=x+Math.cos(a)*r*(rose?.92:1);
+    const py=y+b*H+depth*r*.14+scatter*H*(rose?.012:.002);
+    if(rose&&i%4===0)softLight(px,py,H*.036,tint,depth<0?.028:.14);
     const color=particleColor||data.lamp?lampColor:rose?tint:silver||b<.38?'#b3e5ff':tint;
     const size=H*(rose?.013:.006);
     dot(px,py,size,color+(depth<0?'04':'0c'));
     dot(px,py,size*.17,depth<0?color+'44':'#fff5eecc');
-    if(rose)dot(px,py+(geometry[i][4]-.5)*size*3,size*.2,lampColor+'91');
+    if(rose&&i%7===0)softLight(px,py+scatter*size*4,size*1.6,lampColor,.36);
    }
   }
-  if(progress>.86){
+  if(progress>.86&&!rose){
    const flare=(progress-.86)/.14*(.8+.2*Math.sin(t*3));
    sparkle(x,y,H*.105*flare,'#ffffffba');
    sparkle(x,y,H*.062*flare,'#ffffff');
@@ -620,7 +657,13 @@ targets=[];if(blend>.05){ctx.save();ctx.globalAlpha=blend;
  ctx.save();ctx.globalAlpha=(1-blend)*reveal;ctx.translate(star.x,star.y);ctx.shadowColor=activeScene[2];ctx.shadowBlur=opened?32:17;ctx.fillStyle=activeScene[2];ctx.beginPath();
  if(data.topper==='moon'){ctx.arc(0,0,H*.037,.34*Math.PI,1.65*Math.PI);ctx.quadraticCurveTo(-H*.025,0,H*.037*Math.cos(.34*Math.PI),H*.037*Math.sin(.34*Math.PI))}
  else if(data.topper==='heart'){let r=H*.043;ctx.moveTo(0,r*.8);ctx.bezierCurveTo(-r*1.7,-r*.25,-r*.55,-r*1.35,0,-r*.48);ctx.bezierCurveTo(r*.55,-r*1.35,r*1.7,-r*.25,0,r*.8)}
- else for(let i=0;i<10;i++){let a=i*Math.PI/5-Math.PI/2,r=H*(i%2?.016:.04);ctx.lineTo(r*Math.cos(a),r*Math.sin(a))}ctx.closePath();ctx.fill();ctx.restore();
+ else for(let i=0;i<10;i++){let a=i*Math.PI/5-Math.PI/2,r=H*(i%2?.016:.04);ctx.lineTo(r*Math.cos(a),r*Math.sin(a))}ctx.closePath();
+ if(data.shape==='rose'&&data.topper==='heart'){
+  ctx.strokeStyle=activeScene[2];ctx.lineWidth=H*.006;ctx.stroke();
+  ctx.strokeStyle='#fffaff';ctx.lineWidth=H*.002;ctx.stroke();
+  softLight(0,H*.032,H*.095,activeScene[2],.65);
+ }else ctx.fill();
+ ctx.restore();
 if(ms-lit<1800&&lit){for(let i=0;i<70;i++){let f=(ms-lit)/1800,a=i*golden;dot(x+Math.cos(a)*R*f*1.4,y+H*.45+Math.sin(a)*R*f,2*(1-f),'#ffe3a0')}}requestAnimationFrame(draw)}requestAnimationFrame(draw);
 function choose(kind){placement=kind;document.body.classList.toggle('placing',Boolean(kind));$('#tray').hidden=!kind;document.querySelectorAll('[data-shape]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.shape===kind)))}
 $('#decorate').onclick=()=>{gather();choose('ball');$('#tip').textContent='选一种饰品，再点想挂的位置'};
