@@ -549,18 +549,6 @@ function drawArtTree(t,dot){
 }
 function draw(ms){let w=cv.clientWidth,h=cv.clientHeight,d=exportEdge?exportEdge/Math.max(w,h):Math.min(devicePixelRatio||1,1.5);if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);let mobile=w<=720&&h>w*.76,x=w*(mobile?.5:.695),y=h*(mobile?.34:.20),H=h*(mobile?.43:.57)*(data.shape==="wide"?.85:data.shape==="slim"?1.09:1),R=Math.min(w*(mobile?.34:.205),H*.56)*(data.shape==="wide"?1.24:data.shape==="slim"?.76:1),ice=data.theme==='ice',t=ms/1000;angle+=drag?0:Math.min(ms-last,50)*.00009;blend+=(Number(nebulous)-blend)*(1-Math.exp(-Math.min(80,ms-last)/170));last=ms;scene={x,y,H,R};star={x,y,r:Math.max(21,H*.055)};
 paintedSky(w,h,t);
-const phase=(t%17)/11;
-if(phase<1){
- const sx=w+110-phase*(w+240),sy=h*(mobile?.28:.13)+Math.sin(phase*TAU)*h*.042;
- ctx.save();ctx.translate(sx,sy);ctx.scale(Math.min(1,w/510),Math.min(1,w/510));
- for(let i=1;i<105;i++){
-  const seed=geometry[i][4];
-  dot(i*1.8,Math.sin(i*.05)*7+(seed-.5)*i*.32,1.6*seed,'#ffe4a994');
- }
- ctx.strokeStyle='#ffd488';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(-38,-3);ctx.quadraticCurveTo(-26,7,-12,0);ctx.stroke();
- ctx.font='32px "Apple Color Emoji","Segoe UI Emoji",sans-serif';
- ctx.fillText('🦌',-68,5);ctx.fillText('🛷',-18,10);ctx.font='24px "Apple Color Emoji","Segoe UI Emoji",sans-serif';ctx.fillText('🎅',-10,-3);ctx.restore();
-}
 function dot(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill()}
 for(let i=0,n=data.snowAmt==="0"?0:data.snowAmt==="2"?125:55;i<n;i++){let [a,b,c]=snow[i];dot((a*w+9*Math.sin(t*.25+c*7)),((b*h+t*(2+c*8))%h),.4+c*1.2,'rgba(239,235,211,'+(.22+c*.5)+')')}
 ctx.save();ctx.translate(x,y+H*1.09);ctx.scale(1,.16);
