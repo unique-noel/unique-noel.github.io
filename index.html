@@ -8,8 +8,23 @@ body #concertActions button,body #quest button,body footer button,body #message:
  background:var(--night);color:var(--accent);border-color:var(--accent)
 }
 body.listening .intro,body #message{text-shadow:0 1px 7px var(--night)}
+
+body{color:var(--accent);background:var(--night);accent-color:var(--accent)}
+body :is(#tray,#drawTools,#trialBar,#monitor,dialog,#studio,#magicTools #message:not(:empty)){
+ background:var(--night);color:var(--accent);border-color:var(--edge)
+}
+body :is(#tray,#drawTools,#trialBar,dialog,#studio,#playArea,#swatches) :is(button,input,textarea,select,.upload):not([data-note]):not([type=color]){
+ color:var(--accent);background-color:var(--surface);border-color:var(--edge)
+}
+body :is(#tray,dialog,#studio,#playArea,#swatches) :is(button[aria-pressed=true],button.primary){
+ background:var(--accent);color:var(--night);border-color:var(--accent)
+}
+body :is(dialog,#studio,#tray,#trialBar) :is(small,label,h2,h3,p,legend,output),body #tip,body #poseLabel{color:var(--accent)}
+body :is(input,textarea)::placeholder{color:var(--accent);opacity:.7}
+body #swatches button[aria-pressed=true] i{outline:1px solid var(--night)}
+body #swatches button[data-key=auto]{grid-column:1/-1}
 </style><main><canvas aria-label="可拖动旋转的立体圣诞树"></canvas><header><b>✧ &nbsp; NOËL ATELIER</b><small>圣诞记忆树</small></header><section class="intro"><span class="date">December 25, 2026</span><h1>冬夜来信</h1><div class="en">Letters from Noël</div><p id="gift"></p><div id="quest" role="status"></div><div class="actions"><button id="studioBtn" class="primary">DIY 我的树</button><button id="magic">摘星点灯</button><button id="edit">写贺卡</button><button id="lounge">冬夜游乐屋</button><button id="decorate">挂饰品</button><button hidden id="light">点亮祝福</button></div></section><aside id="magicTools"><button id="cam">开启手势</button><span role="status" id="message"></span></aside><div id="monitor" hidden><video muted playsinline id="handVideo"></video><span id="poseLabel">伸出一只手</span></div><div hidden id="drawTools"><span id="drawHint"></span><div><button id="undoStar">撤一颗</button><button id="saveStars">点亮星座</button><button id="cancelStars">取消</button></div></div><footer><span>拖动旋转 · 轻点放烟花</span><span class="sceneName">❄ &nbsp; 午夜雪夜</span><button id="replay" hidden>再下一场流星雨</button></footer></main>
-<section id="studio" hidden><div class="studioHead"><h2>圣诞树工坊</h2><button id="entrance">重播出场</button><button id="studioClose">完成</button></div><label>整树配色</label><div id="swatches"></div><div class="studioGrid"><label>作品造型<select id="shape"><option value="classic">经典云杉</option><option value="wide">圆润矮松</option><option value="slim">高挑冷杉</option><option value="wreath">冬青花环树</option><option value="dust">银河星尘</option><option value="rose">粉钻心愿</option><option value="silver">极光雪松</option><option value="bloom">樱雪花树</option><option value="dawn">蓝金晨曦</option><option value="gala">红金礼物树</option></select></label><label>树顶<select id="topper"><option value="star">五角星</option><option value="moon">弯月</option><option value="heart">爱心</option></select></label><label>灯串节奏<select id="rhythm"><option value="glint">星光闪烁</option><option value="wave">追光流转</option><option value="steady">常亮</option></select></label><label>夜空<select id="skyStyle"><option value="plain">静夜</option><option value="aurora">极光帷幕</option><option value="lanterns">天灯巡游</option></select></label><label>雪量<select id="snowAmt"><option value="0">晴夜</option><option value="1">细雪</option><option value="2">漫天雪</option></select></label><label>枝叶颜色<input id="leaf" type="color"></label><label>灯光颜色<input id="lamp" type="color"></label></div><div class="studioHead"><button id="draftSave">保存到本机</button><button id="poster">导出 PNG</button><select id="duration" aria-label="视频时长"><option value="20">20 秒</option><option value="30">30 秒</option></select><button id="clip">导出视频</button><button id="toHang">挂饰品</button></div><small id="studioNote" role="status"></small></section><div id="tray" hidden><span id="tip">选一种饰品，再点想挂的位置</span><div id="choices"><button data-shape="ball">● 红球</button><button data-shape="bell">♢ 金铃</button><button data-shape="bow">୨୧ 丝带</button><button data-shape="cane">糖杖</button><button data-shape="crystal">冰晶</button><button id="undoHang">撤一件</button><button id="finish">完成</button></div></div><div id="concertActions" hidden><button id="concertGift" hidden>拆礼物</button><button id="musicDock" hidden>结束聆听</button></div><dialog id="arcade"><div class="studioHead"><h2>冬夜游乐屋</h2><button id="leaveArcade">收起</button></div><div class="modes"><button id="sketch">✧ 画星座</button><button id="album">❖ 挂件收藏册</button><button id="trials">✴ 手势寻宝</button><button id="compose">♫ 八音盒</button><button id="echo">✦ 灯语挑战</button><button id="wrap">✉ 树下礼物</button></div><div id="playArea"></div></dialog><section id="trialBar" hidden><strong id="trialName"></strong><span id="trialHint" role="status"></span><div id="posePad" hidden><button data-pose="open">张掌</button><button data-pose="pinch">捏合</button><button data-pose="fist">握拳</button></div><button id="claim" hidden>选一根树枝挂上</button><button id="quitTrial">收起</button></section><dialog id="present"><small id="giftCounter"></small><h2 id="giftTitle">树下礼物</h2><img id="giftImage" hidden alt="礼盒里的照片"><p id="presentText"></p><button id="nextGift">拆下一份</button> <button id="closePresent">收好</button></dialog><dialog id="editor"><h2>布置我的树</h2><label>送给<input id="who" maxlength="24"></label><label>树下的祝福<textarea id="wish" rows="2" maxlength="100"></textarea></label><label>挂上照片（最多六张）<input id="files" type="file" accept="image/*" multiple></label><p id="status" role="status"></p><button id="done" class="primary">看我的树</button> <button id="send">下载分享贺卡</button></dialog><dialog id="photoView"><img alt="树上的回忆"><button id="nextPic">下一张</button> <button id="closePic">收起照片</button></dialog><script id="card" type="application/json">{}</script>
+<section id="studio" hidden><div class="studioHead"><h2>圣诞树工坊</h2><button id="entrance">重播出场</button><button id="studioClose">完成</button></div><label>整树配色</label><div id="swatches"></div><div class="studioGrid"><label>作品造型<select id="shape"><option value="rose">粉钻心愿</option><option value="silver">极光雪松</option><option value="dawn">蓝金晨曦</option><option value="gala">红金礼物树</option><option value="dust">银河星尘</option><option value="bloom">樱雪花树</option><option value="classic">经典云杉</option><option value="wreath">冬青花环树</option><option value="slim">高挑冷杉</option><option value="wide">圆润矮松</option></select></label><label>树顶<select id="topper"><option value="star">五角星</option><option value="moon">弯月</option><option value="heart">爱心</option></select></label><label>灯串节奏<select id="rhythm"><option value="glint">星光闪烁</option><option value="wave">追光流转</option><option value="steady">常亮</option></select></label><label>夜空<select id="skyStyle"><option value="plain">静夜</option><option value="aurora">极光帷幕</option><option value="lanterns">天灯巡游</option></select></label><label>雪量<select id="snowAmt"><option value="0">晴夜</option><option value="1">细雪</option><option value="2">漫天雪</option></select></label><label>枝叶颜色<input id="leaf" type="color"></label><label>灯光颜色<input id="lamp" type="color"></label></div><div class="studioHead"><button id="draftSave">保存到本机</button><button id="poster">导出 PNG</button><select id="duration" aria-label="视频时长"><option value="20">20 秒</option><option value="30">30 秒</option></select><button id="clip">导出视频</button><button id="toHang">挂饰品</button></div><small id="studioNote" role="status"></small></section><div id="tray" hidden><span id="tip">选一种饰品，再点想挂的位置</span><div id="choices"><button data-shape="ball">● 红球</button><button data-shape="bell">♢ 金铃</button><button data-shape="bow">୨୧ 丝带</button><button data-shape="cane">糖杖</button><button data-shape="crystal">冰晶</button><button id="undoHang">撤一件</button><button id="finish">完成</button></div></div><div id="concertActions" hidden><button id="concertGift" hidden>拆礼物</button><button id="musicDock" hidden>结束聆听</button></div><dialog id="arcade"><div class="studioHead"><h2>冬夜游乐屋</h2><button id="leaveArcade">收起</button></div><div class="modes"><button id="sketch">✧ 画星座</button><button id="album">❖ 挂件收藏册</button><button id="trials">✴ 手势寻宝</button><button id="compose">♫ 八音盒</button><button id="echo">✦ 灯语挑战</button><button id="wrap">✉ 树下礼物</button></div><div id="playArea"></div></dialog><section id="trialBar" hidden><strong id="trialName"></strong><span id="trialHint" role="status"></span><div id="posePad" hidden><button data-pose="open">张掌</button><button data-pose="pinch">捏合</button><button data-pose="fist">握拳</button></div><button id="claim" hidden>选一根树枝挂上</button><button id="quitTrial">收起</button></section><dialog id="present"><small id="giftCounter"></small><h2 id="giftTitle">树下礼物</h2><img id="giftImage" hidden alt="礼盒里的照片"><p id="presentText"></p><button id="nextGift">拆下一份</button> <button id="closePresent">收好</button></dialog><dialog id="editor"><h2>布置我的树</h2><label>送给<input id="who" maxlength="24"></label><label>树下的祝福<textarea id="wish" rows="2" maxlength="100"></textarea></label><label>挂上照片（最多六张）<input id="files" type="file" accept="image/*" multiple></label><p id="status" role="status"></p><button id="done" class="primary">看我的树</button> <button id="send">下载分享贺卡</button></dialog><dialog id="photoView"><img alt="树上的回忆"><button id="nextPic">下一张</button> <button id="closePic">收起照片</button></dialog><script id="card" type="application/json">{}</script>
 <script>
 const $=s=>document.querySelector(s), cv=$('canvas'),ctx=cv.getContext('2d',{willReadFrequently:true}), data=Object.assign({who:'',wish:'圣诞快乐！',theme:'gold',photos:[],ornaments:[],ribbon:[],constellation:[]},JSON.parse($('#card').textContent));
 const palettes={
@@ -27,13 +42,25 @@ const scenes={
  dawn:['#183951','#0b101e','#ffdf94'],gala:['#512128','#190c11','#ffce7a']
 };
 let exportEdge=0;
-function styleTree(){let pal=palettes[data.theme]||palettes.gold,leaf=data.leaf||pal[1];lampColor=data.lamp||pal[2];
+let activeScene,particleColor;
+const defaults={classic:'gold',wide:'gold',slim:'ice',wreath:'ruby',dust:'violet',bloom:'rose',rose:'rose',silver:'ice',dawn:'gold',gala:'ruby'};
+if(data.paletteMode===undefined)data.paletteMode=data.theme==='gold'?'auto':'manual';
+function styleTree(){
+ const auto=data.paletteMode==='auto';
+ const pal=palettes[auto?defaults[data.shape]:data.theme]||palettes.gold;
+ activeScene=auto?scenes[data.shape]:[pal[3],pal[4],pal[2]];
+ const leaf=data.leaf||pal[1];
+ lampColor=data.lamp||activeScene[2];
+ particleColor=data.leaf||(!auto?pal[1]:null);
+ document.body.style.setProperty('--surface','color-mix(in srgb,var(--accent) 9%,var(--night))');
+ document.body.style.setProperty('--edge','color-mix(in srgb,var(--accent) 45%,var(--night))');
+ document.querySelector('meta[name=theme-color]').content=activeScene[1];
  leaves=[.42,.69,1,1.48].map(f=>'rgb('+[1,3,5].map(i=>Math.min(255,Math.round(parseInt(leaf.slice(i,i+2),16)*f))).join(',')+')');
- const [sky,night,accent]=scenes[data.shape];
+ const [sky,night,accent]=activeScene;
  document.body.style.setProperty('--accent',accent);
  document.body.style.setProperty('--night',night);
  $('main').style.background='radial-gradient(ellipse at 68% 58%,'+sky+','+night+' 68%)';$('#leaf').value=leaf;$('#lamp').value=lampColor;
- document.querySelectorAll('#swatches button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===data.theme)))}
+ document.querySelectorAll('#swatches button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===(auto?'auto':data.theme))))}
 if(data.shape==='frost')data.shape='silver';
 if(data.shape==='atlas')data.shape='dawn';
 if(!['classic','wide','slim','wreath','dust','rose','silver','dawn','gala','bloom'].includes(data.shape))data.shape='classic';
@@ -434,7 +461,7 @@ function drawArtTree(t,dot){
  ctx.globalCompositeOperation='lighter';
  if(style==='dust'||style==='bloom'){
   const flowers=style==='bloom';
-  const colors=flowers?['#fa558978','#ff9cacb0','#fff0d5cc']:['#6479ff84','#63dffff0','#fff6e4'];
+  const colors=particleColor?[particleColor+'95',particleColor+'ef',lampColor]:flowers?['#fa558978','#ff9cacb0','#fff0d5cc']:['#6479ff84','#63dffff0','#fff6e4'];
   const count=flowers?680:2600;
   for(let i=1;i<=count;i++){
    const b=Math.sqrt(i/count),a=i*golden+angle;
@@ -453,14 +480,14 @@ function drawArtTree(t,dot){
     }
     ctx.fill();dot(px,py,size*.75,lampColor);
    }else{
-    if(i%9===0)dot(px,py,size*5,'#548fff18');
+    if(i%9===0)dot(px,py,size*5,lampColor+'18');
     dot(px,py,size,ink);
    }
    if(i%37===0&&pulse>.62)sparkle(px,py,size*4,lampColor);
   }
  }else{
   const rose=style==='rose',silver=style==='silver',gala=style==='gala';
-  const tint=rose?'#ff91ce':silver?'#99daff':'#ffd172';
+  const tint=particleColor||data.lamp|| (rose?'#ff91ce':silver?'#99daff':'#ffd172');
   const glow=ctx.createRadialGradient(x,y+H*.66,0,x,y+H*.66,R*1.25);
   glow.addColorStop(0,tint+'25');glow.addColorStop(1,tint+'00');
   ctx.fillStyle=glow;ctx.fillRect(x-R*1.25,y,R*2.5,H*1.2);
@@ -496,16 +523,16 @@ function drawArtTree(t,dot){
    const px=targetX+(x+Math.cos(spin)*R*spread*seed-targetX)*flight;
    const py=targetY+(startY-targetY)*flight-Math.sin(flight*Math.PI)*H*(gala?.7:.13);
    const flash=.5+.5*Math.sin(t*2.3+i*17);
-   const ink=rose?'#ff9cda':silver||(!gala&&b<.38)?'#93cdff':gala?'#50aa70':'#e9c76a';
+   const ink=particleColor||(rose?'#ff9cda':silver||(!gala&&b<.38)?'#93cdff':gala?'#50aa70':'#e9c76a');
    const size=H*(.0008+.0019*flash)*(1+depth*.3);
    ctx.fillStyle=i%6===0?'#fff8eece':ink+(depth<0?'48':'a0');
    ctx.fillRect(px-size,py-size,size*2,size*2);
    if(i%29===0){
     dot(px,py,size*5,ink+'1b');
-    sparkle(px,py,size*(2+flash*3),i%3?'#fffaff':scenes[data.shape][2]);
+    sparkle(px,py,size*(2+flash*3),i%3?'#fffaff':activeScene[2]);
    }
    if(silver&&seed>.64){
-    ctx.strokeStyle='#bdeaff50';ctx.beginPath();ctx.moveTo(px,py);
+    ctx.strokeStyle=lampColor+'50';ctx.beginPath();ctx.moveTo(px,py);
     ctx.lineTo(px+Math.cos(a)*H*.028,py+H*.019);ctx.stroke();
    }
   }
@@ -524,11 +551,11 @@ function drawArtTree(t,dot){
    const startY=silver?y+H*(.25+.15*Math.sin(spin)+seed*.08):y+H*(gala?.96:1.03)+Math.sin(spin)*R*.12;
    const px=targetX+(x+Math.cos(spin)*R*spread*seed-targetX)*flight;
    const py=targetY+(startY-targetY)*flight-Math.sin(flight*Math.PI)*H*(gala?.7:.13);
-    const color=rose?tint:silver||b<.38?'#b3e5ff':tint;
+    const color=particleColor||data.lamp?lampColor:rose?tint:silver||b<.38?'#b3e5ff':tint;
     const size=H*(rose?.013:.006);
     dot(px,py,size,color+(depth<0?'04':'0c'));
     dot(px,py,size*.17,depth<0?color+'44':'#fff5eecc');
-    if(rose)dot(px,py+(geometry[i][4]-.5)*size*3,size*.2,'#ffd2ef91');
+    if(rose)dot(px,py+(geometry[i][4]-.5)*size*3,size*.2,lampColor+'91');
    }
   }
   if(progress>.86){
@@ -554,12 +581,12 @@ function drawArtTree(t,dot){
  }
  ctx.restore();
 }
-function draw(ms){let w=cv.clientWidth,h=cv.clientHeight,d=exportEdge?exportEdge/Math.max(w,h):Math.min(devicePixelRatio||1,1.5);if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);let mobile=w<=720&&h>w*.76,x=w*(mobile?.5:.695),y=h*(mobile?.34:.20),H=h*(mobile?.43:.57)*(data.shape==="wide"?.85:data.shape==="slim"?1.09:1),R=Math.min(w*(mobile?.34:.205),H*.56)*(data.shape==="wide"?1.24:data.shape==="slim"?.76:1),ice=data.theme==='ice',t=ms/1000;angle+=drag?0:Math.min(ms-last,50)*.00009;blend+=(Number(nebulous)-blend)*(1-Math.exp(-Math.min(80,ms-last)/170));last=ms;scene={x,y,H,R};star={x,y,r:Math.max(21,H*.055)};
+function draw(ms){let w=cv.clientWidth,h=cv.clientHeight,d=exportEdge?exportEdge/Math.max(w,h):Math.min(devicePixelRatio||1,1.5);if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);let mobile=w<=720&&h>w*.76,x=w*(mobile?.5:.695),y=h*(mobile?.34:.20),H=h*(mobile?.43:.57)*(data.shape==="wide"?.85:data.shape==="slim"?1.09:1),R=Math.min(w*(mobile?.34:.205),H*.56)*(data.shape==="wide"?1.24:data.shape==="slim"?.76:1),ice=(data.paletteMode==='auto'?defaults[data.shape]:data.theme)==='ice',t=ms/1000;angle+=drag?0:Math.min(ms-last,50)*.00009;blend+=(Number(nebulous)-blend)*(1-Math.exp(-Math.min(80,ms-last)/170));last=ms;scene={x,y,H,R};star={x,y,r:Math.max(21,H*.055)};
 paintedSky(w,h,t);
 function dot(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill()}
 for(let i=0,n=data.snowAmt==="0"?0:data.snowAmt==="2"?125:55;i<n;i++){let [a,b,c]=snow[i];dot((a*w+9*Math.sin(t*.25+c*7)),((b*h+t*(2+c*8))%h),.4+c*1.2,'rgba(239,235,211,'+(.22+c*.5)+')')}
 ctx.save();ctx.translate(x,y+H*1.09);ctx.scale(1,.16);
- let pool=ctx.createRadialGradient(0,0,0,0,0,R*1.45);pool.addColorStop(0,scenes[data.shape][2]+'50');pool.addColorStop(.5,scenes[data.shape][2]+'1c');pool.addColorStop(1,lampColor+'00');ctx.fillStyle=pool;ctx.fillRect(-R*1.5,-R*1.5,R*3,R*3);ctx.restore();
+ let pool=ctx.createRadialGradient(0,0,0,0,0,R*1.45);pool.addColorStop(0,activeScene[2]+'50');pool.addColorStop(.5,activeScene[2]+'1c');pool.addColorStop(1,lampColor+'00');ctx.fillStyle=pool;ctx.fillRect(-R*1.5,-R*1.5,R*3,R*3);ctx.restore();
 
  const artTree=['dust','bloom','rose','silver','dawn','gala'].includes(data.shape);
  const cinematic=['rose','silver','dawn','gala'].includes(data.shape);
@@ -590,7 +617,7 @@ targets=[];if(blend>.05){ctx.save();ctx.globalAlpha=blend;
  ctx.shadowBlur=18;ctx.shadowColor=tones[i];sparkle(px,py,14+3*Math.sin(t*2+i),tones[i]);ctx.shadowBlur=0;dot(px,py,2,'#fff');targets.push({x:px,y:py,i})}ctx.restore()}
  let age=(ms-flareTime)/1000;if(age>=0&&age<3.3){ctx.save();ctx.globalCompositeOperation='lighter';for(let j=0;j<5;j++){let f=age-j*.32;if(f<0||f>1.9)continue;for(let k=0;k<48;k++){let a=k*golden+j,rr=(1-Math.exp(-2*f))*R*(.34+.38*((k*17)%43)/43),bx=x+Math.sin(j*2.5)*R*.86,by=y+H*(.12+j*.13);ctx.globalAlpha=1-f/1.9;sparkle(bx+rr*Math.cos(a),by+rr*Math.sin(a)+f*f*16,2.5,tones[data.ribbon[j%3]]||tones[j])}}ctx.restore()}
  concertWeather(ms,w,h);drawSky(ms,w,h);paintTrial(ms,w,h);if(handPoint){ctx.strokeStyle='#f6dda1';ctx.beginPath();ctx.arc(handPoint.x,handPoint.y,10,0,TAU);ctx.stroke()}
- ctx.save();ctx.globalAlpha=(1-blend)*reveal;ctx.translate(star.x,star.y);ctx.shadowColor=scenes[data.shape][2];ctx.shadowBlur=opened?32:17;ctx.fillStyle=scenes[data.shape][2];ctx.beginPath();
+ ctx.save();ctx.globalAlpha=(1-blend)*reveal;ctx.translate(star.x,star.y);ctx.shadowColor=activeScene[2];ctx.shadowBlur=opened?32:17;ctx.fillStyle=activeScene[2];ctx.beginPath();
  if(data.topper==='moon'){ctx.arc(0,0,H*.037,.34*Math.PI,1.65*Math.PI);ctx.quadraticCurveTo(-H*.025,0,H*.037*Math.cos(.34*Math.PI),H*.037*Math.sin(.34*Math.PI))}
  else if(data.topper==='heart'){let r=H*.043;ctx.moveTo(0,r*.8);ctx.bezierCurveTo(-r*1.7,-r*.25,-r*.55,-r*1.35,0,-r*.48);ctx.bezierCurveTo(r*.55,-r*1.35,r*1.7,-r*.25,0,r*.8)}
  else for(let i=0;i<10;i++){let a=i*Math.PI/5-Math.PI/2,r=H*(i%2?.016:.04);ctx.lineTo(r*Math.cos(a),r*Math.sin(a))}ctx.closePath();ctx.fill();ctx.restore();
@@ -620,8 +647,12 @@ function tapScene(px,py){if(!scene)return;if(trial){steer(px,py);if(trial.kind==
 $('#closePic').onclick=()=>$('#photoView').close();$('#light').onclick=()=>{opened=true;lit=performance.now();greeting();if(performanceFx)haltNotes();else ringTree(true)};$('#edit').onclick=()=>{$('#who').value=data.who;$('#wish').value=data.wish;$('#editor').showModal()};function apply(){data.who=$('#who').value.trim();data.wish=$('#wish').value.trim();opened=true;greeting()}$('#done').onclick=()=>{apply();$('#editor').close()};
 $('#files').onchange=async e=>{let fs=Array.from(e.target.files).slice(0,6);if(!fs.length)return;$('#send').disabled=$('#done').disabled=true;try{let out=[];for(let f of fs){let im=await createImageBitmap(f),c=document.createElement('canvas'),scale=Math.min(1,640/Math.max(im.width,im.height));c.width=im.width*scale;c.height=im.height*scale;c.getContext('2d').drawImage(im,0,0,c.width,c.height);out.push(c.toDataURL('image/jpeg',.78));im.close()}data.photos=out;reload();$('#status').textContent='已挂上 '+out.length+' 张照片'}catch{$('#status').textContent='照片读取失败，请选择 JPG 或 PNG。'}finally{$('#send').disabled=$('#done').disabled=false;e.target.value=''}};
 function closeStudio(){$('#studio').hidden=true;document.body.classList.remove('studioOpen')}
+const autoButton=document.createElement('button');
+autoButton.dataset.key='auto';autoButton.textContent='跟随树形配色';
+autoButton.onclick=()=>{data.paletteMode='auto';data.theme='gold';delete data.leaf;delete data.lamp;styleTree()};
+$('#swatches').append(autoButton);
 for(const [key,pal] of Object.entries(palettes)){const b=document.createElement('button');b.dataset.key=key;b.innerHTML='<i></i>'+pal[0];b.firstChild.style.background=pal[1];
- b.onclick=()=>{data.theme=key;delete data.leaf;delete data.lamp;data.ribbon=[];styleTree();updateQuest()};$('#swatches').append(b)}
+ b.onclick=()=>{data.paletteMode='manual';data.theme=key;delete data.leaf;delete data.lamp;data.ribbon=[];styleTree();updateQuest()};$('#swatches').append(b)}
 styleTree();
 $('#studioBtn').onclick=()=>{gather();$('#studio').hidden=false;document.body.classList.add('studioOpen');$('#studioNote').textContent='';
  for(const [id,fallback] of Object.entries({shape:'classic',skyStyle:'plain',topper:'star',rhythm:'glint',snowAmt:'1'}))$('#'+id).value=data[id]??fallback};
@@ -641,8 +672,8 @@ $('#studioClose').onclick=closeStudio;$('#toHang').onclick=()=>{closeStudio();$(
 $('#undoHang').onclick=()=>{$('#tip').textContent=data.ornaments.pop()?'已撤下最后一件':'还没有亲手挂上的饰品'};
 $('#draftSave').onclick=()=>{try{if(location.protocol==='file:'){$('#studioNote').textContent='请用「写贺卡」下载更新后的作品。';return}localStorage.setItem(storageKey,JSON.stringify({version:1,tree:data}));$('#studioNote').textContent='已保存。用这个浏览器再次打开即可继续。'}catch{$('#studioNote').textContent='本机存储不可用，请下载分享贺卡。'}};
 function paintCardFrame(out){const w=cv.clientWidth,h=cv.clientHeight;const c=out.getContext('2d'),pal=palettes[data.theme]||palettes.gold;
- c.setTransform(1,0,0,1,0,0);const bg=c.createRadialGradient(out.width*.68,out.height*.58,0,out.width*.68,out.height*.58,out.width*.8);bg.addColorStop(0,scenes[data.shape][0]);bg.addColorStop(1,scenes[data.shape][1]);c.fillStyle=bg;c.fillRect(0,0,out.width,out.height);c.drawImage(cv,0,0,out.width,out.height);
- c.scale(out.width/w,out.height/h);let small=w<=720;c.fillStyle=scenes[data.shape][2];c.font=(small?24:36)+'px serif';c.fillText(data.who?'致 '+data.who:'冬夜来信',w*.07,h*(small?.14:.36),w*(small?.85:.4));
+ c.setTransform(1,0,0,1,0,0);const bg=c.createRadialGradient(out.width*.68,out.height*.58,0,out.width*.68,out.height*.58,out.width*.8);bg.addColorStop(0,activeScene[0]);bg.addColorStop(1,activeScene[1]);c.fillStyle=bg;c.fillRect(0,0,out.width,out.height);c.drawImage(cv,0,0,out.width,out.height);
+ c.scale(out.width/w,out.height/h);let small=w<=720;c.fillStyle=activeScene[2];c.font=(small?24:36)+'px serif';c.fillText(data.who?'致 '+data.who:'冬夜来信',w*.07,h*(small?.14:.36),w*(small?.85:.4));
  c.font=(small?15:18)+'px serif';let line='',y=h*(small?.19:.42),max=w*(small?.83:.34);for(const ch of data.wish){if(ch.charCodeAt(0)===10||c.measureText(line+ch).width>max){c.fillText(line,w*.07,y);y+=22;line=''}if(ch.charCodeAt(0)!==10)line+=ch}c.fillText(line,w*.07,y);
  }
 $('#poster').onclick=()=>{const out=document.createElement('canvas');out.width=cv.width;out.height=cv.height;paintCardFrame(out);
