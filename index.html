@@ -326,6 +326,29 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body header b{font-family:NoelBrand,serif;font-size:clamp(13px,4.1vw,21px)}
 body h1{font-family:NoelSC,serif}
 body .date,body .en{font-family:NoelItalic,serif}
+
+body .intro h1{color:color-mix(in srgb,var(--accent),white 43%);letter-spacing:.105em;text-shadow:0 3px 24px var(--night)}
+body .intro .date{font-size:clamp(12px,1.1vw,17px);opacity:.84}
+body .intro .en{font-size:clamp(19px,2.45vw,42px);letter-spacing:.012em}
+body #gift{letter-spacing:.055em;font-size:clamp(13px,1.14vw,17px);color:color-mix(in srgb,var(--accent),white 35%)}
+body header b{font-weight:700;letter-spacing:.16em}
+body header,body footer{border-color:color-mix(in srgb,var(--accent) 18%,transparent)}
+body footer{font-size:12px;letter-spacing:.06em}
+body .actions button,body #cam,body #concertActions button{
+ background:color-mix(in srgb,var(--night) 72%,transparent);
+ border-color:color-mix(in srgb,var(--accent) 36%,transparent);
+ box-shadow:inset 0 1px 0 #ffffff12;transition:background .2s,transform .2s}
+body .actions button.primary{background:linear-gradient(115deg,color-mix(in srgb,var(--accent),white 36%),var(--accent));box-shadow:0 3px 22px color-mix(in srgb,var(--accent) 16%,transparent)}
+body #studio,body dialog,body #tray{background:linear-gradient(145deg,var(--surface),var(--night) 76%);border-color:var(--edge);box-shadow:0 18px 70px #0007,inset 0 1px #ffffff12}
+body #studio .studioHead h2{font-size:clamp(18px,2vw,23px);white-space:nowrap}
+body #studio .studioHead{flex-wrap:wrap;row-gap:8px}
+body #studio label{font-size:13px;letter-spacing:.06em}
+body #studio #swatches button{min-height:35px}
+body #studio #swatches button[aria-pressed=true]{color:var(--night);background:var(--accent)}
+body button:active{transform:scale(.97)}
+@media(hover:hover){body .actions button:hover,body #cam:hover{border-color:var(--accent);transform:translateY(-2px)}}
+@media(min-width:721px){body .intro{top:31%;left:7%;max-width:40%}body .intro h1{font-size:clamp(44px,5vw,88px);margin:12px 0}body .actions{gap:10px}body .actions button{padding:12px 21px;font-size:15px}}
+@media(max-width:720px) and (orientation:portrait){body .intro h1{font-size:clamp(31px,8.7vw,43px);margin:6px 0}body .intro .en{font-size:clamp(17px,4.8vw,24px)}body #gift{margin-top:9px}body header b{letter-spacing:.1em}}
 </style><main><canvas aria-label="可拖动旋转的立体圣诞树"></canvas><header><b>✧ &nbsp; NOËL ATELIER</b><small>圣诞记忆树</small></header><section class="intro"><span class="date">December 25, 2026</span><h1>冬夜来信</h1><div class="en">Letters from Noël</div><p id="gift"></p><div id="quest" role="status"></div><div class="actions"><button id="studioBtn" class="primary">DIY 我的树</button><button id="magic">摘星点灯</button><button id="edit">写贺卡</button><button id="lounge">冬夜游乐屋</button><button id="decorate">挂饰品</button><button hidden id="light">点亮祝福</button></div></section><aside id="magicTools"><button id="cam">开启手势</button><span role="status" id="message"></span></aside><div id="monitor" hidden><video muted playsinline id="handVideo"></video><span id="poseLabel">伸出一只手</span></div><div hidden id="drawTools"><span id="drawHint"></span><div><button id="undoStar">撤一颗</button><button id="saveStars">点亮星座</button><button id="cancelStars">取消</button></div></div><footer><span>拖动旋转 · 轻点放烟花</span><span class="sceneName">❄ &nbsp; 午夜雪夜</span><button id="replay" hidden>再下一场流星雨</button></footer></main>
 <section id="studio" hidden><div class="studioHead"><h2>圣诞树工坊</h2><button id="entrance">重播出场</button><button id="studioClose">完成</button></div><label>整树配色</label><div id="swatches"></div><div class="studioGrid"><label>作品造型<select id="shape"><option value="rose">粉钻心愿</option><option value="silver">极光雪松</option><option value="dawn">蓝金晨曦</option><option value="gala">红金礼物树</option><option value="dust">银河星尘</option><option value="bloom">樱雪花树</option><option value="classic">经典云杉</option><option value="wreath">冬青花环树</option><option value="slim">高挑冷杉</option><option value="wide">圆润矮松</option></select></label><label>树顶<select id="topper"><option value="star">五角星</option><option value="moon">弯月</option><option value="heart">爱心</option></select></label><label>灯串节奏<select id="rhythm"><option value="glint">星光闪烁</option><option value="wave">追光流转</option><option value="steady">常亮</option></select></label><label>夜空<select id="skyStyle"><option value="plain">静夜</option><option value="aurora">极光帷幕</option><option value="lanterns">天灯巡游</option></select></label><label>雪量<select id="snowAmt"><option value="0">晴夜</option><option value="1">细雪</option><option value="2">漫天雪</option></select></label><label>枝叶颜色<input id="leaf" type="color"></label><label>灯光颜色<input id="lamp" type="color"></label></div><div class="studioHead"><button id="draftSave">保存到本机</button><button id="poster">导出 PNG</button><select id="duration" aria-label="视频时长"><option value="20">20 秒</option><option value="30">30 秒</option></select><button id="clip">导出视频</button><button id="toHang">挂饰品</button></div><small id="studioNote" role="status"></small></section><div id="tray" hidden><span id="tip">选一种饰品，再点想挂的位置</span><div id="choices"><button data-shape="ball">● 红球</button><button data-shape="bell">♢ 金铃</button><button data-shape="bow">୨୧ 丝带</button><button data-shape="cane">糖杖</button><button data-shape="crystal">冰晶</button><button id="undoHang">撤一件</button><button id="finish">完成</button></div></div><div id="concertActions" hidden><button id="concertGift" hidden>拆礼物</button><button id="musicDock" hidden>结束聆听</button></div><dialog id="arcade"><div class="studioHead"><h2>冬夜游乐屋</h2><button id="leaveArcade">收起</button></div><div class="modes"><button id="sketch">✧ 画星座</button><button id="album">❖ 挂件收藏册</button><button id="trials">✴ 手势寻宝</button><button id="compose">♫ 八音盒</button><button id="echo">✦ 灯语挑战</button><button id="wrap">✉ 树下礼物</button></div><div id="playArea"></div></dialog><section id="trialBar" hidden><strong id="trialName"></strong><span id="trialHint" role="status"></span><div id="posePad" hidden><button data-pose="open">张掌</button><button data-pose="pinch">捏合</button><button data-pose="fist">握拳</button></div><button id="claim" hidden>选一根树枝挂上</button><button id="quitTrial">收起</button></section><dialog id="present"><small id="giftCounter"></small><h2 id="giftTitle">树下礼物</h2><img id="giftImage" hidden alt="礼盒里的照片"><p id="presentText"></p><button id="nextGift">拆下一份</button> <button id="closePresent">收好</button></dialog><dialog id="editor"><h2>布置我的树</h2><label>送给<input id="who" maxlength="24"></label><label>树下的祝福<textarea id="wish" rows="2" maxlength="100"></textarea></label><label>挂上照片（最多六张）<input id="files" type="file" accept="image/*" multiple></label><p id="status" role="status"></p><button id="done" class="primary">看我的树</button> <button id="send">下载分享贺卡</button></dialog><dialog id="photoView"><img alt="树上的回忆"><button id="nextPic">下一张</button> <button id="closePic">收起照片</button></dialog><script id="card" type="application/json">{}</script>
 <script>
@@ -341,7 +364,7 @@ const scenes={
  classic:['#183e32','#071612','#f6db9e'],wide:['#384936','#101d18','#ffe4ac'],
  slim:['#284059','#080f22','#c7eeff'],wreath:['#41262e','#170c14','#ffceac'],
  dust:['#292864','#06071b','#cfc4ff'],bloom:['#622d51','#1b0e21','#ffc9de'],
- rose:['#47162f','#09050e','#ffc3e5'],silver:['#143458','#030b20','#c0f6ff'],
+ rose:['#47162f','#09050e','#ffc3e5'],silver:['#12334c','#040919','#c0f6ff'],
  dawn:['#183951','#0b101e','#ffdf94'],gala:['#512128','#190c11','#ffce7a']
 };
 let exportEdge=0;
@@ -767,8 +790,48 @@ function drawAurora(w,h,t){
  ctx.save();ctx.globalCompositeOperation='screen';
  ctx.globalAlpha=.76;ctx.drawImage(northernSky,0,0,w,h*.45);ctx.restore();
 }
+const firmament=document.createElement('canvas');
+let skyKey='';
+function drawDistantStars(w,h,t){
+ const key=[w,h,activeScene[2]].join('/');
+ if(skyKey!==key){
+  skyKey=key;
+  firmament.width=Math.ceil(w);firmament.height=Math.ceil(h);
+  const brush=firmament.getContext('2d');
+  const count=Math.min(1900,Math.round(w*h/680));
+  for(let i=0;i<count;i++){
+   const px=geometry[i][4]*w,py=geometry[i+2000][4]*h;
+   const size=geometry[i+4000][4];
+   brush.globalAlpha=(.1+.5*size**4)*(.3+.7*(1-py/h));
+   brush.fillStyle=i%4?activeScene[2]:'#fff';
+   brush.fillRect(px,py,.55+size,.55+size);
+  }
+ }
+ ctx.drawImage(firmament,0,0,w,h);
+ for(let i=0;i<16;i++){
+  const [a,b,k]=snow[i];
+  const pulse=.5+.5*Math.sin(t*(.55+k)+i);
+  ctx.globalAlpha=.22+.52*pulse;
+  softLight(a*w,b*h*.83,6+9*k,activeScene[2],.6);
+  sparkle(a*w,b*h*.83,1.2+2*pulse,activeScene[2]);
+ }
+ ctx.globalAlpha=1;
+}
+function frostGlints(t,reveal){
+ const {x,y,H,R}=scene;
+ ctx.save();ctx.globalCompositeOperation='lighter';
+ for(let i=0;i<180;i++){
+  const spread=geometry[i][4]*2-1;
+  const depth=geometry[i+200][4]**2;
+  const shimmer=.5+.5*Math.sin(t*1.3+i*13);
+  ctx.globalAlpha=reveal*(1-blend)*(.12+.55*shimmer)*(1-depth);
+  ctx.fillStyle=i%3?activeScene[2]:lampColor;
+  ctx.fillRect(x+spread*R*(1.25-depth*.8),y+H*(1.075+.102*depth+.013*spread*spread),1+shimmer*R*.035,.75);
+ }
+ ctx.restore();
+}
 function paintedSky(w,h,t){
- ctx.save();
+ ctx.save();drawDistantStars(w,h,t);
  if(data.skyStyle==='aurora'||data.shape==='silver'||data.shape==='dawn')drawAurora(w,h,t);
  if(data.skyStyle==='lanterns'){for(let i=0;i<13;i++){let f=((t*.014+i*.137)%1),px=w*((i*.618+.06*Math.sin(t*.17+i)+1)%1),py=h*(1-f),r=2+i%4;ctx.globalAlpha=Math.sin(f*Math.PI)*.72;ctx.fillStyle='#e49d64';ctx.shadowColor='#ffae60';ctx.shadowBlur=9;ctx.beginPath();ctx.moveTo(px-r,py-r);ctx.quadraticCurveTo(px,py-r*2,px+r,py-r);ctx.lineTo(px+r*.55,py+r);ctx.lineTo(px-r*.55,py+r);ctx.fill();ctx.fillStyle='#ffe5a1';ctx.fillRect(px-r*.4,py+r*.35,r*.8,r*.45)}}
  ctx.restore()
@@ -885,12 +948,12 @@ function drawArtTree(t,dot){
      ctx.moveTo(px,py);
      ctx.ellipse(px+Math.cos(q)*size*1.8,py+Math.sin(q)*size*1.8,size*2,size,q,0,TAU);
     }
-    ctx.fill();softLight(px,py,size*6,lampColor,.45);dot(px,py,size*.75,lampColor);
+    ctx.fill();softLight(px,py,size*7,lampColor,.5);dot(px,py,size*.75,lampColor);
    }else{
     if(i%9===0)softLight(px,py,size*10,lampColor,.36);
     dot(px,py,size,ink);
    }
-   if(i%37===0&&pulse>.62)sparkle(px,py,size*4,lampColor);
+   if(i%23===0&&pulse>.62)sparkle(px,py,size*4,lampColor);
   }
  }else{
   const rose=style==='rose',silver=style==='silver',gala=style==='gala';
@@ -927,7 +990,9 @@ function drawArtTree(t,dot){
    const seed=geometry[i][4],wave=(b*9)%1;
    const tier=rose?.8+.2*wave:silver||gala?.68+.32*wave:1;
    const r=R*b**.86*tier*(.24+.76*Math.sqrt(seed));
-   const targetX=x+Math.cos(a)*r,targetY=y+b*H+depth*r*.14;
+   const targetX=x+Math.cos(a)*r;
+   const tipLift=silver||gala?H*.036*seed*wave:0;
+   const targetY=y+b*H+depth*r*.14-tipLift;
    const delay=gala?seed:silver?b:1-b;
    const u=Math.max(0,Math.min(1,(progress-delay*.63)/.37));
    const flight=1-u*u*(3-2*u);
@@ -954,7 +1019,8 @@ function drawArtTree(t,dot){
    }
    if(silver&&seed>.64){
     ctx.strokeStyle=lampColor+'50';ctx.beginPath();ctx.moveTo(px,py);
-    ctx.lineTo(px+Math.cos(a)*H*.028,py+H*.019);ctx.stroke();
+    const reach=Math.cos(a)*H*.033;
+    ctx.quadraticCurveTo(px+reach*.6,py+H*.013,px+reach,py+H*.009);ctx.stroke();
    }
   }
   if(!gala){
@@ -1007,11 +1073,12 @@ ctx.save();ctx.translate(x,y+H*1.09);ctx.scale(1,.16);
  const artTree=['dust','bloom','rose','silver','dawn','gala'].includes(data.shape);
  const cinematic=['rose','silver','dawn','gala'].includes(data.shape);
  const reveal=cinematic?Math.max(0,Math.min(1,(ms-entranceStart-openingSeconds()*1000-3100)/1000)):1;
+ frostGlints(t,reveal);
  if(artTree)drawArtTree(t,dot);else{
- if(blend<.98){ctx.save();ctx.globalAlpha=(1-blend)*.77;for(let tier=11;tier>=1;tier--){let h0=tier/12,span=R*Math.pow(h0,.84)*.95,base=y+h0*H;let shade=ctx.createLinearGradient(0,base-H*.21,0,base+H*.05);shade.addColorStop(0,leaves[0]);shade.addColorStop(.72,leaves[1]);shade.addColorStop(1,leaves[2]);ctx.fillStyle=shade;ctx.beginPath();ctx.moveTo(x,y+Math.max(0,h0-.38)*H);for(let j=0;j<=32;j++){let n=j/16-1,edge=9*Math.sin(j*2.7+tier+angle*.6);ctx.lineTo(x+n*span,base+H*.045*(1-n*n)-Math.abs(n)*H*.045+edge*h0*.55)}ctx.closePath();ctx.fill()}ctx.restore()}
+ if(blend<.98){ctx.save();ctx.globalAlpha=(1-blend)*.64;for(let tier=11;tier>=1;tier--){let h0=tier/12,span=R*Math.pow(h0,.84)*.95,base=y+h0*H;let shade=ctx.createLinearGradient(0,base-H*.21,0,base+H*.05);shade.addColorStop(0,leaves[0]);shade.addColorStop(.72,leaves[1]);shade.addColorStop(1,leaves[2]);ctx.fillStyle=shade;ctx.beginPath();ctx.moveTo(x,y+Math.max(0,h0-.38)*H);for(let j=0;j<=32;j++){let n=j/16-1,edge=9*Math.sin(j*2.7+tier+angle*.6);ctx.lineTo(x+n*span,base+H*.045*(1-n*n)-Math.abs(n)*H*.045+edge*h0*.55)}ctx.closePath();ctx.fill()}ctx.restore()}
 ctx.save();ctx.globalAlpha=1-blend;
 if(blend<.995){let paths=[new Path2D(),new Path2D(),new Path2D(),new Path2D()],cos=Math.cos(angle),sin=Math.sin(angle),step=tracking||mobile?2:1;
- for(let i=0;i<geometry.length;i+=step){let [b,r,ca,sa,k]=geometry[i],cs=ca*cos-sa*sin,sn=sa*cos+ca*sin,px=x+cs*r*R,py=y+b*H+sn*r*R*.19,path=paths[sn>.2?(k>.7?3:2):(k>.5?1:0)];path.moveTo(px,py);path.lineTo(px+cs*(3+7*b),py+2+k*5)}
+ for(let i=0;i<geometry.length;i+=step){let [b,r,ca,sa,k]=geometry[i],cs=ca*cos-sa*sin,sn=sa*cos+ca*sin,px=x+cs*r*R,py=y+b*H+sn*r*R*.19,path=paths[sn>.2?(k>.7?3:2):(k>.5?1:0)];path.moveTo(px,py);path.quadraticCurveTo(px+cs*4,py+4,px+cs*(4+9*b),py+1+k*4)}
  paths.forEach((path,i)=>{ctx.strokeStyle=leaves[i];ctx.stroke(path)})}
 ctx.restore()}
 for(let [b,r,a,k] of lights){if(artTree&&blend<.02&&!data.ribbon.length)continue;let sn=Math.sin(a+angle);if(sn<-.15&&blend<.02)continue;let px=x+Math.cos(a+angle)*r*R,py=y+b*H+sn*r*R*.19,z=(.7+k)*(data.rhythm==="steady"?1:data.rhythm==="wave"?(.95+.55*Math.sin(b*16-t*5)):(.9+.15*Math.sin(t*2+k*30)));let phase=a+angle*.7+t*.13+k*.38,reach=(.24+b*1.2)*Math.min(R*1.25,w*.4);
