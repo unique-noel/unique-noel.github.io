@@ -438,8 +438,10 @@ const privacy=document.querySelector('#privacy');
 if(location.protocol==='file:')privacy.hidden=true;
 else if(previewOnly)privacy.textContent='访客预览 · 修改只在本次预览中保留';
 else privacy.hidden=false;
+function applyWinterDefaults(){Object.assign(data,{topper:'star',rhythm:'glint',skyStyle:'lanterns',snowAmt:'2'})}
+if(location.protocol==='file:'&&$('#card').textContent.trim()==='{}')applyWinterDefaults();
 const storageKey='noel-tree-v1';
-if(location.protocol!=='file:'&&$('#card').textContent.trim()==='{}'){try{let saved=JSON.parse(treeStore().getItem(storageKey));if(saved?.version===1)Object.assign(data,saved.tree)}catch{}}
+if(location.protocol!=='file:'&&$('#card').textContent.trim()==='{}'){try{let saved=JSON.parse(treeStore().getItem(storageKey));if(saved?.version===1)Object.assign(data,saved.tree);else applyWinterDefaults()}catch{applyWinterDefaults()}}
 let leaves=[],lampColor='';
 const scenes={
  classic:['#183e32','#071612','#f6db9e'],wide:['#384936','#101d18','#ffe4ac'],
@@ -1531,16 +1533,17 @@ function paintCardFrame(out,showTree=true){const w=cv.clientWidth,h=cv.clientHei
  c.font='bold '+17*unit+'px NoelBrand,serif';
  c.fillText($('header b').textContent,w*.06,h*.043,w*.84);
  c.globalAlpha=.28;c.fillRect(w*.06,h*.081,w*.88,1);c.globalAlpha=1;
- const top=portrait?h*.112:h*.23;
- c.font='italic '+13*unit+'px NoelItalic,serif';
+ const top=portrait?h*.116:h*.212;
+ const gapUnit=portrait?Math.min(unit,h*.181/(data.who||data.wish.length>17?158:142)):unit;
+ c.font='italic '+13*gapUnit+'px NoelItalic,serif';
  c.fillText($('.date').textContent,margin,top,limit);
- c.font=37*unit+'px NoelSC,serif';
- c.fillText($('h1').textContent,margin,top+36*unit,limit);
- c.font='italic '+20*unit+'px NoelItalic,serif';
- c.fillText($('.en').textContent,margin,top+74*unit,limit);
+ c.font=35*gapUnit+'px NoelSC,serif';
+ c.fillText($('h1').textContent,margin,top+43*gapUnit,limit);
+ c.font='italic '+20*gapUnit+'px NoelItalic,serif';
+ c.fillText($('.en').textContent,margin,top+88*gapUnit,limit);
  const wish=(data.who?'致 '+data.who+'\n':'')+data.wish;
- const start=top+105*unit;
- let size=15*unit,lines;
+ const start=top+126*gapUnit;
+ let size=15*gapUnit,lines;
  do{
   c.font=size+'px system-ui,sans-serif';
   lines=[];let line='';
@@ -1549,8 +1552,8 @@ function paintCardFrame(out,showTree=true){const w=cv.clientWidth,h=cv.clientHei
    if(ch!=='\n')line+=ch;
   }
   lines.push(line);
-  if(start+size*(lines.length*1.32-.6)<h*(portrait?.31:.89)||size<=9*unit)break;
-  size-=unit;
+  if(start+size*(lines.length*1.32-.6)<h*(portrait?.31:.89)||size<=7*gapUnit)break;
+  size-=gapUnit*.5;
  }while(true);
  lines.forEach((line,i)=>c.fillText(line,margin,start+i*size*1.32,limit));
  }
