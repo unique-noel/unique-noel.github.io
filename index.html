@@ -23,6 +23,309 @@ body :is(dialog,#studio,#tray,#trialBar) :is(small,label,h2,h3,p,legend,output),
 body :is(input,textarea)::placeholder{color:var(--accent);opacity:.7}
 body #swatches button[aria-pressed=true] i{outline:1px solid var(--night)}
 body #swatches button[data-key=auto]{grid-column:1/-1}
+@font-face {
+  font-family: 'NoelSC';
+  font-style: normal;
+  font-weight: 400;
+  src: url(data:font/woff2;base64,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) format('truetype');
+}
+@font-face {
+  font-family: 'NoelItalic';
+  font-style: italic;
+  font-weight: 400;
+  src: url(data:font/woff2;base64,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) format('truetype');
+}
+@font-face {
+  font-family: 'NoelBrand';
+  font-style: normal;
+  font-weight: 700;
+  src: url(data:font/woff2;base64,AAEAAAAQAQAABAAAR0RFRgCAADQAAAHcAAAAOEdQT1N8zZFDAAAEUAAAAiBHU1VCKJ4dcQAAA5AAAAC+T1MvMomzchQAAAKcAAAAYFNUQVTl6swQAAACFAAAAERjbWFwAy8GkwAAAvwAAACUZ2FzcAAAABAAAAEUAAAACGdseWZ9+MM7AAAJBAAABOBoZWFkFl/CLAAAAaQAAAA2aGhlYQkhBwsAAAFcAAAAJGhtdHgp0AHKAAACWAAAAERsb2NhClULVAAAAYAAAAAkbWF4cAAhAOMAAAEcAAAAIG5hbWU5x2GeAAAGcAAAApJwb3N0/58AMgAAATwAAAAgcHJlcGgGjIUAAAEMAAAAB7gB/4WwBI0AAAEAAf//AA8AAQAAABEAeAAHAGkABQABAAAAAAAAAAAAAAAAAAMAAQADAAAAAAAA/5wAMgAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAPK/vIAAAaq/s/9dgaFA+gAAAAAAAAAAAAAAAAAAAARAAAAFgBOAFoAnwCrANEA3AEIAUIBeQGFAcsCAAIAAiYCSwJwAAEAAAACAUiMtnbRXw889QADA+gAAAAAzN0oTQAAAADlFVQF/s/+8gaFBL0AAQAGAAIAAAAAAAAAAQACAA4AAAAAAAAAHgACAAIAAQAMAAEADgAPAAMAAQACAAAAFAAAAAwAAQACAA4ADwABAAEADgABAAEACAACAAAAFAACAAAAJAACd2dodAEAAABpdGFsAQkAAQAUAAQAAwABAAIBCgAAAAAAAQAAAAEAAAAAAQcCvAAAA2YAeAMp//MDKf/zAvwAIwL8ACMBrQAkAa0AJALzACMDrAAeA68ALQOvAC0DLwAjAzsADAEKAAAAAAAUAAAAAAFTAAAABAKfArwABQAAArwCigAAAIwCvAKKAAAB3QAyAPoAAAIAAAAAAAAAAACgAAD/UAAAWwAAAAAAAAAAcHlycwCgACADCAPK/vIAAASeAQ4AAACTAAAAAAISAwIAAAAgAAMAAAACAAAAAwAAABQAAwABAAAAFAAEAIAAAAAcABAAAwAMACAAQQBFAEkATABPAFIAVADEAMsAzwDWAwj//wAAACAAQQBFAEkATABOAFIAVADEAMsAzwDWAwj////t/8D/vv+8/7v/uv+5/7j/Pv85/zf/NP0GAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAKACQANAACREZMVAAObGF0bgAOAAQAAAAA//8AAQAAAAFjY21wAAgAAAACAAAAAgAEAEwAPgAKAD4ABgAAAAIAHAAKAAMAAQAkAAEAcAAAAAEAAAADAAMAAAABAF4AAQASAAEAAAADAAEAAQAPAAEAAAABAAgAAQA+AAEABgAAAAIAJgAKAAMAAQASAAEALgAAAAEAAAABAAIAAQABAAwAAAADAAEAEgABABIAAAABAAAAAQABAAEADgAAAAEAAAAKADoAYAADREZMVAAgZ3JlawAUbGF0bgAgAAQAAAAA//8AAQAAAAQAAAAA//8AAwAAAAEAAgADa2VybgAgbWFyawAabWttawAUAAAAAQACAAAAAQABAAAAAQAAAAMApAAuAAgABgAQAAEACgABAAEAigAWAAEAdAAMAAEABAABALcDaAABAAEADgAEAAAAAQAIAAEAZgDqAAEAUAAMAAwAPgA+ADgAOAAyADIALAAmACAAIAA+ABoAAQGdAz4AAQHYAz4AAQHyAz4AAQDiAz4AAQDXAz4AAQGUAz4AAQGPAz4AAgAAABAAAAAKAAEAqQM+AAEAuAKLAAEAAgAOAA8AAgAIAAMBAADCAAwAAgBwAAQAAACYAHoACAAGAAAAAP/0AAAAAAAAAAAAAAAAAAAAAAAAAAD/9AAA/9z/8//7AAAAAP/hAAAAAP+1AAAAAP/y//IAAAAAAAAAAAAAAAAAAP+UAAAAAP/7/7QAAAAAAAAAAP/tAAAAAP/oAAIAAQABAAwAAAABAAEADAADAAMAAQABAAEAAQABAAQAAgACAAEABQABAAEADAADAAMAAQABAAAAAAAFAAQAAgACAAcABgABABYABAAAAAYAOAA4ADIALAAyACYAAQAGAAEAAgAHAAsADAANAAEADP/jAAEADf/ZAAEADf/jAAEADf/WAAEADAAEAAAAAQASAAEAAQANAAIAAf/YAAL/2AAAAAwAlgADAAEECQAAAMoBMgADAAEECQABACIBEAADAAEECQACAAgBCAADAAEECQADAEAAyAADAAEECQAEACwAnAADAAEECQAFABoAggADAAEECQAGACoAWAADAAEECQAOADYAIgADAAEECQEAAAwAFgADAAEECQEHAAgBCAADAAEECQEJAAwACgADAAEECQEKAAoAAABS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) format('truetype');
+}
+/* Copyright 2012 Google Inc. All Rights Reserved.
+
+This Font Software is licensed under the SIL Open Font License,
+Version 1.1.
+
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font
+creation efforts of academic and linguistic communities, and to
+provide a free and open framework in which fonts may be shared and
+improved in partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply to
+any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software
+components as distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to,
+deleting, or substituting -- in part or in whole -- any of the
+components of the Original Version, by changing formats or by porting
+the Font Software to a new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed,
+modify, redistribute, and sell modified and unmodified copies of the
+Font Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components, in
+Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the
+corresponding Copyright Holder. This restriction only applies to the
+primary font name as presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created using
+the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ *//* Copyright 2012 The Libre Baskerville Project Authors (https://github.com/impallari/Libre-Baskerville) with Reserved Font Name Libre Baskerville.
+
+
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+This license is copied below, and is also available with a FAQ at:
+
+https://openfontlicense.org
+
+
+
+
+
+-----------------------------------------------------------
+
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+
+-----------------------------------------------------------
+
+
+
+PREAMBLE
+
+The goals of the Open Font License (OFL) are to stimulate worldwide
+
+development of collaborative font projects, to support the font creation
+
+efforts of academic and linguistic communities, and to provide a free and
+
+open framework in which fonts may be shared and improved in partnership
+
+with others.
+
+
+
+The OFL allows the licensed fonts to be used, studied, modified and
+
+redistributed freely as long as they are not sold by themselves. The
+
+fonts, including any derivative works, can be bundled, embedded, 
+
+redistributed and/or sold with any software provided that any reserved
+
+names are not used by derivative works. The fonts and derivatives,
+
+however, cannot be released under any other type of license. The
+
+requirement for fonts to remain under this license does not apply
+
+to any document created using the fonts or their derivatives.
+
+
+
+DEFINITIONS
+
+"Font Software" refers to the set of files released by the Copyright
+
+Holder(s) under this license and clearly marked as such. This may
+
+include source files, build scripts and documentation.
+
+
+
+"Reserved Font Name" refers to any names specified as such after the
+
+copyright statement(s).
+
+
+
+"Original Version" refers to the collection of Font Software components as
+
+distributed by the Copyright Holder(s).
+
+
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+
+or substituting -- in part or in whole -- any of the components of the
+
+Original Version, by changing formats or by porting the Font Software to a
+
+new environment.
+
+
+
+"Author" refers to any designer, engineer, programmer, technical
+
+writer or other person who contributed to the Font Software.
+
+
+
+PERMISSION & CONDITIONS
+
+Permission is hereby granted, free of charge, to any person obtaining
+
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+
+redistribute, and sell modified and unmodified copies of the Font
+
+Software, subject to the following conditions:
+
+
+
+1) Neither the Font Software nor any of its individual components,
+
+in Original or Modified Versions, may be sold by itself.
+
+
+
+2) Original or Modified Versions of the Font Software may be bundled,
+
+redistributed and/or sold with any software, provided that each copy
+
+contains the above copyright notice and this license. These can be
+
+included either as stand-alone text files, human-readable headers or
+
+in the appropriate machine-readable metadata fields within text or
+
+binary files as long as those fields can be easily viewed by the user.
+
+
+
+3) No Modified Version of the Font Software may use the Reserved Font
+
+Name(s) unless explicit written permission is granted by the corresponding
+
+Copyright Holder. This restriction only applies to the primary font name as
+
+presented to the users.
+
+
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+
+Software shall not be used to promote, endorse or advertise any
+
+Modified Version, except to acknowledge the contribution(s) of the
+
+Copyright Holder(s) and the Author(s) or with their explicit written
+
+permission.
+
+
+
+5) The Font Software, modified or unmodified, in part or in whole,
+
+must be distributed entirely under this license, and must not be
+
+distributed under any other license. The requirement for fonts to
+
+remain under this license does not apply to any document created
+
+using the Font Software.
+
+
+
+TERMINATION
+
+This license becomes null and void if any of the above conditions are
+
+not met.
+
+
+
+DISCLAIMER
+
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+ */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body header b{font-family:NoelBrand,serif;font-size:clamp(13px,4.1vw,21px)}
+body h1{font-family:NoelSC,serif}
+body .date,body .en{font-family:NoelItalic,serif}
 </style><main><canvas aria-label="可拖动旋转的立体圣诞树"></canvas><header><b>✧ &nbsp; NOËL ATELIER</b><small>圣诞记忆树</small></header><section class="intro"><span class="date">December 25, 2026</span><h1>冬夜来信</h1><div class="en">Letters from Noël</div><p id="gift"></p><div id="quest" role="status"></div><div class="actions"><button id="studioBtn" class="primary">DIY 我的树</button><button id="magic">摘星点灯</button><button id="edit">写贺卡</button><button id="lounge">冬夜游乐屋</button><button id="decorate">挂饰品</button><button hidden id="light">点亮祝福</button></div></section><aside id="magicTools"><button id="cam">开启手势</button><span role="status" id="message"></span></aside><div id="monitor" hidden><video muted playsinline id="handVideo"></video><span id="poseLabel">伸出一只手</span></div><div hidden id="drawTools"><span id="drawHint"></span><div><button id="undoStar">撤一颗</button><button id="saveStars">点亮星座</button><button id="cancelStars">取消</button></div></div><footer><span>拖动旋转 · 轻点放烟花</span><span class="sceneName">❄ &nbsp; 午夜雪夜</span><button id="replay" hidden>再下一场流星雨</button></footer></main>
 <section id="studio" hidden><div class="studioHead"><h2>圣诞树工坊</h2><button id="entrance">重播出场</button><button id="studioClose">完成</button></div><label>整树配色</label><div id="swatches"></div><div class="studioGrid"><label>作品造型<select id="shape"><option value="rose">粉钻心愿</option><option value="silver">极光雪松</option><option value="dawn">蓝金晨曦</option><option value="gala">红金礼物树</option><option value="dust">银河星尘</option><option value="bloom">樱雪花树</option><option value="classic">经典云杉</option><option value="wreath">冬青花环树</option><option value="slim">高挑冷杉</option><option value="wide">圆润矮松</option></select></label><label>树顶<select id="topper"><option value="star">五角星</option><option value="moon">弯月</option><option value="heart">爱心</option></select></label><label>灯串节奏<select id="rhythm"><option value="glint">星光闪烁</option><option value="wave">追光流转</option><option value="steady">常亮</option></select></label><label>夜空<select id="skyStyle"><option value="plain">静夜</option><option value="aurora">极光帷幕</option><option value="lanterns">天灯巡游</option></select></label><label>雪量<select id="snowAmt"><option value="0">晴夜</option><option value="1">细雪</option><option value="2">漫天雪</option></select></label><label>枝叶颜色<input id="leaf" type="color"></label><label>灯光颜色<input id="lamp" type="color"></label></div><div class="studioHead"><button id="draftSave">保存到本机</button><button id="poster">导出 PNG</button><select id="duration" aria-label="视频时长"><option value="20">20 秒</option><option value="30">30 秒</option></select><button id="clip">导出视频</button><button id="toHang">挂饰品</button></div><small id="studioNote" role="status"></small></section><div id="tray" hidden><span id="tip">选一种饰品，再点想挂的位置</span><div id="choices"><button data-shape="ball">● 红球</button><button data-shape="bell">♢ 金铃</button><button data-shape="bow">୨୧ 丝带</button><button data-shape="cane">糖杖</button><button data-shape="crystal">冰晶</button><button id="undoHang">撤一件</button><button id="finish">完成</button></div></div><div id="concertActions" hidden><button id="concertGift" hidden>拆礼物</button><button id="musicDock" hidden>结束聆听</button></div><dialog id="arcade"><div class="studioHead"><h2>冬夜游乐屋</h2><button id="leaveArcade">收起</button></div><div class="modes"><button id="sketch">✧ 画星座</button><button id="album">❖ 挂件收藏册</button><button id="trials">✴ 手势寻宝</button><button id="compose">♫ 八音盒</button><button id="echo">✦ 灯语挑战</button><button id="wrap">✉ 树下礼物</button></div><div id="playArea"></div></dialog><section id="trialBar" hidden><strong id="trialName"></strong><span id="trialHint" role="status"></span><div id="posePad" hidden><button data-pose="open">张掌</button><button data-pose="pinch">捏合</button><button data-pose="fist">握拳</button></div><button id="claim" hidden>选一根树枝挂上</button><button id="quitTrial">收起</button></section><dialog id="present"><small id="giftCounter"></small><h2 id="giftTitle">树下礼物</h2><img id="giftImage" hidden alt="礼盒里的照片"><p id="presentText"></p><button id="nextGift">拆下一份</button> <button id="closePresent">收好</button></dialog><dialog id="editor"><h2>布置我的树</h2><label>送给<input id="who" maxlength="24"></label><label>树下的祝福<textarea id="wish" rows="2" maxlength="100"></textarea></label><label>挂上照片（最多六张）<input id="files" type="file" accept="image/*" multiple></label><p id="status" role="status"></p><button id="done" class="primary">看我的树</button> <button id="send">下载分享贺卡</button></dialog><dialog id="photoView"><img alt="树上的回忆"><button id="nextPic">下一张</button> <button id="closePic">收起照片</button></dialog><script id="card" type="application/json">{}</script>
 <script>
@@ -179,8 +482,8 @@ function musicBurst(now){
  bloom(x,y,fx.side===1?lampColor:'#d9c7ef');fx.side*=-1;fx.burst=now
 }
 function concertWeather(now,w,h){
- const fx=performanceFx;if(!fx)return;let age=Math.max(0,(now-fx.start)/1000);
- const calm=quietMotion.matches;ctx.save();
+ const fx=clipWeather||performanceFx;if(!fx||now<fx.start)return;let age=Math.max(0,(now-fx.start)/1000);
+ const calm=!clipWeather&&quietMotion.matches;ctx.save();
  // Offset each trail in time so the sky is already moving on the first frame.
  if(!calm){ctx.save();ctx.globalCompositeOperation='lighter';
  for(let i=0;i<5;i++){
@@ -793,15 +1096,44 @@ data[id]=e.target.value;syncEntrance();if(id==='lamp'){data.ribbon=[];updateQues
 $('#studioClose').onclick=closeStudio;$('#toHang').onclick=()=>{closeStudio();$('#decorate').click()};
 $('#undoHang').onclick=()=>{$('#tip').textContent=data.ornaments.pop()?'已撤下最后一件':'还没有亲手挂上的饰品'};
 $('#draftSave').onclick=()=>{try{if(location.protocol==='file:'){$('#studioNote').textContent='请用「写贺卡」下载更新后的作品。';return}localStorage.setItem(storageKey,JSON.stringify({version:1,tree:data}));$('#studioNote').textContent='已保存。用这个浏览器再次打开即可继续。'}catch{$('#studioNote').textContent='本机存储不可用，请下载分享贺卡。'}};
-function paintCardFrame(out){const w=cv.clientWidth,h=cv.clientHeight;const c=out.getContext('2d'),pal=palettes[data.theme]||palettes.gold;
- c.setTransform(1,0,0,1,0,0);const bg=c.createRadialGradient(out.width*.68,out.height*.58,0,out.width*.68,out.height*.58,out.width*.8);bg.addColorStop(0,activeScene[0]);bg.addColorStop(1,activeScene[1]);c.fillStyle=bg;c.fillRect(0,0,out.width,out.height);c.drawImage(cv,0,0,out.width,out.height);
- c.scale(out.width/w,out.height/h);let small=w<=720;c.fillStyle=activeScene[2];c.font=(small?24:36)+'px serif';c.fillText(data.who?'致 '+data.who:'冬夜来信',w*.07,h*(small?.14:.36),w*(small?.85:.4));
- c.font=(small?15:18)+'px serif';let line='',y=h*(small?.19:.42),max=w*(small?.83:.34);for(const ch of data.wish){if(ch.charCodeAt(0)===10||c.measureText(line+ch).width>max){c.fillText(line,w*.07,y);y+=22;line=''}if(ch.charCodeAt(0)!==10)line+=ch}c.fillText(line,w*.07,y);
+function paintCardFrame(out,showTree=true){const w=cv.clientWidth,h=cv.clientHeight;const c=out.getContext('2d'),pal=palettes[data.theme]||palettes.gold;
+ c.setTransform(1,0,0,1,0,0);const bg=c.createRadialGradient(out.width*.68,out.height*.58,0,out.width*.68,out.height*.58,out.width*.8);bg.addColorStop(0,activeScene[0]);bg.addColorStop(1,activeScene[1]);c.fillStyle=bg;c.fillRect(0,0,out.width,out.height);if(showTree)c.drawImage(cv,0,0,out.width,out.height);
+ c.scale(out.width/w,out.height/h);
+ const portrait=w<=720&&h>w*.76;
+ const margin=w*.07,limit=w*(portrait?.86:.38);
+ const unit=Math.min(w/390,h/760,portrait?1.65:1.35);
+ c.fillStyle=activeScene[2];c.textBaseline='middle';
+ c.font='bold '+17*unit+'px NoelBrand,serif';
+ c.fillText($('header b').textContent,w*.06,h*.043,w*.84);
+ c.globalAlpha=.28;c.fillRect(w*.06,h*.081,w*.88,1);c.globalAlpha=1;
+ const top=portrait?h*.112:h*.32;
+ c.font='italic '+13*unit+'px NoelItalic,serif';
+ c.fillText($('.date').textContent,margin,top,limit);
+ c.font=37*unit+'px NoelSC,serif';
+ c.fillText($('h1').textContent,margin,top+36*unit,limit);
+ c.font='italic '+20*unit+'px NoelItalic,serif';
+ c.fillText($('.en').textContent,margin,top+74*unit,limit);
+ const wish=(data.who?'致 '+data.who+'\n':'')+data.wish;
+ const start=top+105*unit;
+ let size=15*unit,lines;
+ do{
+  c.font=size+'px system-ui,sans-serif';
+  lines=[];let line='';
+  for(const ch of wish){
+   if(ch==='\n'||c.measureText(line+ch).width>limit){lines.push(line);line=''}
+   if(ch!=='\n')line+=ch;
+  }
+  lines.push(line);
+  if(start+size*(lines.length*1.32-.6)<h*(portrait?.31:.89)||size<=9*unit)break;
+  size-=unit;
+ }while(true);
+ lines.forEach((line,i)=>c.fillText(line,margin,start+i*size*1.32,limit));
  }
-$('#poster').onclick=()=>{const out=document.createElement('canvas');out.width=cv.width;out.height=cv.height;paintCardFrame(out);
+$('#poster').onclick=async()=>{await document.fonts.ready;const out=document.createElement('canvas');out.width=cv.width;out.height=cv.height;paintCardFrame(out);
  out.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement('a');a.download='我的圣诞树.png';a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)},'image/png')};
+let clipWeather=null;
 let clipURL='';
-$('#clip').onclick=()=>{
+$('#clip').onclick=async()=>{await document.fonts.ready;
  const button=$('#clip'),note=$('#studioNote');
  const formats=window.MediaRecorder?['video/mp4;codecs=avc1.420028','video/mp4','video/webm;codecs=vp8','video/webm'].filter(t=>MediaRecorder.isTypeSupported(t)):[];
  const seconds=Number($('#duration').value);
@@ -811,7 +1143,7 @@ $('#clip').onclick=()=>{
  const out=document.createElement('canvas'),scale=(index?1280:1920)/Math.max(cv.clientWidth,cv.clientHeight);
  out.width=Math.max(2,Math.round(cv.clientWidth*scale/2)*2);out.height=Math.max(2,Math.round(cv.clientHeight*scale/2)*2);
  let media,recorder,timer;
- const cleanup=()=>{exportEdge=0;clearInterval(timer);media?.getTracks().forEach(track=>track.stop());button.disabled=false;button.textContent='导出视频'};
+ const cleanup=()=>{clipWeather=null;exportEdge=0;clearInterval(timer);media?.getTracks().forEach(track=>track.stop());button.disabled=false;button.textContent='导出视频'};
  try{
  paintCardFrame(out);media=out.captureStream(24);recorder=new MediaRecorder(media,{mimeType:type,videoBitsPerSecond:index?5000000:10000000});
  const parts=[];let failed=false;
@@ -838,7 +1170,8 @@ $('#clip').onclick=()=>{
   note.append(share);
  }
  };
- if(!document.querySelector('#entrance').hidden){replayEntrance();out.getContext('2d').fillStyle='#081813';out.getContext('2d').fillRect(0,0,out.width,out.height)}
+ if(!document.querySelector('#entrance').hidden){replayEntrance();paintCardFrame(out,false)}
+ clipWeather={start:performance.now()+($('#entrance').hidden?0:4200+openingSeconds()*1000)};
  exportEdge=index?1280:1920;recorder.start();button.disabled=true;note.textContent='正在录制树和祝福，请保持页面打开。';
  const end=performance.now()+seconds*1000;button.textContent='录制中 '+seconds+' 秒';
  timer=setInterval(()=>{const left=end-performance.now();if(left<=0){clearInterval(timer);if(recorder.state==='recording')recorder.stop();return}paintCardFrame(out);button.textContent='录制中 '+Math.ceil(left/1000)+' 秒'},1000/24)
