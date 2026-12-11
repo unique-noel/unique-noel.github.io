@@ -715,9 +715,32 @@ function syncPrizes(){
  for(const kind of data.trophies){const b=document.createElement('button');b.dataset.earned=kind;b.dataset.shape=kind;b.textContent=trophies[kind];b.onclick=()=>choose(kind);$('#choices').insertBefore(b,$('#undoHang'))}
 }
 syncPrizes();
-const puzzlePhoto=new Image();
-if(data.puzzlePhoto)puzzlePhoto.src=data.puzzlePhoto;
+const frameSlots=[[.55,0],[.32,-.5],[.73,.59],[.49,.68],[.74,-.65],[.91,.03]];
+data.puzzlePhotos=Array.isArray(data.puzzlePhotos)?data.puzzlePhotos:(data.puzzlePhoto?[data.puzzlePhoto]:[]);
+delete data.puzzlePhoto;
+const puzzleImages=data.puzzlePhotos.map(url=>{
+ const image=new Image();image.src=url;return image
+});
+let frameIndex=-1;
+function showFrame(index){
+ frameIndex=index;
+ $('#photoView img').src=data.puzzlePhotos[index];
+ $('#nextPic').hidden=puzzleImages.length<2;
+ $('#removeFrame').hidden=false;
+ if(!$('#photoView').open)$('#photoView').showModal();
+}
+const removeFrame=document.createElement('button');
+removeFrame.id='removeFrame';removeFrame.textContent='从树上取下';removeFrame.hidden=true;
+$('#nextPic').after(removeFrame);
+removeFrame.onclick=()=>{
+ data.puzzlePhotos.splice(frameIndex,1);puzzleImages.splice(frameIndex,1);
+ $('#photoView').close();
+};
+$('#photoView').addEventListener('close',()=>{frameIndex=-1;removeFrame.hidden=true});
 function pickPuzzle(){
+ if(puzzleImages.length>=frameSlots.length){
+  panel('pickPuzzle','<p>已挂满 6 张照片。点树上的照片，选择「从树上取下」后就能再挂。</p>');return
+ }
  panel('pickPuzzle','<p>选一张照片，点按或捏合两块交换位置。拼好后可将照片挂到树上。</p><input aria-label="选择拼图照片" type="file" accept="image/*"><p role="status"></p>');
  const area=$('#playArea'),input=area.querySelector('input'),status=area.lastChild;
  async function load(url){
@@ -725,7 +748,7 @@ function pickPuzzle(){
   await photo.decode();
   if(input.isConnected&&$('#arcade').open)startTrial('puzzle',photo);
  }
- for(const url of new Set([data.puzzlePhoto,...data.photos].filter(Boolean))){
+ for(const url of new Set([...data.puzzlePhotos,...data.photos].filter(Boolean))){
   const button=document.createElement('button'),thumb=new Image();
   thumb.src=url;thumb.alt='用这张照片拼图';thumb.width=62;button.append(thumb);
   button.onclick=()=>load(url).catch(()=>status.textContent='请重新选择照片');area.append(button);
@@ -977,7 +1000,8 @@ $('#album').onclick=()=>{
 };
 $('#quitTrial').onclick=endTrial;$('#claim').onclick=()=>{if(!trial?.complete)return;const k=trial.kind;
  if(k==='puzzle'){
-  data.puzzlePhoto=trial.photo.src;puzzlePhoto.src=data.puzzlePhoto;
+  data.puzzlePhotos.push(trial.photo.src);
+  puzzleImages.push(trial.photo);
   angle=0;endTrial();bloom(scene.x,scene.y+scene.H*.59,lampColor);return
  }
  endTrial();choose(k);$('#tip').textContent='指向枝头捏合，或轻点枝头挂上「'+trophies[k]+'」'};
@@ -1347,10 +1371,15 @@ ctx.save();ctx.globalAlpha=1-blend;if(!artTree)for(let i=0;i<46;i++){let b=Math.
  dot(px,py,r,glass);dot(px-r*.32,py-r*.4,r*.14,'#ffffff')}
 ctx.restore();if(data.shape==='wreath'&&blend<.03)drawHolly();hits.length=0;
 const charms=data.ornaments.concat(images.map((im,i)=>({b:.32+i*.107,a:Math.PI/2+i*golden,kind:'photo',i})));
-if(data.puzzlePhoto&&puzzlePhoto.naturalWidth)charms.push({b:.55,a:Math.PI/2,kind:'portrait'});
+puzzleImages.forEach((image,i)=>{
+ if(!image.naturalWidth||!frameSlots[i])return;
+ const [b,offset]=frameSlots[i];
+ charms.push({b,a:Math.PI/2+offset,kind:'portrait',i});
+});
 ctx.save();ctx.globalAlpha=reveal;
 for(const o of charms){let depth=Math.sin(o.a+angle);if(depth<-.08&&blend<.1)continue;let radius=Math.pow(o.b,.84)*R*.96,px=x+Math.cos(o.a+angle)*radius,py=y+o.b*H+depth*radius*.19,r=(o.kind==='photo'?H*.032:H*.022)*(1+.19*depth);
 px+=blend*(Math.cos(o.a+angle)*R*.5);py+=blend*(Math.sin(o.a+t*.5)*H*.14);if(o.kind==='portrait'){
+ const puzzlePhoto=puzzleImages[o.i];
  const scale=H*.12/Math.max(puzzlePhoto.naturalWidth,puzzlePhoto.naturalHeight);
  const pw=puzzlePhoto.naturalWidth*scale,ph=puzzlePhoto.naturalHeight*scale;
  r=H*.081; // Keep the original touch target around the smaller photo.
@@ -1379,8 +1408,8 @@ if(ms-lit<1800&&lit){for(let i=0;i<70;i++){let f=(ms-lit)/1800,a=i*golden;dot(x+
 function choose(kind){placement=kind;document.body.classList.toggle('placing',Boolean(kind));$('#tray').hidden=!kind;document.querySelectorAll('[data-shape]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.shape===kind)))}
 $('#decorate').onclick=()=>{gather();choose('ball');$('#tip').textContent='选一种饰品，再点想挂的位置'};
 $('#finish').onclick=()=>choose(null);document.querySelectorAll('[data-shape]').forEach(btn=>btn.onclick=()=>choose(btn.dataset.shape));
-function showPhoto(i){photoIndex=(i+images.length)%images.length;$('#photoView img').src=data.photos[photoIndex];$('#nextPic').hidden=images.length<2;if(!$('#photoView').open)$('#photoView').showModal()}
-$('#nextPic').onclick=()=>showPhoto(photoIndex+1);
+function showPhoto(i){frameIndex=-1;removeFrame.hidden=true;photoIndex=(i+images.length)%images.length;$('#photoView img').src=data.photos[photoIndex];$('#nextPic').hidden=images.length<2;if(!$('#photoView').open)$('#photoView').showModal()}
+$('#nextPic').onclick=()=>frameIndex>=0?showFrame((frameIndex+1)%puzzleImages.length):showPhoto(photoIndex+1);
 cv.onpointerdown=e=>{drag={x:e.clientX,start:e.clientX,y:e.clientY,moved:false};cv.setPointerCapture(e.pointerId)};
 cv.onpointermove=e=>{if(trial){steer(e.clientX,e.clientY);return}if(drag){if(Math.hypot(e.clientX-drag.start,e.clientY-drag.y)>6)drag.moved=true;if(drag.moved)angle+=(e.clientX-drag.x)*.009;drag.x=e.clientX}};
 cv.onpointercancel=()=>drag=null;
@@ -1391,9 +1420,8 @@ function tapScene(px,py){if(!scene)return;if(trial){steer(px,py);if(['luna','lan
  if(nebulous){let target=targets.find(o=>Math.hypot(px-o.x,py-o.y)<30);if(target)pick(target.i);return}
  if(!placement&&Math.hypot(px-star.x,py-star.y)<star.r){$('#light').click();flurry(px,py,75);return}
  let hit=hits.slice().reverse().find(v=>Math.hypot(px-v.px,py-v.py)<v.S/2+4);
- if(!placement&&hits.some(v=>v.o.kind==='portrait'&&Math.hypot(px-v.px,py-v.py)<v.S/2+4)){
-  $('#photoView img').src=data.puzzlePhoto;$('#nextPic').hidden=true;$('#photoView').showModal();return
- }
+ const frame=hits.slice().reverse().find(v=>v.o.kind==='portrait'&&Math.hypot(px-v.px,py-v.py)<v.S/2+4);
+ if(!placement&&frame){showFrame(frame.o.i);return}
  if(!placement&&hit?.o.kind==='photo'){showPhoto(hit.o.i);return}
  let b=(py-y)/H;if(b<=.04||b>1.1||Math.abs(px-x)>Math.pow(b,.84)*R+8){if(placement)$('#tip').textContent='点树冠里的一根枝条';return}
  if(placement){if(data.ornaments.length>=80){$('#tip').textContent='这棵树已挂满';return}
@@ -1592,5 +1620,5 @@ $('#cam').onclick=async()=>{
  }catch(err){if(id===attempt)stopHands(cameraError(err,phase))}finally{clearTimeout(deadline)}
 };
 window.addEventListener('pagehide',()=>{stopHands('');const pending=handReady;handReady=null;pending?.then(model=>model.close(),()=>{})});
-$('#send').onclick=()=>{apply();let copy=document.documentElement.cloneNode(true);copy.setAttribute('data-shared-card','');copy.querySelector('#studioNote').replaceChildren();copy.querySelector('#clip').disabled=false;copy.querySelector('#clip').textContent='导出视频';copy.querySelectorAll('script[data-hand-asset],script[src^="blob:"]').forEach(el=>el.remove());copy.querySelector('#concertActions').hidden=true;copy.querySelector('#musicDock').hidden=true;copy.querySelector('body').classList.remove('listening');copy.querySelector('#trialBar').hidden=true;copy.querySelector('body').classList.remove('hunting');copy.querySelector('#playArea').replaceChildren();copy.querySelector('#presentText').textContent='';copy.querySelector('#giftImage').removeAttribute('src');copy.querySelector('#giftImage').hidden=true;copy.querySelector('#swatches').replaceChildren();copy.querySelector('#studio').hidden=true;copy.querySelector('body').classList.remove('studioOpen');copy.querySelectorAll('dialog').forEach(el=>el.removeAttribute('open'));copy.querySelector('#monitor').hidden=true;copy.querySelector('#cam').textContent='开启手势';copy.querySelector('#cam').disabled=false;copy.querySelector('#message').textContent='';copy.querySelector('#card').textContent=JSON.stringify(data).replace(/</g,'\\u003c');let url=URL.createObjectURL(new Blob(['<!doctype html>'+copy.outerHTML],{type:'text/html;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='冬夜来信.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);$('#status').textContent='把下载的 HTML 贺卡发给朋友，在浏览器打开即可。'};
+$('#send').onclick=()=>{apply();let copy=document.documentElement.cloneNode(true);copy.setAttribute('data-shared-card','');copy.querySelector('#removeFrame')?.remove();copy.querySelector('#photoView img').removeAttribute('src');copy.querySelector('#studioNote').replaceChildren();copy.querySelector('#clip').disabled=false;copy.querySelector('#clip').textContent='导出视频';copy.querySelectorAll('script[data-hand-asset],script[src^="blob:"]').forEach(el=>el.remove());copy.querySelector('#concertActions').hidden=true;copy.querySelector('#musicDock').hidden=true;copy.querySelector('body').classList.remove('listening');copy.querySelector('#trialBar').hidden=true;copy.querySelector('body').classList.remove('hunting');copy.querySelector('#playArea').replaceChildren();copy.querySelector('#presentText').textContent='';copy.querySelector('#giftImage').removeAttribute('src');copy.querySelector('#giftImage').hidden=true;copy.querySelector('#swatches').replaceChildren();copy.querySelector('#studio').hidden=true;copy.querySelector('body').classList.remove('studioOpen');copy.querySelectorAll('dialog').forEach(el=>el.removeAttribute('open'));copy.querySelector('#monitor').hidden=true;copy.querySelector('#cam').textContent='开启手势';copy.querySelector('#cam').disabled=false;copy.querySelector('#message').textContent='';copy.querySelector('#card').textContent=JSON.stringify(data).replace(/</g,'\\u003c');let url=URL.createObjectURL(new Blob(['<!doctype html>'+copy.outerHTML],{type:'text/html;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='冬夜来信.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);$('#status').textContent='把下载的 HTML 贺卡发给朋友，在浏览器打开即可。'};
 </script></html>
