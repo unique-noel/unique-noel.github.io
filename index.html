@@ -432,7 +432,7 @@ function flurry(px,py,count=55){
 function ornament(px,py,r,kind,ice,time,index){
  ctx.save();ctx.translate(px,py-r*1.8);ctx.rotate(.06*Math.sin(time*1.9+index));
  ctx.strokeStyle='#c8ad79aa';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,r);ctx.stroke();ctx.translate(0,r*1.8);
- if(['drop','moth','orbit','luna'].includes(kind))rareArt(ctx,kind,r*1.17,time);
+ if(['drop','moth','orbit','luna','wishStar','puzzle','deer','beat'].includes(kind))rareArt(ctx,kind,r*1.17,time);
  else if(kind==='lantern'){ctx.strokeStyle='#eec976';ctx.lineWidth=1.8;ctx.shadowBlur=10;ctx.shadowColor='#dbfa74';ctx.fillStyle='#d1e465ab';ctx.fillRect(-r*.57,-r*.52,r*1.14,r*1.2);ctx.strokeRect(-r*.57,-r*.52,r*1.14,r*1.2);ctx.fillStyle='#ab8448';ctx.fillRect(-r*.73,-r*.75,r*1.46,r*.25);sparkle(0,0,r*.57,'#fffcb2')}
  else if(kind==='comet'){ctx.strokeStyle='#b8a1ff';ctx.lineWidth=r*.19;ctx.beginPath();ctx.moveTo(-r*.95,r*.68);ctx.quadraticCurveTo(-r*.1,r*.66,r*.35,-r*.35);ctx.stroke();sparkle(r*.35,-r*.35,r*.82,'#f0d5ff')}
  else if(kind==='cane'){ctx.lineCap='round';ctx.lineWidth=r*.45;ctx.strokeStyle='#fff0dd';ctx.beginPath();ctx.moveTo(-r*.4,r);ctx.lineTo(-r*.4,-r*.5);ctx.arc(0,-r*.5,r*.4,Math.PI,TAU);ctx.stroke();ctx.strokeStyle='#ad3645';ctx.setLineDash([r*.28,r*.34]);ctx.stroke()}
@@ -647,12 +647,37 @@ function wrapGift(i){
  $('#giftBack').onclick=giftDesk;seal.onclick=()=>{const text=$('#secret').value.trim();if(!text&&!photo){msg.textContent='写句留言，或放进一张照片。';return}
  const index=i<0?data.gifts.length:i;data.gifts[index]={title:$('#giftName').value.trim(),text,color,photo};giftPage=Math.floor(index/4);giftDesk();if(scene)flurry(scene.x,scene.y+scene.H,22)};
 }
-const trophies={luna:'星月吊坠',lantern:'萤火提灯',comet:'极光彗星',drop:'六瓣霜花',moth:'月纱蝶',orbit:'星环天仪'};
-const levels={luna:['星夜翻牌',3,'进阶'],lantern:['捉萤火',5,'入门'],comet:['极光指挥家',6,'入门'],drop:['接住初雪',5,'进阶'],moth:['穿过月门',5,'困难'],orbit:['双环合星',3,'典藏']};
+const trophies={wishStar:'流星瓶',puzzle:'水晶相框',deer:'星光麋鹿',beat:'八音盒吊坠',luna:'星月吊坠',lantern:'萤火提灯',comet:'极光彗星',drop:'六瓣霜花',moth:'月纱蝶',orbit:'星环天仪'};
+const levels={wishStar:['流星许愿',6,'入门'],puzzle:['圣诞拼图',1,'进阶'],deer:['雪夜寻鹿',4,'进阶'],beat:['节奏雪花',8,'困难'],luna:['星夜翻牌',3,'进阶'],lantern:['捉萤火',5,'入门'],comet:['极光指挥家',6,'入门'],drop:['接住初雪',5,'进阶'],moth:['穿过月门',5,'困难'],orbit:['双环合星',3,'典藏']};
 function rareArt(c,key,r,time){
  c.save();c.scale(r,r);c.lineWidth=.07;c.shadowBlur=r*.4;c.shadowColor=key==='drop'?'#84deff':key==='moth'?'#f69ad9':'#ffd383';
  const fill=c.createLinearGradient(-1,-1,1,1);fill.addColorStop(0,key==='drop'?'#e1fbff':'#fff0c8');fill.addColorStop(.45,key==='drop'?'#69bfe3':'#e4a7d8');fill.addColorStop(1,key==='drop'?'#4779b6':'#7776b9');c.fillStyle=fill;
- if(key==='drop'){
+ c.lineCap='round';c.strokeStyle='#ffedc3';
+ if(key==='wishStar'){
+  c.beginPath();c.moveTo(-.26,-.94);c.lineTo(-.26,-.51);
+  c.bezierCurveTo(-1.34,.14,-.71,1,.0,.96);c.bezierCurveTo(.71,1,1.34,.14,.26,-.51);
+  c.lineTo(.26,-.94);c.closePath();c.fillStyle='#7bddfa55';c.fill();c.stroke();
+  c.fillStyle='#ffe8a7';c.fillRect(-.34,-1,.68,.2);
+  c.font='1px serif';c.textAlign='center';c.fillText('✦',0,.54);
+ }else if(key==='puzzle'){
+  c.fillRect(-.94,-.84,1.88,1.68);c.strokeRect(-.94,-.84,1.88,1.68);
+  c.fillStyle='#324266';c.fillRect(-.78,-.68,1.56,1.36);
+  c.fillStyle='#fff4ce';c.font='1px serif';c.textAlign='center';c.fillText('❄',0,.36);
+ }else if(key==='deer'){
+  for(const side of [-1,1]){
+   c.save();c.scale(side,1);c.beginPath();c.moveTo(.23,0);c.lineTo(.8,-.68);c.lineTo(.78,-1.06);
+   c.moveTo(.5,-.33);c.lineTo(.39,-.86);c.moveTo(.73,-.58);c.lineTo(1.02,-.66);c.stroke();
+   c.beginPath();c.ellipse(.5,.06,.36,.14,-.52,0,TAU);c.fill();c.restore();
+  }
+  c.beginPath();c.ellipse(0,.36,.48,.62,0,0,TAU);c.fill();
+  c.fillStyle='#302038';for(const side of [-1,1]){c.beginPath();c.arc(side*.21,.27,.065,0,TAU);c.fill()}
+  c.fillStyle='#ff5364';c.beginPath();c.arc(0,.67,.15,0,TAU);c.fill();
+ }else if(key==='beat'){
+  c.fillRect(-.92,.08,1.84,.72);c.strokeRect(-.92,.08,1.84,.72);
+  c.fillStyle='#fff2c8';c.font='1.3px serif';c.textAlign='center';c.fillText('♫',0,-.04);
+  c.fillRect(-.16,.3,.32,.18);
+ }else if(key==='drop'){
+
   c.rotate(.09*Math.sin(time));
   c.lineCap='round';c.lineJoin='round';c.strokeStyle='#d9faff';
   c.lineWidth=.075;c.shadowBlur=r*.16;
@@ -690,10 +715,50 @@ function syncPrizes(){
  for(const kind of data.trophies){const b=document.createElement('button');b.dataset.earned=kind;b.dataset.shape=kind;b.textContent=trophies[kind];b.onclick=()=>choose(kind);$('#choices').insertBefore(b,$('#undoHang'))}
 }
 syncPrizes();
-function startTrial(kind){
+const puzzlePhoto=new Image();
+if(data.puzzlePhoto)puzzlePhoto.src=data.puzzlePhoto;
+function pickPuzzle(){
+ panel('pickPuzzle','<p>选一张照片，点按或捏合两块交换位置。拼好后可将照片挂到树上。</p><input aria-label="选择拼图照片" type="file" accept="image/*"><p role="status"></p>');
+ const area=$('#playArea'),input=area.querySelector('input'),status=area.lastChild;
+ async function load(url){
+  const photo=new Image();photo.src=url;
+  await photo.decode();
+  if(input.isConnected&&$('#arcade').open)startTrial('puzzle',photo);
+ }
+ for(const url of new Set([data.puzzlePhoto,...data.photos].filter(Boolean))){
+  const button=document.createElement('button'),thumb=new Image();
+  thumb.src=url;thumb.alt='用这张照片拼图';thumb.width=62;button.append(thumb);
+  button.onclick=()=>load(url).catch(()=>status.textContent='请重新选择照片');area.append(button);
+ }
+ input.onchange=async()=>{
+  const file=input.files[0];if(!file)return;
+  const url=URL.createObjectURL(file);
+  try{
+   input.disabled=true;status.textContent='正在准备拼图…';
+   const img=new Image();img.src=url;await img.decode();
+   const canvas=document.createElement('canvas'),scale=Math.min(1,1200/Math.max(img.width,img.height));
+   canvas.width=Math.max(1,img.width*scale);canvas.height=Math.max(1,img.height*scale);
+   canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+   await load(canvas.toDataURL('image/jpeg',.9));
+  }catch{status.textContent='照片读取失败，请选 JPG 或 PNG。'}
+  finally{URL.revokeObjectURL(url);input.disabled=false;input.value=''}
+ };
+}
+function startTrial(kind,photo){
+ if(kind==='puzzle'&&!photo){pickPuzzle();return}
+
  gather();choose(null);$('#arcade').close();
  const route=['open','pinch','fist','open','pinch','fist'];if(Math.random()>.5)route.splice(3,3,'pinch','open','fist');
  trial={kind,count:0,route,complete:false,point:null,began:performance.now(),cursor:null,seed:Math.random()*6,feedback:0};document.body.classList.add('hunting');
+ $('#claim').textContent=kind==='puzzle'?'将照片挂上树':'选一根树枝挂上';
+ if(kind==='puzzle'){
+  trial.photo=photo;trial.tiles=[0,1,2,3,4,5];trial.selected=-1;
+  for(let i=5;i>0;i--){
+   const j=Math.floor(Math.random()*i);
+   [trial.tiles[i],trial.tiles[j]]=[trial.tiles[j],trial.tiles[i]];
+  }
+ }
+ if(kind==='beat'){enableAudio();trial.lastBeat=-1;trial.hit=-1}
  if(kind==='luna'){
   trial.deck=['✦','☾','❄','✦','☾','❄'];
   for(let i=5;i>0;i--){
@@ -707,6 +772,13 @@ function startTrial(kind){
 }
 function trialPrompt(){
  const t=trial;if(!t)return;
+ const instructions={wishStar:'划过流星的星头，收集星尘',deer:'在星丛里找到小鹿，捏合或点它',beat:'雪花进圈时捏合，或轻点画面',puzzle:'点按或捏合两块交换位置'};
+ if(t.complete&&t.kind==='puzzle'){
+  $('#trialHint').textContent='拼好了！握拳或点下方按钮，把照片挂到树上。';return
+ }
+ if(!t.complete&&instructions[t.kind]){
+  $('#trialHint').textContent=instructions[t.kind]+(t.kind==='puzzle'?'':' · '+t.count+'/'+levels[t.kind][1]);return
+ }
  $('#trialHint').textContent=t.complete?'已解锁「'+trophies[t.kind]+'」，挂件盒里可以重复取用。':t.kind==='luna'?'点按或捏合翻牌，找出相同图案 · '+t.count+'/3':t.kind==='drop'?'左右移动手指，让瓷碟接住雪花 · '+t.count+'/5':t.kind==='moth'?'沿月光小径穿过亮起的门，离开小径会退一门 · '+t.count+'/5':t.kind==='orbit'?'光珠进入金色弧线时捏合，或轻点画面 · '+t.count+'/3':t.kind==='lantern'?'指向萤火，捏合或轻点捕捉 · '+t.count+'/5':'照着做：'+poseWords[t.route[t.count]]+' · '+t.count+'/6';
 }
 function endTrial(){trial=null;$('#trialBar').hidden=true;document.body.classList.remove('hunting')}
@@ -739,8 +811,82 @@ function paintPairs(t,w,h,now){
  });
  ctx.restore()
 }
+function puzzleBoard(t,w,h){
+ const cols=t.photo.width>t.photo.height?3:2,rows=6/cols;
+ const ratio=t.photo.width/t.photo.height;
+ const width=Math.min(w*.78,h*.48*ratio,480),height=width/ratio;
+ return {cols,rows,left:(w-width)/2,top:h*.44-height/2,dx:width/cols,dy:height/rows}
+}
+function beatClock(t,now){return (now-t.began)/950-1}
+function paintWinterGame(t,ms,w,h){
+ const age=(ms-t.began)/1000;
+ ctx.save();
+ if(t.kind==='puzzle'){
+  const {cols,rows,left,top,dx,dy}=puzzleBoard(t,w,h);
+  const sw=t.photo.width/cols,sh=t.photo.height/rows;
+  ctx.fillStyle=activeScene[1];ctx.fillRect(left-5,top-5,dx*cols+10,dy*rows+10);
+  t.tiles.forEach((tile,i)=>{
+   const x=left+i%cols*dx,y=top+Math.floor(i/cols)*dy;
+   ctx.drawImage(t.photo,tile%cols*sw,Math.floor(tile/cols)*sh,sw,sh,x+2,y+2,dx-4,dy-4);
+   if(t.selected===i){
+    ctx.strokeStyle=lampColor;ctx.lineWidth=4;ctx.strokeRect(x+2,y+2,dx-4,dy-4);
+   }
+  });
+ }else if(t.kind==='wishStar'){
+  const round=Math.floor(age/2.6),f=age/2.6-round;
+  const x=w*(.16+.68*f),y=h*(.23+.15*(1+Math.sin(round*2.8+t.seed))+.15*f);
+  if(t.caught!==round){
+   t.star={x,y,round};
+   const trail=ctx.createLinearGradient(x-85,y-42,x,y);
+   trail.addColorStop(0,lampColor+'00');trail.addColorStop(1,lampColor);
+   ctx.strokeStyle=trail;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x-85,y-42);ctx.lineTo(x,y);ctx.stroke();
+   softLight(x,y,55,lampColor,1);sparkle(x,y,17,lampColor);
+  }
+ }else if(t.kind==='deer'){
+  const gap=Math.min(w*.205,h*.139,110),target=(Math.floor(t.seed*11)+t.count*5)%12;
+  for(let i=0;i<12;i++){
+   const x=w*.5+(i%4-1.5)*gap,y=h*.435+(Math.floor(i/4)-1)*gap+Math.sin(age*2+i)*gap*.12;
+   ctx.fillStyle=activeScene[1];ctx.beginPath();ctx.arc(x,y,gap*.39,0,TAU);ctx.fill();
+   rareAt(x,y,i===target?'deer':['drop','moth','luna'][i%3],gap*.24,ms);
+   if(i===target)t.deer={x,y,r:gap*.43};
+  }
+ }else if(t.kind==='beat'){
+  const beat=beatClock(t,ms),n=Math.floor(beat);
+  if(n>=0&&n!==t.lastBeat){tone([1,1,1,1,1,1,1,3,0,2,1][n%11]);t.lastBeat=n}
+  const r=Math.min(w,h)*.083;
+  ctx.strokeStyle=Math.abs(beat-Math.round(beat))<.23?'#ffffff':lampColor;
+  ctx.lineWidth=3;ctx.beginPath();ctx.arc(w*.5,h*.57,r,0,TAU);ctx.stroke();
+  for(let k=n;k<=n+1;k++){
+   const f=beat-k;if(k<0||k===t.hit||f>.32)continue;
+   rareAt(w*.5,h*(.57+f*.37),'drop',r*.76,ms);
+  }
+ }
+ ctx.restore()
+}
 function trialMove(pose,x,y){
+ if(trial?.complete&&trial.kind==='puzzle'&&pose==='fist'){$('#claim').click();return}
  const t=trial;if(!t||t.complete)return;
+ if(t.kind==='puzzle'&&pose==='pinch'){
+  const {cols,rows,left,top,dx,dy}=puzzleBoard(t,cv.clientWidth,cv.clientHeight);
+  const col=Math.floor((x-left)/dx),row=Math.floor((y-top)/dy);
+  if(col<0||row<0||col>=cols||row>=rows)return;
+  const i=row*cols+col,j=t.selected;
+  if(j<0){t.selected=i;return}
+  [t.tiles[i],t.tiles[j]]=[t.tiles[j],t.tiles[i]];t.selected=-1;
+  if(t.tiles.every((tile,k)=>tile===k))advanceTrial();
+  return
+ }
+ if(t.kind==='deer'&&pose==='pinch'){
+  const d=t.deer;
+  if(d&&Math.hypot(x-d.x,y-d.y)<d.r){t.deer=null;bloom(x,y,lampColor);advanceTrial()}
+  return
+ }
+ if(t.kind==='beat'&&pose==='pinch'){
+  const beat=beatClock(t,performance.now()),n=Math.round(beat);
+  if(n>=0&&n!==t.hit&&Math.abs(beat-n)<.23){t.hit=n;bloom(cv.clientWidth*.5,cv.clientHeight*.57,lampColor);advanceTrial()}
+  return
+ }
+ if(t.kind==='wishStar')return;
  if(t.kind==='luna'){
   if(pose!=='pinch'||t.face.length===2)return;
   const i=moonCards(cv.clientWidth,cv.clientHeight).findIndex(card=>Math.abs(card.x-x)<card.r&&Math.abs(card.y-y)<card.r);
@@ -761,6 +907,13 @@ function trialMove(pose,x,y){
 }
 const moonGates=[[.31,.60],[.40,.43],[.54,.5],[.64,.32],[.73,.47]];
 function steer(x,y){if(!trial||trial.complete)return;const p={x:x/cv.clientWidth,y:y/cv.clientHeight};trial.cursor=p;
+ if(trial.kind==='wishStar'&&trial.star){
+  const star=trial.star;
+  if(Math.hypot(x-star.x,y-star.y)<40){
+   trial.caught=star.round;trial.star=null;bloom(star.x,star.y,lampColor);advanceTrial()
+  }
+  return
+ }
  if(trial.kind!=='moth')return;
  let n=trial.count,g=moonGates[n],w=cv.clientWidth,h=cv.clientHeight,dist=(a,b)=>Math.hypot((a.x-b[0])*w,(a.y-b[1])*h);
  if(n){let a=moonGates[n-1],dx=(g[0]-a[0])*w,dy=(g[1]-a[1])*h,f=Math.max(0,Math.min(1,((p.x-a[0])*w*dx+(p.y-a[1])*h*dy)/(dx*dx+dy*dy)));
@@ -806,6 +959,7 @@ function paintNewTrial(t,now,w,h){
 function rareAt(x,y,kind,r,ms){ctx.save();ctx.translate(x,y);rareArt(ctx,kind,r,ms/1000);ctx.restore()}
 function paintTrial(ms,w,h){
  if(!trial||trial.complete)return;
+ if(['wishStar','puzzle','deer','beat'].includes(trial.kind)){paintWinterGame(trial,ms,w,h);return}
  if(trial.kind==='luna'){paintPairs(trial,w,h,ms);return}
  if(['drop','moth','orbit'].includes(trial.kind)){paintNewTrial(trial,ms,w,h);return}
  if(trial.kind==='comet'){let sym={open:'✋',pinch:'🤏',fist:'✊'}[trial.route[trial.count]];ctx.save();ctx.textAlign='center';ctx.font='44px system-ui';ctx.fillText(sym,w*.5,h*.36);ctx.restore();return}
@@ -818,10 +972,15 @@ $('#trials').onclick=()=>{panel('trials','<p>开启手势后伸手挑战，也�
 $('#album').onclick=()=>{
  panel('album','<p>已收藏 '+data.trophies.length+' / '+Object.keys(trophies).length+' · 点藏品挂树，点剪影挑战</p><div id="albumGrid"></div>');
  for(const [kind,name] of Object.entries(trophies)){let owned=data.trophies.includes(kind),b=document.createElement('button');b.className='specimen'+(owned?'':' locked');b.innerHTML='<canvas width="168" height="136"></canvas><strong>'+name+'</strong><small>'+levels[kind][2]+' · '+(owned?'已获得':'未解锁')+'</small>';
- const c=b.firstChild.getContext('2d');c.translate(84,70);if(['drop','moth','orbit','luna'].includes(kind))rareArt(c,kind,38,1);else{const colors=kind==='lantern'?['#eef7b2','#849d55']:['#efd8ff','#9274cf'];c.fillStyle=colors[1];c.strokeStyle=colors[0];c.lineWidth=4;if(kind==='lantern'){c.fillRect(-19,-20,38,46);c.strokeRect(-19,-20,38,46);c.fillStyle=colors[0];c.fillRect(-23,-27,46,7);c.fillRect(-3,-9,6,23)}else{c.beginPath();c.moveTo(-35,27);c.quadraticCurveTo(-5,29,12,-10);c.stroke();c.translate(12,-10);c.beginPath();for(let i=0;i<8;i++){let a=i*Math.PI/4,r=i%2?5:22;c.lineTo(Math.cos(a)*r,Math.sin(a)*r)}c.closePath();c.fill()}}
+ const c=b.firstChild.getContext('2d');c.translate(84,70);if(['drop','moth','orbit','luna','wishStar','puzzle','deer','beat'].includes(kind))rareArt(c,kind,38,1);else{const colors=kind==='lantern'?['#eef7b2','#849d55']:['#efd8ff','#9274cf'];c.fillStyle=colors[1];c.strokeStyle=colors[0];c.lineWidth=4;if(kind==='lantern'){c.fillRect(-19,-20,38,46);c.strokeRect(-19,-20,38,46);c.fillStyle=colors[0];c.fillRect(-23,-27,46,7);c.fillRect(-3,-9,6,23)}else{c.beginPath();c.moveTo(-35,27);c.quadraticCurveTo(-5,29,12,-10);c.stroke();c.translate(12,-10);c.beginPath();for(let i=0;i<8;i++){let a=i*Math.PI/4,r=i%2?5:22;c.lineTo(Math.cos(a)*r,Math.sin(a)*r)}c.closePath();c.fill()}}
  b.onclick=()=>{if(!owned){startTrial(kind);return}$('#arcade').close();choose(kind);$('#tip').textContent='选一根枝条挂上「'+name+'」'};$('#albumGrid').append(b)}
 };
-$('#quitTrial').onclick=endTrial;$('#claim').onclick=()=>{if(!trial?.complete)return;const k=trial.kind;endTrial();choose(k);$('#tip').textContent='指向枝头捏合，或轻点枝头挂上「'+trophies[k]+'」'};
+$('#quitTrial').onclick=endTrial;$('#claim').onclick=()=>{if(!trial?.complete)return;const k=trial.kind;
+ if(k==='puzzle'){
+  data.puzzlePhoto=trial.photo.src;puzzlePhoto.src=data.puzzlePhoto;
+  angle=0;endTrial();bloom(scene.x,scene.y+scene.H*.59,lampColor);return
+ }
+ endTrial();choose(k);$('#tip').textContent='指向枝头捏合，或轻点枝头挂上「'+trophies[k]+'」'};
 document.querySelectorAll('[data-pose]').forEach(b=>b.onclick=()=>trialMove(b.dataset.pose,0,0));
 function drawPresent(x,y,H,R,t){giftHits=[];if(!data.gifts.length||nebulous||drafting||trial)return;
  const first=giftPage*4,group=data.gifts.slice(first,first+4),gap=Math.min(56,Math.max(43,R*.42));
@@ -1188,9 +1347,17 @@ ctx.save();ctx.globalAlpha=1-blend;if(!artTree)for(let i=0;i<46;i++){let b=Math.
  dot(px,py,r,glass);dot(px-r*.32,py-r*.4,r*.14,'#ffffff')}
 ctx.restore();if(data.shape==='wreath'&&blend<.03)drawHolly();hits.length=0;
 const charms=data.ornaments.concat(images.map((im,i)=>({b:.32+i*.107,a:Math.PI/2+i*golden,kind:'photo',i})));
+if(data.puzzlePhoto&&puzzlePhoto.naturalWidth)charms.push({b:.55,a:Math.PI/2,kind:'portrait'});
 ctx.save();ctx.globalAlpha=reveal;
 for(const o of charms){let depth=Math.sin(o.a+angle);if(depth<-.08&&blend<.1)continue;let radius=Math.pow(o.b,.84)*R*.96,px=x+Math.cos(o.a+angle)*radius,py=y+o.b*H+depth*radius*.19,r=(o.kind==='photo'?H*.032:H*.022)*(1+.19*depth);
-px+=blend*(Math.cos(o.a+angle)*R*.5);py+=blend*(Math.sin(o.a+t*.5)*H*.14);ornament(px,py,r,o.kind,ice,t,o.a);hits.push({px,py,S:Math.max(30,r*2.3),o})}
+px+=blend*(Math.cos(o.a+angle)*R*.5);py+=blend*(Math.sin(o.a+t*.5)*H*.14);if(o.kind==='portrait'){
+ const scale=H*.15/Math.max(puzzlePhoto.naturalWidth,puzzlePhoto.naturalHeight);
+ const pw=puzzlePhoto.naturalWidth*scale,ph=puzzlePhoto.naturalHeight*scale;
+ r=Math.max(pw,ph)*.54;
+ ctx.save();ctx.fillStyle=activeScene[2];ctx.shadowColor=lampColor;ctx.shadowBlur=8;
+ ctx.fillRect(px-pw/2-3,py-ph/2-3,pw+6,ph+6);ctx.shadowBlur=0;
+ ctx.drawImage(puzzlePhoto,px-pw/2,py-ph/2,pw,ph);ctx.restore();
+ }else ornament(px,py,r,o.kind,ice,t,o.a);hits.push({px,py,S:Math.max(30,r*2.3),o})}
 drawPresent(x,y,H,R,t);ctx.restore();drawBlooms(ms);flakes=flakes.filter(f=>ms-f.start<1600);
 for(let f of flakes){let age=Math.max(0,(ms-f.start)/1000);dot(f.x+f.vx*age,f.y+f.vy*age+115*age*age,f.size,'rgba(255,248,218,'+Math.max(0,1-age/1.6)+')')}
 targets=[];if(blend>.05){ctx.save();ctx.globalAlpha=blend;
@@ -1218,12 +1385,15 @@ cv.onpointerdown=e=>{drag={x:e.clientX,start:e.clientX,y:e.clientY,moved:false};
 cv.onpointermove=e=>{if(trial){steer(e.clientX,e.clientY);return}if(drag){if(Math.hypot(e.clientX-drag.start,e.clientY-drag.y)>6)drag.moved=true;if(drag.moved)angle+=(e.clientX-drag.x)*.009;drag.x=e.clientX}};
 cv.onpointercancel=()=>drag=null;
 cv.onpointerup=e=>{let tap=drag&&!drag.moved;drag=null;if(tap&&scene)tapScene(e.clientX,e.clientY)};
-function tapScene(px,py){if(!scene)return;if(trial){steer(px,py);if(['luna','lantern','orbit'].includes(trial.kind))trialMove('pinch',px,py);return}let {x,y,H,R}=scene;
+function tapScene(px,py){if(!scene)return;if(trial){steer(px,py);if(['luna','lantern','orbit','deer','beat','puzzle'].includes(trial.kind))trialMove('pinch',px,py);return}let {x,y,H,R}=scene;
  const gift=giftHits.find(box=>Math.hypot(px-box.x,py-box.y)<box.r);if(!placement&&gift){readGift(gift.i);bloom(px,py,lampColor);return}
  if(drafting){placeStar(px,py);return}if(!placement&&skyHit?.some(([x,y])=>Math.hypot(px-x,py-y)<24)){playMeteors();return}
  if(nebulous){let target=targets.find(o=>Math.hypot(px-o.x,py-o.y)<30);if(target)pick(target.i);return}
  if(!placement&&Math.hypot(px-star.x,py-star.y)<star.r){$('#light').click();flurry(px,py,75);return}
  let hit=hits.slice().reverse().find(v=>Math.hypot(px-v.px,py-v.py)<v.S/2+4);
+ if(!placement&&hits.some(v=>v.o.kind==='portrait'&&Math.hypot(px-v.px,py-v.py)<v.S/2+4)){
+  $('#photoView img').src=data.puzzlePhoto;$('#nextPic').hidden=true;$('#photoView').showModal();return
+ }
  if(!placement&&hit?.o.kind==='photo'){showPhoto(hit.o.i);return}
  let b=(py-y)/H;if(b<=.04||b>1.1||Math.abs(px-x)>Math.pow(b,.84)*R+8){if(placement)$('#tip').textContent='点树冠里的一根枝条';return}
  if(placement){if(data.ornaments.length>=80){$('#tip').textContent='这棵树已挂满';return}
