@@ -1351,11 +1351,11 @@ if(data.puzzlePhoto&&puzzlePhoto.naturalWidth)charms.push({b:.55,a:Math.PI/2,kin
 ctx.save();ctx.globalAlpha=reveal;
 for(const o of charms){let depth=Math.sin(o.a+angle);if(depth<-.08&&blend<.1)continue;let radius=Math.pow(o.b,.84)*R*.96,px=x+Math.cos(o.a+angle)*radius,py=y+o.b*H+depth*radius*.19,r=(o.kind==='photo'?H*.032:H*.022)*(1+.19*depth);
 px+=blend*(Math.cos(o.a+angle)*R*.5);py+=blend*(Math.sin(o.a+t*.5)*H*.14);if(o.kind==='portrait'){
- const scale=H*.15/Math.max(puzzlePhoto.naturalWidth,puzzlePhoto.naturalHeight);
+ const scale=H*.12/Math.max(puzzlePhoto.naturalWidth,puzzlePhoto.naturalHeight);
  const pw=puzzlePhoto.naturalWidth*scale,ph=puzzlePhoto.naturalHeight*scale;
- r=Math.max(pw,ph)*.54;
- ctx.save();ctx.fillStyle=activeScene[2];ctx.shadowColor=lampColor;ctx.shadowBlur=8;
- ctx.fillRect(px-pw/2-3,py-ph/2-3,pw+6,ph+6);ctx.shadowBlur=0;
+ r=H*.081; // Keep the original touch target around the smaller photo.
+ ctx.save();ctx.fillStyle=activeScene[2];ctx.shadowColor=lampColor;ctx.shadowBlur=5;
+ ctx.fillRect(px-pw/2-2,py-ph/2-2,pw+4,ph+4);ctx.shadowBlur=0;
  ctx.drawImage(puzzlePhoto,px-pw/2,py-ph/2,pw,ph);ctx.restore();
  }else ornament(px,py,r,o.kind,ice,t,o.a);hits.push({px,py,S:Math.max(30,r*2.3),o})}
 drawPresent(x,y,H,R,t);ctx.restore();drawBlooms(ms);flakes=flakes.filter(f=>ms-f.start<1600);
