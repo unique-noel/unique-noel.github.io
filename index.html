@@ -403,10 +403,30 @@ body.studioOpen #studio .studioHead:first-child{top:-12px}
  body #studio :is(#entrance,#studioClose){padding-inline:5px}
  body #studio .studioGrid,body #studio .exportGrid,body #studio #swatches{grid-template-columns:1fr}
  body #studio :is(.studioGrid,.exportGrid,#swatches)>*{grid-column:1!important}
+}body.studioOpen #studio{width:min(41vw,388px);border-radius:19px;box-shadow:0 15px 46px #0004,inset 0 1px #ffffff0d;scroll-padding-top:94px}
+@media(max-width:550px){body.studioOpen #studio{width:47vw}}
+body.studioOpen #studio .studioHead:first-child{grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;padding-block:12px;margin-bottom:12px}
+body.studioOpen #studio .studioHead:first-child h2{grid-column:1;grid-row:1/3;line-height:1.35;font-size:20px;letter-spacing:.03em}
+body.studioOpen #studio :is(#entrance,#studioClose){box-sizing:border-box;width:76px;height:32px;padding:0;font-size:13px;grid-column:2;grid-row:1}
+body.studioOpen #studio #entrance:not([hidden])+#studioClose{grid-column:2;grid-row:2}
+body #studio #privacy{opacity:.8;overflow-wrap:anywhere;margin:12px 0 4px}
+body #studio .studioGrid label{min-width:0;margin-block:7px}
+body #studio :is(select,input,button){transition:background-color .18s,border-color .18s}
+body #studio :is(select,input,button):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@container(min-width:300px){
+ body.studioOpen #studio .studioHead:first-child{grid-template-columns:1fr auto auto}
+ body.studioOpen #studio #entrance:not([hidden])+#studioClose{grid-column:3;grid-row:1}
+ body.studioOpen #studio .studioHead:first-child h2{grid-row:1;font-size:22px}
+}
+@container(max-width:199px){
+ body.studioOpen #studio .studioHead:first-child{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 4px}
+ body.studioOpen #studio .studioHead:first-child h2{grid-column:1/-1;grid-row:1;font-size:18px}
+ body.studioOpen #studio :is(#entrance,#studioClose){width:100%;grid-row:2;font-size:12px}
+ body.studioOpen #studio #entrance{grid-column:1}
 }</style><main><canvas aria-label="可拖动旋转的立体圣诞树"></canvas><header><b>✧ &nbsp; NOËL ATELIER</b><small>圣诞记忆树</small></header><section class="intro"><span class="date">December 25, 2026</span><h1>冬夜来信</h1><div class="en">Letters from Noël</div><p id="gift"></p><div id="quest" role="status"></div><div class="actions"><button id="studioBtn" class="primary">DIY 我的树</button><button id="magic">摘星点灯</button><button id="edit">写贺卡</button><button id="lounge">冬夜游乐屋</button><button id="decorate">挂饰品</button><button hidden id="light">点亮祝福</button></div></section><aside id="magicTools"><button id="cam">开启手势</button><span role="status" id="message"></span></aside><div id="monitor" hidden><video muted playsinline id="handVideo"></video><span id="poseLabel">伸出一只手</span></div><div hidden id="drawTools"><span id="drawHint"></span><div><button id="undoStar">撤一颗</button><button id="saveStars">点亮星座</button><button id="cancelStars">取消</button></div></div><footer><span>拖动旋转 · 轻点放烟花</span><span class="sceneName">❄ &nbsp; 午夜雪夜</span><button id="replay" hidden>再下一场流星雨</button></footer></main>
 <section id="studio" hidden><div class="studioHead"><h2>圣诞树工坊</h2><button id="entrance">重播出场</button><button id="studioClose">完成</button></div><label>整树配色</label><div id="swatches"></div><div class="studioGrid"><label>作品造型<select id="shape"><option value="rose">粉钻心愿</option><option value="silver">极光雪松</option><option value="dawn">蓝金晨曦</option><option value="gala">红金礼物树</option><option value="dust">银河星尘</option><option value="bloom">樱雪花树</option><option value="classic">经典云杉</option><option value="wreath">冬青花环树</option><option value="slim">高挑冷杉</option><option value="wide">圆润矮松</option></select></label><label>树顶<select id="topper"><option value="star">五角星</option><option value="moon">弯月</option><option value="heart">爱心</option></select></label><label>灯串节奏<select id="rhythm"><option value="glint">星光闪烁</option><option value="wave">追光流转</option><option value="steady">常亮</option></select></label><label>夜空<select id="skyStyle"><option value="plain">静夜</option><option value="aurora">极光帷幕</option><option value="lanterns">天灯巡游</option></select></label><label>雪量<select id="snowAmt"><option value="0">晴夜</option><option value="1">细雪</option><option value="2">漫天雪</option></select></label><label>枝叶颜色<input id="leaf" type="color"></label><label>灯光颜色<input id="lamp" type="color"></label></div><div class="studioHead exportGrid"><button id="draftSave">本机保存</button><button id="toHang">挂饰品</button><button id="poster">导出 PNG</button><select id="duration" aria-label="视频时长"><option value="20">20 秒</option><option value="30">30 秒</option></select><button id="clip">导出视频</button></div><p id="privacy" style="font-size:13px;line-height:1.6">本机存档仅在当前浏览器恢复。下载的贺卡会包含照片和礼物。 <a style="color:inherit" href="?preview=1" target="_blank" rel="noopener">查看访客首页</a></p><small id="studioNote" role="status"></small></section><div id="tray" hidden><span id="tip">选一种饰品，再点想挂的位置</span><div id="choices"><button data-shape="ball">● 红球</button><button data-shape="bell">♢ 金铃</button><button data-shape="bow">୨୧ 丝带</button><button data-shape="cane">糖杖</button><button data-shape="crystal">❄ 雪花</button><button id="undoHang">撤一件</button><button id="finish">完成</button></div></div><div id="concertActions" hidden><button id="concertGift" hidden>拆礼物</button><button id="musicDock" hidden>结束聆听</button></div><dialog id="arcade"><div class="studioHead"><h2>冬夜游乐屋</h2><button id="leaveArcade">收起</button></div><div class="modes"><button id="sketch">✧ 画星座</button><button id="album">❖ 挂件收藏册</button><button id="trials">✴ 手势寻宝</button><button id="compose">♫ 八音盒</button><button id="echo">✦ 灯语挑战</button><button id="wrap">✉ 树下礼物</button></div><div id="playArea"></div></dialog><section id="trialBar" hidden><strong id="trialName"></strong><span id="trialHint" role="status"></span><div id="posePad" hidden><button data-pose="open">张掌</button><button data-pose="pinch">捏合</button><button data-pose="fist">握拳</button></div><button id="claim" hidden>选一根树枝挂上</button><button id="quitTrial">收起</button></section><dialog id="present"><small id="giftCounter"></small><h2 id="giftTitle">树下礼物</h2><img id="giftImage" hidden alt="礼盒里的照片"><p id="presentText"></p><button id="nextGift">拆下一份</button> <button id="closePresent">收好</button></dialog><dialog id="editor"><h2>布置我的树</h2><label>送给<input id="who" maxlength="24"></label><label>树下的祝福<textarea id="wish" rows="2" maxlength="100"></textarea></label><label>挂上照片（最多六张）<input id="files" type="file" accept="image/*" multiple></label><p id="status" role="status"></p><button id="done" class="primary">看我的树</button> <button id="send">下载分享贺卡</button></dialog><dialog id="photoView"><img alt="树上的回忆"><button id="nextPic">下一张</button> <button id="closePic">收起照片</button></dialog><script id="card" type="application/json">{}</script>
 <script>
-const $=s=>document.querySelector(s), cv=$('canvas'),ctx=cv.getContext('2d',{willReadFrequently:true}), data=Object.assign({shape:'silver',who:'',wish:'圣诞快乐！',theme:'gold',photos:[],ornaments:[],ribbon:[],constellation:[]},JSON.parse($('#card').textContent));
+const $=s=>document.querySelector(s), cv=$('canvas'),ctx=cv.getContext('2d',{willReadFrequently:true}), data=Object.assign({shape:'silver',who:'',wish:'圣诞快乐！',theme:'ice',photos:[],ornaments:[],ribbon:[],constellation:[]},JSON.parse($('#card').textContent));
 const palettes={
  gold:['松林金','#406b51','#ffe5a1','#193e31','#071713'],ice:['雾凇蓝','#75a6bc','#d0f2ff','#254e65','#081623'],
  rose:['玫瑰粉','#aa637b','#ffcad9','#593341','#200e1c'],violet:['极光紫','#846fb0','#dcc7ff','#42385c','#130f24'],
@@ -431,7 +451,7 @@ const scenes={
 let exportEdge=0;
 let activeScene,particleColor;
 const defaults={classic:'gold',wide:'gold',slim:'ice',wreath:'ruby',dust:'violet',bloom:'rose',rose:'rose',silver:'ice',dawn:'gold',gala:'ruby'};
-if(data.paletteMode===undefined)data.paletteMode=data.theme==='gold'?'auto':'manual';
+let initialIce=data.paletteMode===undefined&&data.theme==='ice'&&data.shape==='silver';if(data.paletteMode===undefined)data.paletteMode=data.theme==='gold'?'auto':'manual';
 function styleTree(){
  const auto=data.paletteMode==='auto';
  const pal=palettes[auto?defaults[data.shape]:data.theme]||palettes.gold;
@@ -1482,7 +1502,7 @@ autoButton.dataset.key='auto';autoButton.textContent='跟随树形配色';
 autoButton.onclick=()=>{data.paletteMode='auto';data.theme='gold';delete data.leaf;delete data.lamp;styleTree()};
 $('#swatches').append(autoButton);
 for(const [key,pal] of Object.entries(palettes)){const b=document.createElement('button');b.dataset.key=key;b.innerHTML='<i></i>'+pal[0];b.firstChild.style.background=pal[1];
- b.onclick=()=>{data.paletteMode='manual';data.theme=key;delete data.leaf;delete data.lamp;data.ribbon=[];styleTree();updateQuest()};$('#swatches').append(b)}
+ b.onclick=()=>{initialIce=false;data.paletteMode='manual';data.theme=key;delete data.leaf;delete data.lamp;data.ribbon=[];styleTree();updateQuest()};$('#swatches').append(b)}
 styleTree();
 $('#studioBtn').onclick=()=>{gather();$('#studio').hidden=false;document.body.classList.add('studioOpen');$('#studioNote').textContent='';
  for(const [id,fallback] of Object.entries({shape:'classic',skyStyle:'plain',topper:'star',rhythm:'glint',snowAmt:'1'}))$('#'+id).value=data[id]??fallback};
@@ -1497,7 +1517,7 @@ for(const id of ['shape','skyStyle','topper','rhythm','snowAmt','leaf','lamp'])$
  }
 }
 if(id==='topper')delete data.previousTopper;
-data[id]=e.target.value;syncEntrance();if(id==='lamp'){data.ribbon=[];updateQuest()}styleTree()};
+if(id==='shape'&&initialIce){data.paletteMode='auto';initialIce=false}data[id]=e.target.value;syncEntrance();if(id==='lamp'){data.ribbon=[];updateQuest()}styleTree()};
 $('#studioClose').onclick=closeStudio;$('#toHang').onclick=()=>{closeStudio();$('#decorate').click()};
 $('#undoHang').onclick=()=>{$('#tip').textContent=data.ornaments.pop()?'已撤下最后一件':'还没有亲手挂上的饰品'};
 $('#draftSave').onclick=()=>{try{if(location.protocol==='file:'){$('#studioNote').textContent='请用「写贺卡」下载更新后的作品。';return}treeStore().setItem(storageKey,JSON.stringify({version:1,tree:data}));$('#studioNote').textContent=previewOnly?'仅在本次预览中保留':'已保存。用这个浏览器再次打开即可继续。'}catch{$('#studioNote').textContent='本机存储不可用，请下载分享贺卡。'}};
