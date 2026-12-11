@@ -2364,7 +2364,7 @@ const privacy=document.querySelector('#privacy');
 if(location.protocol==='file:')privacy.hidden=true;
 else if(previewOnly)privacy.textContent='访客预览 · 修改只在本次预览中保留';
 else privacy.hidden=false;
-function applyWinterDefaults(){Object.assign(data,{shape:'silver',theme:'violet',paletteMode:'manual',topper:'star',rhythm:'glint',skyStyle:'plain',snowAmt:'1'})}
+function applyWinterDefaults(){Object.assign(data,{shape:'silver',theme:'ice',paletteMode:'manual',topper:'star',rhythm:'glint',skyStyle:'lanterns',snowAmt:'2'})}
 if(location.protocol==='file:'&&$('#card').textContent.trim()==='{}')applyWinterDefaults();
 const storageKey='noel-tree-v1';
 let showingDefault=false;
@@ -2373,9 +2373,9 @@ if(location.protocol!=='file:'&&$('#card').textContent.trim()==='{}'){
  try{
   const saved=JSON.parse(treeStore().getItem(storageKey));
   if(saved?.tree&&[1,2].includes(saved.version)){
-   if(new URLSearchParams(location.search).get('draft')==='1'||saved.version===2){Object.assign(data,saved.tree);showingDefault=false}
+   if(new URLSearchParams(location.search).get('draft')==='1'){Object.assign(data,saved.tree);showingDefault=false}
    else {
-    const link=document.createElement('a');link.href='?draft=1';link.textContent='打开旧存档';link.style.cssText='display:block;color:inherit;padding:10px 0;text-align:center';
+    const link=document.createElement('a');link.href='?draft=1';link.textContent='打开本机存档';link.style.cssText='display:block;color:inherit;padding:10px 0;text-align:center';
     link.id='restoreDraft';$('#draftSave').parentElement.before(link);
    }
   }
@@ -3445,11 +3445,11 @@ const autoButton=document.createElement('button');
 autoButton.dataset.key='auto';autoButton.textContent='跟随树形配色';
 autoButton.onclick=()=>{data.paletteMode='auto';data.theme='gold';delete data.leaf;delete data.lamp;styleTree()};
 $('#swatches').append(autoButton);
-for(const [key,pal] of Object.entries({violet:palettes.violet,...palettes})){const b=document.createElement('button');b.dataset.key=key;b.innerHTML='<i></i>'+pal[0];b.firstChild.style.background=pal[1];
+for(const [key,pal] of Object.entries({ice:palettes.ice,...palettes})){const b=document.createElement('button');b.dataset.key=key;b.innerHTML='<i></i>'+pal[0];b.firstChild.style.background=pal[1];
  b.onclick=()=>{initialCedar=false;data.paletteMode='manual';data.theme=key;delete data.leaf;delete data.lamp;data.ribbon=[];styleTree();updateQuest()};$('#swatches').append(b)}
 styleTree();
 $('#studioBtn').onclick=()=>{gather();$('#studio').hidden=false;document.body.classList.add('studioOpen');$('#studioNote').textContent='';
- for(const [id,fallback] of Object.entries({shape:'silver',skyStyle:'plain',topper:'star',rhythm:'glint',snowAmt:'1'}))$('#'+id).value=data[id]??fallback};
+ for(const [id,fallback] of Object.entries({shape:'silver',skyStyle:'lanterns',topper:'star',rhythm:'glint',snowAmt:'2'}))$('#'+id).value=data[id]??fallback};
 for(const id of ['shape','skyStyle','topper','rhythm','snowAmt','leaf','lamp'])$('#'+id).oninput=e=>{if(id==='shape'){
  replayEntrance();
  if(e.target.value==='rose'){
@@ -3464,7 +3464,7 @@ if(id==='topper')delete data.previousTopper;
 if(id==='shape'&&initialCedar){data.paletteMode='auto';initialCedar=false}data[id]=e.target.value;syncEntrance();if(id==='lamp'){data.ribbon=[];updateQuest()}styleTree()};
 $('#studioClose').onclick=closeStudio;$('#toHang').onclick=()=>{closeStudio();$('#decorate').click()};
 $('#undoHang').onclick=()=>{$('#tip').textContent=data.ornaments.pop()?'已撤下最后一件':'还没有亲手挂上的饰品'};
-$('#draftSave').onclick=()=>{try{if(location.protocol==='file:'){$('#studioNote').textContent='请用「写贺卡」下载更新后的作品。';return}if(document.getElementById('restoreDraft')&&!confirm('保存会覆盖旧存档，继续吗？'))return;treeStore().setItem(storageKey,JSON.stringify({version:2,tree:data}));$('#studioNote').textContent=previewOnly?'仅在本次预览中保留':'已保存。用这个浏览器再次打开即可继续。'}catch{$('#studioNote').textContent='本机存储不可用，请下载分享贺卡。'}};
+$('#draftSave').onclick=()=>{try{if(location.protocol==='file:'){$('#studioNote').textContent='请用「写贺卡」下载更新后的作品。';return}if(document.getElementById('restoreDraft')&&!confirm('保存会覆盖旧存档，继续吗？'))return;treeStore().setItem(storageKey,JSON.stringify({version:2,tree:data}));$('#studioNote').textContent=previewOnly?'仅在本次预览中保留':'已保存。下次在工坊点「打开本机存档」继续。'}catch{$('#studioNote').textContent='本机存储不可用，请下载分享贺卡。'}};
 function paintCardFrame(out,showTree=true){const w=cv.clientWidth,h=cv.clientHeight;const c=out.getContext('2d'),pal=palettes[data.theme]||palettes.gold;
  c.setTransform(1,0,0,1,0,0);const bg=c.createRadialGradient(out.width*.68,out.height*.58,0,out.width*.68,out.height*.58,out.width*.8);bg.addColorStop(0,activeScene[0]);bg.addColorStop(1,activeScene[1]);c.fillStyle=bg;c.fillRect(0,0,out.width,out.height);if(showTree)c.drawImage(cv,0,0,out.width,out.height);
  c.scale(out.width/w,out.height/h);
