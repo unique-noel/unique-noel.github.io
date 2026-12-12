@@ -1,5 +1,5 @@
 // Keep only the public site and static hand assets. Drafts never enter this cache.
-const release='cedar-20261212f';
+const release='cedar-20261212g';
 const home=new URL('./',self.location.href);
 const versioned=new URL('?release='+release,home).href;
 const cacheName='noel-public-v1';
