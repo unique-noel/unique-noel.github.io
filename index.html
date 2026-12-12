@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071915"><title>冬夜来信 · 圣诞记忆树</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081623"><meta name="noel-release" content="cedar-20261212a"><title>冬夜来信 · 圣诞记忆树</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#f6e8c8;background:#071713;font:16px system-ui,"Microsoft Yahei",sans-serif}main{position:relative;min-height:100svh;overflow:hidden;background:radial-gradient(ellipse at 68% 58%,#193e31 0,#102922 29%,#071713 65%,#050f0d)}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}header,footer{position:absolute;left:6vw;right:6vw;display:flex;align-items:center;justify-content:space-between;z-index:1}header{top:24px;border-bottom:1px solid #c2a87644;padding-bottom:17px;font-family:Georgia,serif;letter-spacing:.14em}header b{font-weight:normal;font-size:21px}small,footer{font-size:13px;color:#c4bc9d}.intro{position:absolute;top:34%;left:8%;max-width:35%;pointer-events:none}.date{color:#d6b778;font:italic 20px Georgia}h1{font:normal clamp(44px,5.8vw,96px)/1.25 "Songti SC",SimSun,serif;margin:16px 0;color:#f4e7c3;letter-spacing:.07em}.en{font:italic clamp(23px,3vw,50px) Georgia;color:#caac71}p{line-height:1.8;white-space:pre-line;overflow-wrap:anywhere}.actions{display:flex;gap:10px;flex-wrap:wrap;pointer-events:auto;margin-top:24px}button,.upload{cursor:pointer;border:1px solid #c2a77877;background:#10281f;color:#f3e5c1;border-radius:25px;padding:11px 18px;font:inherit}.primary{background:#e3c996;color:#15291e}footer{bottom:18px;border-top:1px solid #c2a87644;padding-top:12px}dialog{border:1px solid #9a8559;border-radius:18px;background:#102820;color:#f5e8ca;width:min(420px,92vw);padding:25px}dialog::backdrop{background:#020b08b8}dialog h2{font:28px SimSun,serif;margin:0 0 18px}label{display:block;margin:10px 0}input,textarea,select{display:block;width:100%;font:inherit;color:inherit;border:1px solid #9c9a7555;background:#091c16;padding:9px;margin-top:5px;border-radius:7px}#photoView img{width:100%;max-height:60vh;object-fit:contain}#gift{font-size:15px} @media(max-width:720px){header{top:16px}.intro{top:11%;left:7%;max-width:86%}h1{font-size:38px;margin:5px 0}.en{font-size:24px}.date{font-size:15px}.actions{position:fixed;bottom:59px;left:0;right:0;justify-content:center;margin:0}#gift{margin:6px 0;max-height:4em;overflow:auto}footer{font-size:12px}.actions button{padding:10px 15px}}
 #tray{position:fixed;z-index:3;bottom:8%;left:50%;transform:translateX(-50%);background:#10261ff5;border:1px solid #ac956b88;padding:12px 16px;border-radius:18px;text-align:center;width:max-content;max-width:96vw}#tip{font-size:14px}#choices{display:flex;gap:5px;margin-top:8px}#choices button{padding:7px 12px;font-size:14px}button[aria-pressed=true]{color:#102820;background:#e2c28a}body.placing .actions{visibility:hidden}canvas{cursor:grab}body.placing canvas{cursor:crosshair}#photoView{border-radius:20px;text-align:center}#photoView img{border-radius:10px;margin-bottom:10px}@media(max-width:720px){.actions{gap:6px}.actions button{font-size:14px}footer .sceneName{display:none}}#magicTools{position:absolute;top:85px;right:6vw;text-align:right;display:grid;justify-items:end;gap:5px;pointer-events:none;max-width:280px}#cam{pointer-events:auto;padding:6px 12px;font-size:14px}#message{font-size:13px;color:#e4dbbd;text-shadow:0 1px 5px #05110c}#quest{color:#f6d995;font-size:15px;line-height:1.5;margin:10px 0}#quest button{padding:5px 10px;font-size:14px;margin:2px}#quest{pointer-events:auto}button[hidden]{display:none}@media(max-width:720px){#magicTools{top:18px;right:5%;max-width:48%}header small{visibility:hidden}#message{background:#10271f}.intro{top:10%}#quest{margin:4px 0}.actions{flex-wrap:nowrap}}#monitor{position:fixed;z-index:4;right:5%;top:145px;width:124px;aspect-ratio:4/3;border:1px solid #b59963;border-radius:14px;overflow:hidden;background:#10271f;pointer-events:none}#monitor video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}#poseLabel{position:absolute;bottom:0;left:0;right:0;background:#061911c9;color:#fae4b4;text-align:center;font-size:13px}#drawTools{position:fixed;bottom:8%;left:50%;transform:translateX(-50%);background:#11281ff5;border:1px solid #ad986d;border-radius:18px;padding:12px;text-align:center;z-index:3;width:max-content;max-width:96vw}#drawHint{display:block;margin-bottom:7px;font-size:14px}body.drawing .actions,body.drawing .intro{visibility:hidden}button:disabled{opacity:.6}#quest:empty{display:none}@media(max-width:720px){.actions button{padding:9px 11px}#monitor{width:88px;top:78px}#drawTools button{padding:8px 12px}}#magicTools{z-index:6;max-width:min(350px,82vw)}#cam{min-height:44px;padding:8px 16px}header{pointer-events:none}#message:not(:empty){display:block;background:#122c24;border:1px solid #b499624f;border-radius:9px;padding:6px 10px;text-align:left}#monitor{top:174px}@media(max-width:720px){#magicTools{top:10px}#monitor{top:130px}}#studio{position:fixed;z-index:7;left:5vw;top:14%;width:min(355px,94vw);max-height:80svh;overflow:auto;padding:18px 20px;border:1px solid #a3956b88;border-radius:18px;background:#10221ff5;box-shadow:0 12px 36px #0005}.studioHead{display:flex;align-items:center;justify-content:space-between;gap:5px}.studioHead h2{font:26px SimSun,serif;margin:0}.studioHead button{padding:7px 10px;font-size:14px}.studioGrid,#swatches{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.studioGrid label{font-size:14px;margin:5px 0}.studioGrid input[type=color]{padding:2px;height:34px}.studioGrid{margin-bottom:14px}#swatches{grid-template-columns:repeat(3,1fr);gap:5px}#swatches button{border-radius:9px;padding:7px 3px;font-size:13px}#swatches i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px}body.studioOpen .intro{visibility:hidden}#choices{justify-content:center;flex-wrap:wrap}#tray{max-width:min(480px,96vw)}@media(max-width:720px){.actions{flex-wrap:wrap;max-width:98%;margin:auto;gap:4px}.actions button{font-size:13px;padding:9px}.studioOpen #studio{top:auto;bottom:1%;left:3%;width:94%;max-height:42svh}.studioOpen footer{visibility:hidden}}#replay{border:0;background:transparent;border-radius:0;color:inherit;font:inherit;padding:5px 0 5px 10px;white-space:nowrap}#replay:hover,#replay:focus-visible{color:#ffe5ac;text-decoration:underline}footer:has(#replay:not([hidden])) .sceneName{display:none}@media(max-width:500px){footer:has(#replay:not([hidden]))>span:first-child{max-width:55%}}#arcade{max-height:82svh;overflow:auto}.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}.modes button{border-radius:12px;padding:12px 5px}.chimes{display:flex;align-items:flex-start;justify-content:center;gap:7px;padding:10px 0 15px}.chimes button{border-radius:8px 8px 18px 18px;width:16%;padding:0;font-size:16px;background:var(--metal);color:#182823;border:0}.chimes .ring{outline:3px solid white;filter:brightness(1.4);transform:translateY(3px)}#playArea button{margin:2px}#playArea p{margin:10px 0}#presentText{font:21px/1.7 serif;white-space:pre-line}#boxColors{display:flex;gap:5px}#boxColors button[aria-pressed=true]{outline:2px solid #fff}#trialBar{position:fixed;z-index:5;left:50%;bottom:7%;transform:translateX(-50%);width:max-content;max-width:94vw;text-align:center;background:#10251ff2;border:1px solid #aa9569;border-radius:18px;padding:10px 16px}#trialHint{display:block;margin:3px 0 6px;font-size:14px}#trialBar button{padding:6px 12px;font-size:14px}body.hunting .intro,body.hunting footer{visibility:hidden}#playArea .prize{display:block;width:100%;text-align:left;margin:8px 0;border-radius:12px}#albumGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.specimen{display:grid;place-items:center;gap:4px;padding:10px 4px;border-radius:12px;background:radial-gradient(ellipse at 50% 25%,#34433f,#0c1b19);border-color:#857758}.specimen canvas{position:static;width:84px;height:68px;pointer-events:none}.specimen small{font-size:12px}.specimen.locked canvas{filter:saturate(.28);opacity:.68}.specimen.locked{border-style:dashed}.specimen strong{font-weight:500}dialog{max-height:88svh;overflow:auto}@media(min-width:721px) and (max-width:1050px){.intro{max-width:38%;left:5%}.actions{gap:6px}.actions button{padding:9px 12px}#studio{max-width:36vw}}@media(orientation:landscape) and (max-height:520px){header{top:5px}#magicTools{top:8px;right:4%}.intro{top:26%;left:4%;max-width:36%}.actions{position:static;justify-content:flex-start;margin-top:8px;max-width:100%}footer{bottom:4px;padding-top:2px}.date,.en{font-size:14px}h1{font-size:28px}#gift{font-size:12px}.studioOpen #studio{max-height:79svh;width:38%;left:2%;bottom:2%}#tray,#trialBar,#drawTools{bottom:4%}#monitor{top:64px}}@media(max-width:720px){.actions{padding-bottom:env(safe-area-inset-bottom);bottom:max(47px,6svh)}#arcade{max-height:85svh}}#playArea:has(#musicShelf) .chimes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:8px 0}#playArea:has(#musicShelf) .chimes button{width:auto;margin:0;font-size:14px}#musicShelf h3{font:18px serif;margin:14px 0 5px}#musicShelf button{font-size:14px;padding:7px 10px}#myTracks>div,#christmasTracks{display:flex;gap:4px;flex-wrap:wrap}#trackStatus{display:block}#arcade:has(#musicShelf){overflow:auto;overscroll-behavior:contain}#giftImage{width:100%;max-height:42svh;object-fit:contain;border-radius:8px}#giftList{display:grid;gap:5px;margin:10px 0;max-height:20svh;overflow:auto}.giftRow{display:flex;align-items:center;gap:5px}.giftRow span{flex:1;overflow-wrap:anywhere}.giftRow button{padding:5px 10px}#giftThumb{max-width:80px;max-height:72px}#present h2{margin-top:8px}#concertActions{position:fixed;z-index:4;left:5vw;bottom:8%;display:flex;gap:8px}#concertActions[hidden]{display:none}#concertActions button{background:#10271fe8;color:#ffe7b5;font-size:14px}body.listening .intro .actions{visibility:hidden}body.listening .intro{z-index:1;text-shadow:0 1px 7px #081813}@media(max-width:720px){#concertActions{left:50%;bottom:max(48px,7%);transform:translateX(-50%);white-space:nowrap}}@media(max-width:720px){.intro .actions{flex-wrap:nowrap;justify-content:safe center;gap:3px;overflow-x:auto;max-width:100%;padding-inline:3px;box-sizing:border-box}.intro .actions button{flex:none;white-space:nowrap;font-size:clamp(12px,3.3vw,14px);padding:9px clamp(3px,1.4vw,9px)}}@media(max-width:355px){.intro .actions{gap:2px;padding-inline:1px}.intro .actions button{padding-inline:2px}}#studio .studioHead:has(#poster){flex-wrap:wrap}#clipLink{color:#ffe2a2}@media(min-width:721px){.intro .actions{position:fixed;left:4%;right:4%;bottom:max(54px,7svh);max-width:none;justify-content:center;flex-wrap:nowrap}.intro .actions button{white-space:nowrap}}body .date,body .en,body header b,#clipLink{color:var(--accent)}body .actions button,body #cam,body #studio,body dialog,body #studio select,body #studio button:not([data-key]){background-color:var(--night);border-color:var(--accent);color:var(--accent)}body .actions .primary{background:var(--accent);color:var(--night)}#studioNote video{display:block;width:100%;max-height:28svh;margin:8px auto}#studioNote a{display:inline-block;padding:10px}
@@ -423,8 +423,39 @@ body #studio :is(select,input,button):focus-visible{outline:2px solid var(--acce
  body.studioOpen #studio .studioHead:first-child h2{grid-column:1/-1;grid-row:1;font-size:18px}
  body.studioOpen #studio :is(#entrance,#studioClose){width:100%;grid-row:2;font-size:12px}
  body.studioOpen #studio #entrance{grid-column:1}
-}</style><main><canvas aria-label="可拖动旋转的立体圣诞树"></canvas><header><b>✧ &nbsp; NOËL ATELIER</b><small>圣诞记忆树</small></header><section class="intro"><span class="date">December 25, 2026</span><h1>冬夜来信</h1><div class="en">Letters from Noël</div><p id="gift"></p><div id="quest" role="status"></div><div class="actions"><button id="studioBtn" class="primary">DIY 我的树</button><button id="magic">摘星点灯</button><button id="edit">写贺卡</button><button id="lounge">冬夜游乐屋</button><button id="decorate">挂饰品</button><button hidden id="light">点亮祝福</button></div></section><aside id="magicTools"><button id="cam">开启手势</button><span role="status" id="message"></span></aside><div id="monitor" hidden><video muted playsinline id="handVideo"></video><span id="poseLabel">伸出一只手</span></div><div hidden id="drawTools"><span id="drawHint"></span><div><button id="undoStar">撤一颗</button><button id="saveStars">点亮星座</button><button id="cancelStars">取消</button></div></div><footer><span>拖动旋转 · 轻点放烟花</span><span class="sceneName">❄ &nbsp; 午夜雪夜</span><button id="replay" hidden>再下一场流星雨</button></footer></main>
-<section id="studio" hidden><div class="studioHead"><h2>圣诞树工坊</h2><button id="entrance">重播出场</button><button id="studioClose">完成</button></div><label>整树配色</label><div id="swatches"></div><div class="studioGrid"><label>作品造型<select id="shape"><option value="silver" selected>极光雪松</option><option value="rose">粉钻心愿</option><option value="dawn">蓝金晨曦</option><option value="gala">红金礼物树</option><option value="dust">银河星尘</option><option value="bloom">樱雪花树</option><option value="classic">经典云杉</option><option value="wreath">冬青花环树</option><option value="slim">高挑冷杉</option><option value="wide">圆润矮松</option></select></label><label>树顶<select id="topper"><option value="star">五角星</option><option value="moon">弯月</option><option value="heart">爱心</option></select></label><label>灯串节奏<select id="rhythm"><option value="glint">星光闪烁</option><option value="wave">追光流转</option><option value="steady">常亮</option></select></label><label>夜空<select id="skyStyle"><option value="plain">静夜</option><option value="aurora">极光帷幕</option><option value="lanterns">天灯巡游</option></select></label><label>雪量<select id="snowAmt"><option value="0">晴夜</option><option value="1">细雪</option><option value="2">漫天雪</option></select></label><label>枝叶颜色<input id="leaf" type="color"></label><label>灯光颜色<input id="lamp" type="color"></label></div><div class="studioHead exportGrid"><button id="draftSave">本机保存</button><button id="toHang">挂饰品</button><button id="poster">导出 PNG</button><select id="duration" aria-label="视频时长"><option value="20">20 秒</option><option value="30">30 秒</option></select><button id="clip">导出视频</button></div><p id="privacy" style="font-size:13px;line-height:1.6">本机存档仅在当前浏览器恢复。下载的贺卡会包含照片和礼物。 <a style="color:inherit" href="?preview=1" target="_blank" rel="noopener">查看访客首页</a></p><small id="studioNote" role="status"></small></section><div id="tray" hidden><span id="tip">选一种饰品，再点想挂的位置</span><div id="choices"><button data-shape="ball">● 红球</button><button data-shape="bell">♢ 金铃</button><button data-shape="bow">୨୧ 丝带</button><button data-shape="cane">糖杖</button><button data-shape="crystal">❄ 雪花</button><button id="undoHang">撤一件</button><button id="finish">完成</button></div></div><div id="concertActions" hidden><button id="concertGift" hidden>拆礼物</button><button id="musicDock" hidden>结束聆听</button></div><dialog id="arcade"><div class="studioHead"><h2>冬夜游乐屋</h2><button id="leaveArcade">收起</button></div><div class="modes"><button id="sketch">✧ 画星座</button><button id="album">❖ 挂件收藏册</button><button id="trials">✴ 手势寻宝</button><button id="compose">♫ 八音盒</button><button id="echo">✦ 灯语挑战</button><button id="wrap">✉ 树下礼物</button></div><div id="playArea"></div></dialog><section id="trialBar" hidden><strong id="trialName"></strong><span id="trialHint" role="status"></span><div id="posePad" hidden><button data-pose="open">张掌</button><button data-pose="pinch">捏合</button><button data-pose="fist">握拳</button></div><button id="claim" hidden>选一根树枝挂上</button><button id="quitTrial">收起</button></section><dialog id="present"><small id="giftCounter"></small><h2 id="giftTitle">树下礼物</h2><img id="giftImage" hidden alt="礼盒里的照片"><p id="presentText"></p><button id="nextGift">拆下一份</button> <button id="closePresent">收好</button></dialog><dialog id="editor"><h2>布置我的树</h2><label>送给<input id="who" maxlength="24"></label><label>树下的祝福<textarea id="wish" rows="2" maxlength="100"></textarea></label><label>挂上照片（最多六张）<input id="files" type="file" accept="image/*" multiple></label><p id="status" role="status"></p><button id="done" class="primary">看我的树</button> <button id="send">下载分享贺卡</button></dialog><dialog id="photoView"><img alt="树上的回忆"><button id="nextPic">下一张</button> <button id="closePic">收起照片</button></dialog><script id="card" type="application/json">{}</script>
+}
+/* Keep palette and draft controls compact in the phone side panel. */
+body #studio .paletteTitle{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:13px;letter-spacing:.06em;margin:8px 0}
+body #studio .paletteTitle #resetLook{background:transparent;border:0;border-radius:5px;font-size:12px;padding:4px 0;text-underline-offset:3px;text-decoration:underline;color:var(--accent)}
+body #studio #restoreDraft{display:block;color:inherit;padding:10px 0;text-align:center;font-size:13px;text-underline-offset:4px}
+body #studio #swatches{gap:6px}
+body #studio #swatches button{white-space:nowrap}
+@container(max-width:178px){
+ body #studio #swatches{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ body #studio #swatches button[data-key]{grid-column:auto!important;padding-inline:1px;font-size:12px}
+ body #studio #swatches button[data-key=auto]{grid-column:1/-1!important}
+ body #studio #swatches i{width:9px;height:9px;margin-right:3px}
+ body #studio .studioGrid{gap:4px}
+ body.studioOpen #studio .studioGrid label{margin-block:4px}
+ body #studio .paletteTitle{font-size:12px;letter-spacing:0}
+ body #studio .paletteTitle #resetLook{font-size:11px}
+}
+@container(max-width:132px){body #studio .paletteTitle #resetLook{width:100%;text-align:left}}
+body #studio #exportResult{display:grid;gap:7px;justify-items:center}
+body #studio #exportResult:not(:empty){padding:10px 0 5px}
+body #studio #exportResult :is(img,video){max-width:100%;max-height:29svh;border-radius:10px;object-fit:contain}
+body #studio #exportResult :is(a,button){font-size:13px;line-height:1.4;padding:8px 4px;text-align:center;color:var(--accent);text-underline-offset:3px}
+body #studio.exporting #restoreDraft{pointer-events:none}
+body #gift{pointer-events:auto;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--edge) transparent;max-height:24svh}
+@media(max-width:720px){body .intro #gift{line-height:1.55;max-height:3.1em}}
+@media(max-width:720px) and (min-height:750px){body .intro #gift{max-height:4.65em}}
+@container(max-width:209px){
+ body #studio .exportGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ body #studio .exportGrid :is(#draftSave,#poster,#toHang,#duration,#clip){grid-column:auto!important;font-size:12px}
+ body #studio .exportGrid #poster{grid-column:1/-1!important}
+}
+</style><main><canvas aria-label="可拖动旋转的立体圣诞树"></canvas><header><b>✧ &nbsp; NOËL ATELIER</b><small>圣诞记忆树</small></header><section class="intro"><span class="date">December 25, 2026</span><h1>冬夜来信</h1><div class="en">Letters from Noël</div><p id="gift"></p><div id="quest" role="status"></div><div class="actions"><button id="studioBtn" class="primary">DIY 我的树</button><button id="magic">摘星点灯</button><button id="edit">写贺卡</button><button id="lounge">冬夜游乐屋</button><button id="decorate">挂饰品</button><button hidden id="light">点亮祝福</button></div></section><aside id="magicTools"><button id="cam">开启手势</button><span role="status" id="message"></span></aside><div id="monitor" hidden><video muted playsinline id="handVideo"></video><span id="poseLabel">伸出一只手</span></div><div hidden id="drawTools"><span id="drawHint"></span><div><button id="undoStar">撤一颗</button><button id="saveStars">点亮星座</button><button id="cancelStars">取消</button></div></div><footer><span>拖动旋转 · 轻点放烟花</span><span class="sceneName">❄ &nbsp; 午夜雪夜</span><button id="replay" hidden>再下一场流星雨</button></footer></main>
+<section id="studio" hidden><div class="studioHead"><h2>圣诞树工坊</h2><button id="entrance">重播出场</button><button id="studioClose">完成</button></div><div class="paletteTitle"><span>整树配色</span><button type="button" id="resetLook" hidden>恢复默认外观</button></div><div id="swatches"></div><div class="studioGrid"><label>作品造型<select id="shape"><option value="silver" selected>极光雪松</option><option value="rose">粉钻心愿</option><option value="dawn">蓝金晨曦</option><option value="gala">红金礼物树</option><option value="dust">银河星尘</option><option value="bloom">樱雪花树</option><option value="classic">经典云杉</option><option value="wreath">冬青花环树</option><option value="slim">高挑冷杉</option><option value="wide">圆润矮松</option></select></label><label>树顶<select id="topper"><option value="star">五角星</option><option value="moon">弯月</option><option value="heart">爱心</option></select></label><label>灯串节奏<select id="rhythm"><option value="glint">星光闪烁</option><option value="wave">追光流转</option><option value="steady">常亮</option></select></label><label>夜空<select id="skyStyle"><option value="plain">静夜</option><option value="aurora">极光帷幕</option><option value="lanterns" selected>天灯巡游</option></select></label><label>雪量<select id="snowAmt"><option value="0">晴夜</option><option value="1">细雪</option><option value="2" selected>漫天雪</option></select></label><label>枝叶颜色<input id="leaf" type="color"></label><label>灯光颜色<input id="lamp" type="color"></label></div><div class="studioHead exportGrid"><button id="draftSave">本机保存</button><button id="toHang">挂饰品</button><button id="poster">导出 PNG</button><select id="duration" aria-label="视频时长"><option value="20">20 秒</option><option value="30">30 秒</option></select><button id="clip">导出视频</button></div><p id="privacy" style="font-size:13px;line-height:1.6">本机存档仅在当前浏览器恢复。下载的贺卡会包含照片和礼物。 <a style="color:inherit" href="?preview=1" target="_blank" rel="noopener">查看访客首页</a></p><small id="studioNote" role="status"></small><div id="exportResult"></div></section><div id="tray" hidden><span id="tip">选一种饰品，再点想挂的位置</span><div id="choices"><button data-shape="ball">● 红球</button><button data-shape="bell">♢ 金铃</button><button data-shape="bow">୨୧ 丝带</button><button data-shape="cane">糖杖</button><button data-shape="crystal">❄ 雪花</button><button id="undoHang">撤一件</button><button id="finish">完成</button></div></div><div id="concertActions" hidden><button id="concertGift" hidden>拆礼物</button><button id="musicDock" hidden>结束聆听</button></div><dialog id="arcade"><div class="studioHead"><h2>冬夜游乐屋</h2><button id="leaveArcade">收起</button></div><div class="modes"><button id="sketch">✧ 画星座</button><button id="album">❖ 挂件收藏册</button><button id="trials">✴ 手势寻宝</button><button id="compose">♫ 八音盒</button><button id="echo">✦ 灯语挑战</button><button id="wrap">✉ 树下礼物</button></div><div id="playArea"></div></dialog><section id="trialBar" hidden><strong id="trialName"></strong><span id="trialHint" role="status"></span><div id="posePad" hidden><button data-pose="open">张掌</button><button data-pose="pinch">捏合</button><button data-pose="fist">握拳</button></div><button id="claim" hidden>选一根树枝挂上</button><button id="quitTrial">收起</button></section><dialog id="present"><small id="giftCounter"></small><h2 id="giftTitle">树下礼物</h2><img id="giftImage" hidden alt="礼盒里的照片"><p id="presentText"></p><button id="nextGift">拆下一份</button> <button id="closePresent">收好</button></dialog><dialog id="editor"><h2>布置我的树</h2><label>送给<input id="who" maxlength="24"></label><label>树下的祝福<textarea id="wish" rows="2" maxlength="100"></textarea></label><label>挂上照片（最多六张）<input id="files" type="file" accept="image/*" multiple></label><p id="status" role="status"></p><button id="done" class="primary">看我的树</button> <button id="send">下载分享贺卡</button></dialog><dialog id="photoView"><img alt="树上的回忆"><button id="nextPic">下一张</button> <button id="closePic">收起照片</button></dialog><script id="card" type="application/json">{}</script>
 <script>/* mp4-muxer 5.2.2
 MIT License
 
@@ -2352,7 +2383,9 @@ If you want to offset all timestamps of a track such that the first one is zero,
 })();
 if (typeof module === "object" && typeof module.exports === "object") Object.assign(module.exports, Mp4Muxer)
 </script><script>
-const $=s=>document.querySelector(s), cv=$('canvas'),ctx=cv.getContext('2d',{willReadFrequently:!window.WebGL2RenderingContext||/Headless/.test(navigator.userAgent)}), data=Object.assign({shape:'silver',who:'',wish:'圣诞快乐！',theme:'ice',photos:[],ornaments:[],ribbon:[],constellation:[]},JSON.parse($('#card').textContent));
+const $=s=>document.querySelector(s), cv=$('canvas');
+let ctx=cv.getContext('2d');
+const data=Object.assign({shape:'silver',who:'',wish:'圣诞快乐！',theme:'ice',photos:[],ornaments:[],ribbon:[],constellation:[]},JSON.parse($('#card').textContent));
 const palettes={
  gold:['松林金','#406b51','#ffe5a1','#193e31','#071713'],ice:['雾凇蓝','#75a6bc','#d0f2ff','#254e65','#081623'],
  rose:['玫瑰粉','#aa637b','#ffcad9','#593341','#200e1c'],violet:['极光紫','#846fb0','#dcc7ff','#42385c','#130f24'],
@@ -2364,23 +2397,33 @@ const privacy=document.querySelector('#privacy');
 if(location.protocol==='file:')privacy.hidden=true;
 else if(previewOnly)privacy.textContent='访客预览 · 修改只在本次预览中保留';
 else privacy.hidden=false;
-function applyWinterDefaults(){Object.assign(data,{shape:'silver',theme:'ice',paletteMode:'manual',topper:'star',rhythm:'glint',skyStyle:'lanterns',snowAmt:'2'})}
-if(location.protocol==='file:'&&$('#card').textContent.trim()==='{}')applyWinterDefaults();
+const winterDefaults=Object.freeze({shape:'silver',theme:'ice',paletteMode:'manual',topper:'star',rhythm:'glint',skyStyle:'lanterns',snowAmt:'2'});
 const storageKey='noel-tree-v1';
-let showingDefault=false;
-if(location.protocol!=='file:'&&$('#card').textContent.trim()==='{}'){
- applyWinterDefaults();showingDefault=true;
- try{
-  const saved=JSON.parse(treeStore().getItem(storageKey));
-  if(saved?.tree&&[1,2].includes(saved.version)){
-   if(new URLSearchParams(location.search).get('draft')==='1'){Object.assign(data,saved.tree);showingDefault=false}
-   else {
-    const link=document.createElement('a');link.href='?draft=1';link.textContent='打开本机存档';link.style.cssText='display:block;color:inherit;padding:10px 0;text-align:center';
-    link.id='restoreDraft';$('#draftSave').parentElement.before(link);
+const publicHome=$('#card').textContent.trim()==='{}'&&!document.documentElement.hasAttribute('data-shared-card');
+let showingDefault=publicHome;
+function exposeDraft(){
+ if(previewOnly||!publicHome||!showingDefault||$('#restoreDraft'))return;
+ const link=document.createElement('a');
+ link.href='?draft=1';link.textContent='打开本机存档';link.id='restoreDraft';
+ $('#draftSave').parentElement.before(link);
+}
+if(publicHome){
+ Object.assign(data,winterDefaults);
+ if(location.protocol!=='file:'){
+  try{
+   const saved=JSON.parse(treeStore().getItem(storageKey));
+   if(saved?.tree&&[1,2].includes(saved.version)){
+    if(new URLSearchParams(location.search).get('draft')==='1'){
+     Object.assign(data,saved.tree);showingDefault=false;
+     data.skyStyle=saved.tree.skyStyle??'plain';data.snowAmt=saved.tree.snowAmt??'1';
+     data.paletteMode=saved.tree.paletteMode??(data.theme==='gold'?'auto':'manual');
+    }else exposeDraft();
    }
+  }catch{}
+  if('serviceWorker' in navigator&&window.isSecureContext){
+   navigator.serviceWorker.register('./noel-cache.js',{updateViaCache:'none'}).catch(()=>{});
   }
- }catch{}
- if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./noel-cache.js').catch(()=>{});
+ }
 }
 let leaves=[],lampColor='';
 const scenes={
@@ -2409,7 +2452,9 @@ function styleTree(){
  document.body.style.setProperty('--accent',accent);
  document.body.style.setProperty('--night',night);
  $('main').style.background='radial-gradient(ellipse at 68% 58%,'+sky+','+night+' 68%)';$('#leaf').value=leaf;$('#lamp').value=lampColor;
- document.querySelectorAll('#swatches button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===(auto?'auto':data.theme))))}
+ document.querySelectorAll('#swatches button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===(auto?'auto':data.theme))));
+ $('#resetLook').hidden=Object.entries(winterDefaults).every(([k,v])=>data[k]===v)&&!data.leaf&&!data.lamp;
+}
 if(data.shape==='frost')data.shape='silver';
 if(data.shape==='atlas')data.shape='dawn';
 if(!['classic','wide','slim','wreath','dust','rose','silver','dawn','gala','bloom'].includes(data.shape))data.shape='silver';
@@ -3015,42 +3060,57 @@ function ringTree(replay=false){const track=replay===true&&lastListening?lastLis
  if(track?.notes?.length){playScore(track.notes,track.beat);return}
  if(data.song?.length)playScore(data.song.map(n=>[n,1]),335);else if(!data.silentCard){const tune=holidayTunes[0];playScore(tune.score.split(' ').map(v=>{let [n,d]=v.split(':');return [+n,+(d||1)]}),tune.beat)}}
 
-const skyStrips=[];
+// Sample each curtain's gradient once, then update the entire sky in one upload.
 const northernSky=document.createElement('canvas');
-northernSky.width=720;northernSky.height=230;
-const skyBrush=northernSky.getContext('2d',{willReadFrequently:true});
+const skyWidth=northernSky.width=608,skyHeight=northernSky.height=196;
+const skyBrush=northernSky.getContext('2d');
+const skyPixels=skyBrush.createImageData(skyWidth,skyHeight);
+const auroraLayers=[0,1].map(layer=>{
+ const strip=document.createElement('canvas');
+ strip.width=1;strip.height=256;
+ const brush=strip.getContext('2d',{willReadFrequently:true});
+ const glow=brush.createLinearGradient(0,0,0,256);
+ glow.addColorStop(0,'#7676ff00');glow.addColorStop(.37,'#9081ff24');
+ glow.addColorStop(.68,layer?'#76acff50':'#38dec783');
+ glow.addColorStop(.79,layer?'#93beff77':'#62ffd3c9');
+ glow.addColorStop(.86,'#42c4ca44');glow.addColorStop(1,'#358fd500');
+ brush.fillStyle=glow;brush.fillRect(0,0,1,256);
+ return brush.getImageData(0,0,1,256).data;
+});
 let skyFrame=-1;
 function drawAurora(w,h,t){
  const frame=Math.floor(t*15);
  if(frame!==skyFrame){
   skyFrame=frame;
-  skyBrush.clearRect(0,0,720,230);
-  skyBrush.globalCompositeOperation='lighter';
+  const rgba=skyPixels.data;
+  rgba.fill(0);
   for(let layer=0;layer<2;layer++){
-   if(!skyStrips[layer]){
-   const strip=document.createElement('canvas');
-   strip.width=2;strip.height=205;
-   const brush=strip.getContext('2d',{willReadFrequently:true});
-   const light=brush.createLinearGradient(0,0,0,205);
-   light.addColorStop(0,'#7676ff00');light.addColorStop(.37,'#9081ff24');
-   light.addColorStop(.68,layer?'#76acff50':'#38dec783');
-   light.addColorStop(.79,layer?'#93beff77':'#62ffd3c9');
-   light.addColorStop(.86,'#42c4ca44');light.addColorStop(1,'#358fd500');
-   brush.fillStyle=light;brush.fillRect(0,0,2,205);
-   skyStrips[layer]=strip;
-   }
-   for(let i=-25;i<745;i++){
-    const u=i/720,q=t*.12+layer*2.6;
-    const fold=Math.sin(8*u+q+.55*Math.sin(13*u-q));
+   const ramp=auroraLayers[layer],q=t*.12+layer*2.6;
+   for(let i=-32;i<skyWidth+32;i++){
+    const u=i/skyWidth,fold=Math.sin(8*u+q+.55*Math.sin(13*u-q));
     const edge=111+layer*32+fold*23+8*Math.sin(20*u+q)+3*Math.sin(39*u-q);
     const rays=.75+.12*Math.cos(310*u+q)+.09*Math.sin(127*u-q)+.04*Math.sin(780*u);
     const height=.8+.19*Math.sin(10*u-q)+.05*Math.sin(73*u+q);
-    skyBrush.setTransform(1,0,-.16+.1*fold,height,i,edge);
-    skyBrush.globalAlpha=rays*(layer?.19:.36)*(.68+.3*Math.sin(12*u-q));
-    skyBrush.drawImage(skyStrips[layer],0,-165,1.15,205);
+    const gain=rays*(layer?.205:.395)*(.68+.3*Math.sin(12*u-q));
+    const step=256*230/(205*height*skyHeight),start=(165-edge/height)*256/205;
+    for(let y=0;y<skyHeight;y++){
+     const idx=(start+y*step)|0;
+     if(idx<0)continue;
+     if(idx>255)break;
+     const x=i+Math.round((110-y)*(layer?.11:.17));
+     if(x<0||x>=skyWidth)continue;
+     const at=(y*skyWidth+x)*4,p=idx*4;
+     const alpha=ramp[p+3]*gain;
+     if(alpha<.5)continue;
+     const prev=rgba[at+3],sum=prev+alpha,weight=alpha/sum;
+     rgba[at]+=weight*(ramp[p]-rgba[at]);
+     rgba[at+1]+=weight*(ramp[p+1]-rgba[at+1]);
+     rgba[at+2]+=weight*(ramp[p+2]-rgba[at+2]);
+     rgba[at+3]=sum;
+    }
    }
-   skyBrush.resetTransform();
   }
+  skyBrush.putImageData(skyPixels,0,0);
  }
  ctx.save();ctx.globalCompositeOperation='screen';
  ctx.globalAlpha=.76;ctx.drawImage(northernSky,0,0,w,h*.45);ctx.restore();
@@ -3097,7 +3157,7 @@ function frostGlints(t,reveal){
 }
 function paintedSky(w,h,t){
  ctx.save();drawDistantStars(w,h,t);
- if(data.skyStyle==='aurora'||data.shape==='silver'||data.shape==='dawn')drawAurora(w,h,t);
+ if(data.skyStyle==='aurora'||(data.skyStyle!=='plain'&&(data.shape==='silver'||data.shape==='dawn')))drawAurora(w,h,t);
  if(data.skyStyle==='lanterns'){for(let i=0;i<13;i++){let f=((t*.014+i*.137)%1),px=w*((i*.618+.06*Math.sin(t*.17+i)+1)%1),py=h*(1-f),r=2+i%4;ctx.globalAlpha=Math.sin(f*Math.PI)*.72;ctx.fillStyle='#e49d64';ctx.shadowColor='#ffae60';ctx.shadowBlur=9;ctx.beginPath();ctx.moveTo(px-r,py-r);ctx.quadraticCurveTo(px,py-r*2,px+r,py-r);ctx.lineTo(px+r*.55,py+r);ctx.lineTo(px-r*.55,py+r);ctx.fill();ctx.fillStyle='#ffe5a1';ctx.fillRect(px-r*.4,py+r*.35,r*.8,r*.45)}}
  ctx.restore()
 }
@@ -3188,6 +3248,11 @@ function traceOpening(t,elapsed,rose,tint){
  }
  ctx.restore();
 }
+function lightPulse(t,b,phase){
+ if(data.rhythm==='steady')return .64;
+ if(data.rhythm==='wave')return .18+.82*(.5+.5*Math.cos(b*13-t*4))**3;
+ return .5+.5*Math.sin(t*2.3+phase);
+}
 function drawArtTree(t,dot){
  const {x,y,H,R}=scene;
  const style=data.shape;
@@ -3203,7 +3268,7 @@ function drawArtTree(t,dot){
    const seed=geometry[i][4],depth=Math.sin(a);
    const radius=R*b**.84*(.43+.57*seed)*(flowers?1-.18*((b*7)%1):1);
    const px=x+Math.cos(a)*radius,py=y+b*H+depth*radius*.19;
-   const pulse=.5+.5*Math.sin(t*2+i*17);
+   const pulse=lightPulse(t,b,i*17);
    const size=H*(.0015+.0025*pulse)*(1+.35*depth);
    const ink=colors[depth<0?0:seed>.82?2:1];
    if(flowers){
@@ -3260,15 +3325,18 @@ function drawArtTree(t,dot){
    const targetX=x+Math.cos(a)*r;
    const tipLift=silver||gala?H*.036*seed*wave:0;
    const targetY=y+b*H+depth*r*.14-tipLift;
-   const delay=gala?seed:silver?b:1-b;
-   const u=Math.max(0,Math.min(1,(progress-delay*.63)/.37));
-   const flight=1-u*u*(3-2*u);
-   const spin=a+flight*(rose?8:4);
-   const spread=rose?1.75:gala?.19:1.05;
-   const startY=silver?y+H*(.25+.15*Math.sin(spin)+seed*.08):y+H*(gala?.96:1.03)+Math.sin(spin)*R*.12;
-   const px=targetX+(x+Math.cos(spin)*R*spread*seed-targetX)*flight;
-   const py=targetY+(startY-targetY)*flight-Math.sin(flight*Math.PI)*H*(gala?.7:.13);
-   const flash=.5+.5*Math.sin(t*2.3+i*17);
+   let px=targetX,py=targetY;
+   if(progress<1){
+    const delay=gala?seed:silver?b:1-b;
+    const u=Math.max(0,Math.min(1,(progress-delay*.63)/.37));
+    const flight=1-u*u*(3-2*u);
+    const spin=a+flight*(rose?8:4);
+    const spread=rose?1.75:gala?.19:1.05;
+    const startY=silver?y+H*(.25+.15*Math.sin(spin)+seed*.08):y+H*(gala?.96:1.03)+Math.sin(spin)*R*.12;
+    px+=(x+Math.cos(spin)*R*spread*seed-targetX)*flight;
+    py+=(startY-targetY)*flight-Math.sin(flight*Math.PI)*H*(gala?.7:.13);
+   }
+   const flash=lightPulse(t,b,i*17);
    const ink=particleColor||(rose?'#ff9cda':silver||(!gala&&b<.38)?'#93cdff':gala?'#50aa70':'#e9c76a');
    const size=H*(.0008+.0019*flash)*(1+depth*.3);
    ctx.fillStyle=i%6===0?'#fff8eece':ink+(depth<0?'48':'a0');
@@ -3301,17 +3369,14 @@ function drawArtTree(t,dot){
     const py=y+b*H+depth*r*.14+scatter*H*(rose?.012:.002);
     if(rose&&i%4===0)softLight(px,py,H*.036,tint,depth<0?.028:.14);
     const color=particleColor||data.lamp?lampColor:rose?tint:silver||b<.38?'#b3e5ff':tint;
-    const size=H*(rose?.013:.006);
+    const size=H*(rose?.013:.006)*(data.rhythm==='wave'?.76+.76*lightPulse(t,b,0):1);
     dot(px,py,size,color+(depth<0?'04':'0c'));
     dot(px,py,size*.17,depth<0?color+'44':'#fff5eecc');
     if(rose&&i%7===0)softLight(px,py+scatter*size*4,size*1.6,lampColor,.36);
    }
   }
-  if(progress>.86&&!rose){
-   const flare=(progress-.86)/.14*(.8+.2*Math.sin(t*3));
-   sparkle(x,y,H*.105*flare,'#ffffffba');
-   sparkle(x,y,H*.062*flare,'#ffffff');
-  }
+  // Keep the topper silhouette readable. Its glow sits beneath the selected shape.
+  if(progress>.86&&!rose)softLight(x,y,H*.113,tint,(progress-.86)/.14*.56);
   if(gala){
    ctx.globalAlpha*=(Math.max(0,progress-.62)/.38);
    ctx.globalCompositeOperation='source-over';
@@ -3330,7 +3395,7 @@ function drawArtTree(t,dot){
  }
  ctx.restore();
 }
-function draw(ms,snapshot=false){if(!snapshot&&encodeClock!==null){requestAnimationFrame(draw);return}let w=cv.clientWidth,h=cv.clientHeight,d=exportEdge?exportEdge/Math.max(w,h):Math.min(devicePixelRatio||1,1.5);if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);let mobile=w<=720&&h>w*.76,x=w*(mobile?.5:.695),y=h*(mobile?(h<661?.37:.34):.20),H=h*(mobile?(h<661?.39:.43):h<=520?.50:.57)*(data.shape==="wide"?.85:data.shape==="slim"?1.09:1),R=Math.min(w*(mobile?.34:.205),H*.56)*(data.shape==="wide"?1.24:data.shape==="slim"?.76:1),ice=(data.paletteMode==='auto'?defaults[data.shape]:data.theme)==='ice',t=ms/1000;
+function draw(ms,snapshot=false,surface=cv){if(!snapshot&&encodeClock!==null){requestAnimationFrame(draw);return}let w=exportEdge&&clipJob?clipJob.w:cv.clientWidth,h=exportEdge&&clipJob?clipJob.h:cv.clientHeight,d=exportEdge?exportEdge/Math.max(w,h):Math.min(devicePixelRatio||1,1.5);if(surface.width!==Math.round(w*d)||surface.height!==Math.round(h*d)){surface.width=Math.round(w*d);surface.height=Math.round(h*d)}ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);let mobile=w<=720&&h>w*.76,x=w*(mobile?.5:.695),y=h*(mobile?(h<661?.37:.34):.20),H=h*(mobile?(h<661?.39:.43):h<=520?.50:.57)*(data.shape==="wide"?.85:data.shape==="slim"?1.09:1),R=Math.min(w*(mobile?.34:.205),H*.56)*(data.shape==="wide"?1.24:data.shape==="slim"?.76:1),ice=(data.paletteMode==='auto'?defaults[data.shape]:data.theme)==='ice',t=ms/1000;
 if(!exportEdge&&!snapshot&&!document.getElementById("studio").hidden){
  const edge=document.getElementById("studio").getBoundingClientRect().right,space=w-edge;
  x=edge+space*.5;
@@ -3402,16 +3467,30 @@ targets=[];if(blend>.05){ctx.save();ctx.globalAlpha=blend;
  for(let i=0;i<5;i++){if(chosen.includes(i))continue;let a=i*TAU/5+t*.09,px=x+Math.cos(a)*R*.92,py=y+H*.51+Math.sin(a)*H*.33;
  ctx.shadowBlur=18;ctx.shadowColor=tones[i];sparkle(px,py,14+3*Math.sin(t*2+i),tones[i]);ctx.shadowBlur=0;dot(px,py,2,'#fff');targets.push({x:px,y:py,i})}ctx.restore()}
  let age=(ms-flareTime)/1000;if(age>=0&&age<3.3){ctx.save();ctx.globalCompositeOperation='lighter';for(let j=0;j<5;j++){let f=age-j*.32;if(f<0||f>1.9)continue;for(let k=0;k<48;k++){let a=k*golden+j,rr=(1-Math.exp(-2*f))*R*(.34+.38*((k*17)%43)/43),bx=x+Math.sin(j*2.5)*R*.86,by=y+H*(.12+j*.13);ctx.globalAlpha=1-f/1.9;sparkle(bx+rr*Math.cos(a),by+rr*Math.sin(a)+f*f*16,2.5,tones[data.ribbon[j%3]]||tones[j])}}ctx.restore()}
- concertWeather(ms,w,h);drawSky(ms,w,h);paintTrial(ms,w,h);if(handPoint){ctx.strokeStyle='#f6dda1';ctx.beginPath();ctx.arc(handPoint.x,handPoint.y,10,0,TAU);ctx.stroke()}
+ concertWeather(ms,w,h);drawSky(ms,w,h);paintTrial(ms,w,h);if(handPoint&&!exportEdge){ctx.strokeStyle='#f6dda1';ctx.beginPath();ctx.arc(handPoint.x,handPoint.y,10,0,TAU);ctx.stroke()}
  ctx.save();ctx.globalAlpha=(1-blend)*reveal;softLight(star.x,star.y,H*.15,activeScene[2],.65);ctx.translate(star.x,star.y);ctx.shadowColor=activeScene[2];ctx.shadowBlur=opened?32:17;ctx.fillStyle=activeScene[2];ctx.beginPath();
  if(data.topper==='moon'){ctx.arc(0,0,H*.037,.34*Math.PI,1.65*Math.PI);ctx.quadraticCurveTo(-H*.025,0,H*.037*Math.cos(.34*Math.PI),H*.037*Math.sin(.34*Math.PI))}
  else if(data.topper==='heart'){let r=H*.043;ctx.moveTo(0,r*.8);ctx.bezierCurveTo(-r*1.7,-r*.25,-r*.55,-r*1.35,0,-r*.48);ctx.bezierCurveTo(r*.55,-r*1.35,r*1.7,-r*.25,0,r*.8)}
- else for(let i=0;i<10;i++){let a=i*Math.PI/5-Math.PI/2,r=H*(i%2?.016:.04);ctx.lineTo(r*Math.cos(a),r*Math.sin(a))}ctx.closePath();
+ else {
+  const radius=H*.052;
+  for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,r=radius*(i%2?.445:1);ctx.lineTo(r*Math.cos(a),r*Math.sin(a))}
+  const glint=ctx.createLinearGradient(0,-radius,0,radius);
+  glint.addColorStop(0,'#ffffff');glint.addColorStop(.48,activeScene[2]);glint.addColorStop(1,lampColor);
+  ctx.fillStyle=glint;
+ }
+ ctx.closePath();
  if(data.shape==='rose'&&data.topper==='heart'){
   ctx.strokeStyle=activeScene[2];ctx.lineWidth=H*.006;ctx.stroke();
   ctx.strokeStyle='#fffaff';ctx.lineWidth=H*.002;ctx.stroke();
   softLight(0,H*.032,H*.095,activeScene[2],.65);
  }else ctx.fill();
+ if(data.topper==='star'||!data.topper){
+  ctx.shadowBlur=0;ctx.fillStyle='#ffffff9c';
+  for(let i=0;i<5;i++){
+   ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-H*.052);ctx.lineTo(H*.0136,-H*.0187);ctx.fill();
+   ctx.rotate(TAU/5);
+  }
+ }
  ctx.restore();
 if(ms-lit<1800&&lit){for(let i=0;i<70;i++){let f=(ms-lit)/1800,a=i*golden;dot(x+Math.cos(a)*R*f*1.4,y+H*.45+Math.sin(a)*R*f,2*(1-f),'#ffe3a0')}}if(!snapshot)requestAnimationFrame(draw)}requestAnimationFrame(draw);
 function choose(kind){placement=kind;document.body.classList.toggle('placing',Boolean(kind));$('#tray').hidden=!kind;document.querySelectorAll('[data-shape]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.shape===kind)))}
@@ -3419,11 +3498,11 @@ $('#decorate').onclick=()=>{gather();choose('ball');$('#tip').textContent='选�
 $('#finish').onclick=()=>choose(null);document.querySelectorAll('[data-shape]').forEach(btn=>btn.onclick=()=>choose(btn.dataset.shape));
 function showPhoto(i){if(!images.length)return;frameIndex=-1;removeFrame.hidden=false;photoIndex=(i+images.length)%images.length;$('#photoView img').src=data.photos[photoIndex];$('#nextPic').hidden=images.length<2;if(!$('#photoView').open)$('#photoView').showModal()}
 $('#nextPic').onclick=()=>frameIndex>=0?showFrame((frameIndex+1)%puzzleImages.length):showPhoto(photoIndex+1);
-cv.onpointerdown=e=>{drag={x:e.clientX,start:e.clientX,y:e.clientY,moved:false};cv.setPointerCapture(e.pointerId)};
+cv.onpointerdown=e=>{if(clipJob)return;drag={x:e.clientX,start:e.clientX,y:e.clientY,moved:false};cv.setPointerCapture(e.pointerId)};
 cv.onpointermove=e=>{if(trial){steer(e.clientX,e.clientY);return}if(drag){if(Math.hypot(e.clientX-drag.start,e.clientY-drag.y)>6)drag.moved=true;if(drag.moved)angle+=(e.clientX-drag.x)*.009;drag.x=e.clientX}};
 cv.onpointercancel=()=>drag=null;
 cv.onpointerup=e=>{let tap=drag&&!drag.moved;drag=null;if(tap&&scene)tapScene(e.clientX,e.clientY)};
-function tapScene(px,py){if(!scene)return;if(trial){steer(px,py);if(['luna','lantern','orbit','deer','beat','puzzle'].includes(trial.kind))trialMove('pinch',px,py);return}let {x,y,H,R}=scene;
+function tapScene(px,py){if(!scene||clipJob)return;if(trial){steer(px,py);if(['luna','lantern','orbit','deer','beat','puzzle'].includes(trial.kind))trialMove('pinch',px,py);return}let {x,y,H,R}=scene;
  const gift=giftHits.find(box=>Math.hypot(px-box.x,py-box.y)<box.r);if(!placement&&gift){readGift(gift.i);bloom(px,py,lampColor);return}
  if(drafting){placeStar(px,py);return}if(!placement&&skyHit?.some(([x,y])=>Math.hypot(px-x,py-y)<24)){playMeteors();return}
  if(nebulous){let target=targets.find(o=>Math.hypot(px-o.x,py-o.y)<30);if(target)pick(target.i);return}
@@ -3447,9 +3526,21 @@ autoButton.onclick=()=>{data.paletteMode='auto';data.theme='gold';delete data.le
 $('#swatches').append(autoButton);
 for(const [key,pal] of Object.entries({ice:palettes.ice,...palettes})){const b=document.createElement('button');b.dataset.key=key;b.innerHTML='<i></i>'+pal[0];b.firstChild.style.background=pal[1];
  b.onclick=()=>{initialCedar=false;data.paletteMode='manual';data.theme=key;delete data.leaf;delete data.lamp;data.ribbon=[];styleTree();updateQuest()};$('#swatches').append(b)}
-styleTree();
-$('#studioBtn').onclick=()=>{gather();$('#studio').hidden=false;document.body.classList.add('studioOpen');$('#studioNote').textContent='';
- for(const [id,fallback] of Object.entries({shape:'silver',skyStyle:'lanterns',topper:'star',rhythm:'glint',snowAmt:'2'}))$('#'+id).value=data[id]??fallback};
+function syncStudio(){
+ for(const id of ['shape','skyStyle','topper','rhythm','snowAmt']){
+  $('#'+id).value=data[id]??(id==='skyStyle'?'plain':id==='snowAmt'?'1':winterDefaults[id]);
+ }
+ syncEntrance();styleTree();
+}
+$('#resetLook').onclick=()=>{
+ Object.assign(data,winterDefaults);initialCedar=true;
+ delete data.previousTopper;delete data.leaf;delete data.lamp;
+ syncStudio();
+ // Update immediately, without replaying the opening or removing handmade ornaments.
+ entranceStart=performance.now()-8000;finaleDone=true;
+};
+syncStudio();
+$('#studioBtn').onclick=()=>{gather();$('#studio').hidden=false;document.body.classList.add('studioOpen');syncStudio()};
 for(const id of ['shape','skyStyle','topper','rhythm','snowAmt','leaf','lamp'])$('#'+id).oninput=e=>{if(id==='shape'){
  replayEntrance();
  if(e.target.value==='rose'){
@@ -3464,9 +3555,35 @@ if(id==='topper')delete data.previousTopper;
 if(id==='shape'&&initialCedar){data.paletteMode='auto';initialCedar=false}data[id]=e.target.value;syncEntrance();if(id==='lamp'){data.ribbon=[];updateQuest()}styleTree()};
 $('#studioClose').onclick=closeStudio;$('#toHang').onclick=()=>{closeStudio();$('#decorate').click()};
 $('#undoHang').onclick=()=>{$('#tip').textContent=data.ornaments.pop()?'已撤下最后一件':'还没有亲手挂上的饰品'};
-$('#draftSave').onclick=()=>{try{if(location.protocol==='file:'){$('#studioNote').textContent='请用「写贺卡」下载更新后的作品。';return}if(document.getElementById('restoreDraft')&&!confirm('保存会覆盖旧存档，继续吗？'))return;treeStore().setItem(storageKey,JSON.stringify({version:2,tree:data}));$('#studioNote').textContent=previewOnly?'仅在本次预览中保留':'已保存。下次在工坊点「打开本机存档」继续。'}catch{$('#studioNote').textContent='本机存储不可用，请下载分享贺卡。'}};
-function paintCardFrame(out,showTree=true){const w=cv.clientWidth,h=cv.clientHeight;const c=out.getContext('2d'),pal=palettes[data.theme]||palettes.gold;
- c.setTransform(1,0,0,1,0,0);const bg=c.createRadialGradient(out.width*.68,out.height*.58,0,out.width*.68,out.height*.58,out.width*.8);bg.addColorStop(0,activeScene[0]);bg.addColorStop(1,activeScene[1]);c.fillStyle=bg;c.fillRect(0,0,out.width,out.height);if(showTree)c.drawImage(cv,0,0,out.width,out.height);
+$('#draftSave').onclick=()=>{try{if(location.protocol==='file:'){$('#studioNote').textContent='请用「写贺卡」下载更新后的作品。';return}if(document.getElementById('restoreDraft')&&!confirm('保存会覆盖旧存档，继续吗？'))return;treeStore().setItem(storageKey,JSON.stringify({version:2,tree:data}));exposeDraft();$('#studioNote').textContent=previewOnly?'仅在本次预览中保留':'已保存。下次在工坊点「打开本机存档」继续。'}catch{$('#studioNote').textContent='本机存储不可用，请下载分享贺卡。'}};
+// The background and lettering are unchanged across frames in a clip.
+const cardLayers=new WeakMap();
+function renderToCanvas(surface,ms){
+ const visible=ctx;
+ try{
+  ctx=surface.getContext('2d',{willReadFrequently:true});
+  draw(ms,true,surface);
+ }finally{ctx=visible}
+}
+function paintCardFrame(out,source=cv){
+ const w=clipJob?.w||cv.clientWidth,h=clipJob?.h||cv.clientHeight;
+ // The next consumer reads the pixels for PNG / VideoFrame on every frame.
+ const c=out.getContext('2d',{alpha:false,willReadFrequently:true});
+ if(!cardLayers.has(out)){
+  const base=document.createElement('canvas'),letters=document.createElement('canvas');
+  base.width=letters.width=out.width;base.height=letters.height=out.height;
+  const brush=base.getContext('2d',{alpha:false,willReadFrequently:true});
+  const bg=brush.createRadialGradient(out.width*.68,out.height*.58,0,out.width*.68,out.height*.58,out.width*.8);
+  bg.addColorStop(0,activeScene[0]);bg.addColorStop(1,activeScene[1]);
+  brush.fillStyle=bg;brush.fillRect(0,0,out.width,out.height);
+  paintLettering(letters,w,h);
+  cardLayers.set(out,{base,letters});
+ }
+ const {base,letters}=cardLayers.get(out);
+ c.drawImage(base,0,0);c.drawImage(source,0,0,out.width,out.height);c.drawImage(letters,0,0);
+}
+function paintLettering(out,w,h){
+ const c=out.getContext('2d',{willReadFrequently:true});
  c.scale(out.width/w,out.height/h);
  const portrait=w<=720&&h>w*.76;
  const margin=w*.07,limit=w*(portrait?.86:.38);
@@ -3483,7 +3600,7 @@ function paintCardFrame(out,showTree=true){const w=cv.clientWidth,h=cv.clientHei
  c.fillText($('h1').textContent,margin,top+43*gapUnit,limit);
  c.font='italic '+20*gapUnit+'px NoelItalic,serif';
  c.fillText($('.en').textContent,margin,top+88*gapUnit,limit);
- const wish=(data.who?'致 '+data.who+'\n':'')+data.wish;
+ const wish=((data.who?'致 '+data.who+'\n':'')+data.wish).replace(/\n{3,}/g,'\n\n');
  const start=top+126*gapUnit;
  let size=15*gapUnit,lines;
  do{
@@ -3499,93 +3616,189 @@ function paintCardFrame(out,showTree=true){const w=cv.clientWidth,h=cv.clientHei
  }while(true);
  lines.forEach((line,i)=>c.fillText(line,margin,start+i*size*1.32,limit));
  }
-$('#poster').onclick=async()=>{await document.fonts.ready;const out=document.createElement('canvas');const oldEdge=exportEdge;try{exportEdge=Math.max(2048,oldEdge||0);draw(performance.now(),true);out.width=cv.width;out.height=cv.height;paintCardFrame(out)}finally{exportEdge=oldEdge}
- out.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement('a');a.download='我的圣诞树.png';a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)},'image/png')};
-let clipWeather=null;
-let clipURL='';
-$('#clip').onclick=async()=>{await document.fonts.ready;
- const button=$('#clip'),note=$('#studioNote');
- const formats=window.MediaRecorder?['video/mp4;codecs=avc1.420028','video/mp4','video/webm;codecs=vp8','video/webm'].filter(t=>MediaRecorder.isTypeSupported(t)):[];
- const seconds=Number($('#duration').value);
- function record(index){
- const type=formats[index];
- if(!type||!cv.captureStream){note.textContent='当前浏览器无法录视频，请在 Safari 或 Chrome 中打开。';return}
- const out=document.createElement('canvas'),scale=(index?1280:1920)/Math.max(cv.clientWidth,cv.clientHeight);
- out.width=Math.max(2,Math.round(cv.clientWidth*scale/2)*2);out.height=Math.max(2,Math.round(cv.clientHeight*scale/2)*2);
- let media,recorder,timer;
- const cleanup=()=>{clipWeather=null;exportEdge=0;clearInterval(timer);media?.getTracks().forEach(track=>track.stop());button.disabled=false;button.textContent='导出视频'};
+let clipWeather=null,clipJob=null;
+let resultURL='';
+function presentExport(blob,video=false){
+ const holder=$('#exportResult');
+ const ext=video?(blob.type.includes('mp4')?'mp4':'webm'):'png';
+ const link=document.createElement('a');
+ if(resultURL)URL.revokeObjectURL(resultURL);
+ resultURL=URL.createObjectURL(blob);
+ link.href=resultURL;link.download=video?'冬夜来信.'+ext:'我的圣诞树.png';
+ link.id=video?'clipLink':'posterLink';link.target='_blank';link.rel='noopener';
+ link.textContent=video?'保存视频':'保存图片';
+ const preview=document.createElement(video?'video':'img');
+ if(video){preview.controls=true;preview.playsInline=true;preview.muted=true}
+ else preview.alt='圣诞树贺卡预览';
+ preview.src=resultURL;
+ holder.replaceChildren(preview,link);
+ if(window.File&&navigator.canShare&&navigator.share){
+  const file=new File([blob],link.download,{type:blob.type.split(';')[0]});
+  if(navigator.canShare({files:[file]})){
+   const share=document.createElement('button');share.textContent='分享或存到相册';
+   share.onclick=()=>navigator.share({files:[file]}).catch(err=>{
+    if(err.name!=='AbortError')$('#studioNote').textContent='请使用下方保存链接。';
+   });
+   holder.append(share);
+  }
+ }
+ if(!video)link.click();
+ if(!$('#studio').hidden)holder.scrollIntoView({block:'nearest'});
+}
+$('#poster').onclick=async()=>{
+ if(clipJob)return;
+ const button=$('#poster'),note=$('#studioNote');
+ button.disabled=true;
  try{
- paintCardFrame(out);media=out.captureStream(24);recorder=new MediaRecorder(media,{mimeType:type,videoBitsPerSecond:index?5000000:10000000});
- const parts=[];let failed=false;
- recorder.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
- function retry(){
-  if(failed)return;
-  failed=true;cleanup();
-  if(!index){formats.splice(1,0,type)}
-  if(index+1<formats.length)record(index+1);
-  else note.textContent='录制失败，请用 Safari 或 Chrome 打开后重试。';
- }
- recorder.onerror=retry;
- recorder.onstop=()=>{
- if(failed)return;if(!parts.length){retry();return}cleanup();
- if(clipURL)URL.revokeObjectURL(clipURL);
- clipURL=URL.createObjectURL(new Blob(parts,{type:recorder.mimeType}));
- const a=document.createElement('a');a.id='clipLink';a.href=clipURL;a.download='冬夜来信.'+(type.includes('mp4')?'mp4':'webm');a.target='_blank';a.textContent='保存视频';const preview=document.createElement('video');
- preview.controls=true;preview.playsInline=true;preview.src=clipURL;
- note.replaceChildren(preview,a);
- const file=new File(parts,a.download,{type:type.split(';')[0]});
- if(navigator.canShare?.({files:[file]})){
-  const share=document.createElement('button');share.textContent='分享或存到相册';
-  share.onclick=()=>navigator.share({files:[file]}).catch(()=>{});
-  note.append(share);
- }
- };
- if(!document.querySelector('#entrance').hidden){replayEntrance();paintCardFrame(out,false)}
- clipWeather={start:performance.now()+($('#entrance').hidden?0:4200+openingSeconds()*1000)};
- exportEdge=index?1280:1920;recorder.start();button.disabled=true;note.textContent='正在录制树和祝福，请保持页面打开。';
- const end=performance.now()+seconds*1000;button.textContent='录制中 '+seconds+' 秒';
- timer=setInterval(()=>{const left=end-performance.now();if(left<=0){clearInterval(timer);if(recorder.state==='recording')recorder.stop();return}paintCardFrame(out);button.textContent='录制中 '+Math.ceil(left/1000)+' 秒'},1000/24)
- }catch{cleanup();if(!index)formats.splice(1,0,type);record(index+1)}
- }
- if(window.VideoEncoder&&window.VideoFrame&&typeof Mp4Muxer!=='undefined'){
-  let encoder,failed;
-  const fps=30,total=seconds*fps,begin=performance.now();
+  await document.fonts.ready;
+  const out=document.createElement('canvas');
+  const previous={entranceStart,finaleDone,angle,last};
   try{
-   const out=document.createElement('canvas'),scale=1920/Math.max(cv.clientWidth,cv.clientHeight);
-   out.width=2*Math.round(cv.clientWidth*scale/2);out.height=2*Math.round(cv.clientHeight*scale/2);
-   const config={codec:'avc1.420032',width:out.width,height:out.height,bitrate:11000000,framerate:fps,latencyMode:'realtime',avc:{format:'avc'}};
-   button.disabled=true;
-   if(!(await VideoEncoder.isConfigSupported(config)).supported)throw Error('unsupported');
-   const target=new Mp4Muxer.ArrayBufferTarget();
-   const mux=new Mp4Muxer.Muxer({target,video:{codec:'avc',width:out.width,height:out.height,frameRate:fps},fastStart:'in-memory'});
-   encoder=new VideoEncoder({output:(chunk,meta)=>{try{mux.addVideoChunk(chunk,meta)}catch(e){failed=e}},error:e=>failed=e});
-   encoder.configure(config);
-   document.getElementById('poster').disabled=true;exportEdge=1920;encodeClock=begin;last=begin;entranceStart=begin;finaleDone=false;
-   clipWeather={start:begin+($('#entrance').hidden?0:4200+openingSeconds()*1000)};
-   note.textContent='正在逐帧生成高清 MP4，请保持页面打开。';
-   for(let i=0;i<total;i++){
-    if(failed)throw failed;
-    encodeClock=begin+i*1000/fps;
-    draw(encodeClock,true);paintCardFrame(out);
-    const stamp=Math.round(i*1e6/fps);
-    const frame=new VideoFrame(out,{timestamp:stamp,duration:Math.round((i+1)*1e6/fps)-stamp});
-    try{encoder.encode(frame,{keyFrame:i%60===0})}finally{frame.close()}
-    if(encoder.encodeQueueSize>5)await encoder.flush();
-    if(i%3===0){button.textContent=Math.floor(i*100/total)+'%';await new Promise(r=>setTimeout(r,0))}
+   exportEdge=2048;
+   const now=performance.now();
+   entranceStart=Math.min(entranceStart,now-8000);finaleDone=true;
+   const source=document.createElement('canvas');
+   renderToCanvas(source,now);out.width=source.width;out.height=source.height;paintCardFrame(out,source);
+  }finally{
+   exportEdge=0;({entranceStart,finaleDone,angle,last}=previous);
+  }
+  const blob=await new Promise(resolve=>out.toBlob(resolve,'image/png'));
+  if(!blob)throw Error('PNG');
+  note.textContent='图片已生成，可长按预览保存。';
+  presentExport(blob);
+ }catch{note.textContent='图片生成失败，请稍后重试。'}
+ finally{button.disabled=false}
+};
+function clipCanvas(job,edge){
+ const out=document.createElement('canvas'),scale=edge/Math.max(job.w,job.h);
+ out.width=Math.max(2,Math.round(job.w*scale/2)*2);
+ out.height=Math.max(2,Math.round(job.h*scale/2)*2);
+ return out;
+}
+function startMovie(job,edge){
+ const begin=performance.now();
+ exportEdge=edge;last=begin;entranceStart=begin;finaleDone=false;
+ angle=job.angle;blend=0;
+ clipWeather={start:begin+($('#entrance').hidden?0:4200+openingSeconds()*1000)};
+ return begin;
+}
+function showProgress(job,progress){
+ const value=Math.min(99,Math.floor(progress*100));
+ if(job.percent===value||job.cancelled)return;
+ job.percent=value;
+ $('#clip').textContent='取消 '+value+'%';
+}
+async function encodeFrames(job){
+ const fps=30,total=job.seconds*fps,out=clipCanvas(job,1920),source=document.createElement('canvas');
+ const config={codec:'avc1.420032',width:out.width,height:out.height,bitrate:11000000,framerate:fps,latencyMode:'realtime',avc:{format:'avc'}};
+ if(!(await VideoEncoder.isConfigSupported(config)).supported||job.cancelled)return;
+ const target=new Mp4Muxer.ArrayBufferTarget();
+ const mux=new Mp4Muxer.Muxer({target,video:{codec:'avc',width:out.width,height:out.height,frameRate:fps},fastStart:'in-memory'});
+ let failed,produced=0;
+ const encoder=new VideoEncoder({
+  output:(chunk,meta)=>{try{mux.addVideoChunk(chunk,meta);produced++}catch(e){failed=e}},
+  error:e=>failed=e
+ });
+ try{
+  encoder.configure(config);
+  const begin=startMovie(job,1920);
+  let yielded=begin;
+  for(let i=0;i<total;i++){
+   if(job.cancelled)return;
+   if(failed)throw failed;
+   encodeClock=begin+i*1000/fps;
+   renderToCanvas(source,encodeClock);paintCardFrame(out,source);
+   const stamp=Math.round(i*1e6/fps);
+   const frame=new VideoFrame(out,{timestamp:stamp,duration:Math.round((i+1)*1e6/fps)-stamp,alpha:'discard'});
+   try{encoder.encode(frame,{keyFrame:i%60===0})}finally{frame.close()}
+   // Backpressure without repeatedly flushing the codec and forcing extra keyframes.
+   const queued=performance.now();
+   while(encoder.encodeQueueSize>5&&!failed&&!job.cancelled){
+    if(performance.now()-queued>8000)throw Error('Encoder stalled');
+    await new Promise(r=>setTimeout(r,5));
    }
-   await encoder.flush();if(failed)throw failed;mux.finalize();
-   if(clipURL)URL.revokeObjectURL(clipURL);
-   const file=new File([target.buffer],'冬夜来信.mp4',{type:'video/mp4'});
-   clipURL=URL.createObjectURL(file);
-   const a=document.createElement('a'),v=document.createElement('video');
-   a.href=v.src=clipURL;a.id='clipLink';a.download=file.name;a.target='_blank';a.textContent='保存视频';
-   v.playsInline=v.controls=true;note.replaceChildren(v,a);
-   if(navigator.canShare?.({files:[file]})){const share=document.createElement('button');share.textContent='分享或存到相册';share.onclick=()=>navigator.share({files:[file]}).catch(()=>{});note.append(share)}
-   return;
-  }catch(e){console.warn('MP4 fallback',e)}
-  finally{if(encoder&&encoder.state!=='closed')encoder.close();document.getElementById('poster').disabled=false;encodeClock=null;exportEdge=0;clipWeather=null;last=performance.now();button.disabled=false;button.textContent='导出视频'}
+   showProgress(job,i/total);
+   if(performance.now()-yielded>40){await new Promise(r=>setTimeout(r,0));yielded=performance.now()}
+  }
+  await encoder.flush();
+  if(failed||produced!==total)throw failed||Error('Incomplete video');
+  mux.finalize();
+  return new Blob([target.buffer],{type:'video/mp4'});
+ }finally{
+  if(encoder.state!=='closed')encoder.close();
+  encodeClock=null;
  }
- record(0);
+}
+function recordFrames(job,type,edge){
+ return new Promise((resolve,reject)=>{
+  const out=clipCanvas(job,edge),parts=[];
+  let recorder,stream,timer,stopping=false;
+  function finish(error){
+   clearInterval(timer);job.stop=null;
+   stream?.getTracks().forEach(track=>track.stop());
+   if(job.cancelled)resolve();
+   else if(error||!parts.length)reject(error||Error('Empty recording'));
+   else resolve(new Blob(parts,{type:recorder.mimeType||type}));
+  }
+  function stop(){
+   if(stopping)return;
+   stopping=true;clearInterval(timer);
+   if(recorder?.state==='recording')recorder.stop();else finish();
+  }
+  try{
+   const start=startMovie(job,edge);
+   draw(start,true);paintCardFrame(out);
+   stream=out.captureStream(24);
+   recorder=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:edge===1920?10000000:5000000});
+   recorder.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
+   recorder.onerror=e=>{recorder.onstop=null;finish(e.error||Error('Recording failed'))};
+   recorder.onstop=()=>finish();
+   recorder.start();
+   job.stop=stop;
+   timer=setInterval(()=>{
+    const progress=(performance.now()-start)/(job.seconds*1000);
+    if(progress>=1||job.cancelled){stop();return}
+    paintCardFrame(out);showProgress(job,progress);
+   },1000/24);
+  }catch(error){finish(error)}
+ });
+}
+$('#clip').onclick=async()=>{
+ const button=$('#clip'),note=$('#studioNote');
+ if(clipJob){clipJob.cancelled=true;button.textContent='取消中';clipJob.stop?.();return}
+ if($('#poster').disabled)return;
+ const job=clipJob={w:cv.clientWidth,h:cv.clientHeight,seconds:Number($('#duration').value),angle,entranceStart,finaleDone};
+ const controls=Array.from(document.querySelectorAll('#studio button:not(#clip),#studio input,#studio select')).filter(el=>!el.disabled);
+ controls.forEach(el=>el.disabled=true);
+ $('#studio').classList.add('exporting');
+ note.textContent='正在生成视频，请保持页面打开。';
+ showProgress(job,0);
+ try{
+  await document.fonts.ready;
+  let output;
+  if(window.VideoEncoder&&window.VideoFrame&&typeof Mp4Muxer!=='undefined'){
+   try{output=await encodeFrames(job)}catch(err){console.warn('MP4 fallback',err)}
+  }
+  if(!output&&!job.cancelled&&window.MediaRecorder&&cv.captureStream){
+   const formats=['video/mp4;codecs=avc1.420028','video/mp4','video/webm;codecs=vp8','video/webm'].filter(t=>MediaRecorder.isTypeSupported(t));
+   if(formats.length)formats.unshift(formats[0]);
+   for(const [i,type] of formats.entries()){
+    if(job.cancelled)break;
+    try{output=await recordFrames(job,type,i?1280:1920);break}catch{}
+   }
+  }
+  if(job.cancelled)note.textContent='已取消导出。';
+  else if(output?.size){
+   note.textContent='视频已生成 · '+job.seconds+' 秒';
+   presentExport(output,true);
+  }else note.textContent='当前浏览器无法生成视频，请用系统浏览器打开。';
+ }catch{note.textContent='视频导出中断，请重试。'}
+ finally{
+  exportEdge=0;clipWeather=null;encodeClock=null;clipJob=null;
+  angle=job.angle;entranceStart=job.entranceStart;finaleDone=job.finaleDone;last=performance.now();
+  controls.forEach(el=>el.disabled=false);
+  $('#studio').classList.remove('exporting');button.textContent='导出视频';
+ }
 };
 let tracking=false,vision=null,stream=null,attempt=0,starting=false;
 function cameraError(err,phase){
@@ -3621,16 +3834,27 @@ async function buildHands(){
  return await HandLandmarker.createFromOptions({wasmLoaderPath:asset(loader,'text/javascript'),wasmBinaryPath:asset(wasm,'application/wasm')},{baseOptions:{modelAssetBuffer:model},runningMode:'VIDEO',numHands:1})
  }finally{urls.forEach(u=>URL.revokeObjectURL(u))}
  }
- const hosted=location.protocol!=='file:',root=hosted?new URL('./vision/',document.baseURI).href:'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3/';
- if(hosted){
+ // Resolve all four files in parallel. Pass the downloaded buffers to MediaPipe
+ // so its loader won't start a second network request for the same WASM.
+ const root=location.protocol==='file:'?'https://unique-noel.github.io/vision/':new URL('./vision/',document.baseURI).href;
  const simd=WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]));
- const base=root+'wasm/vision_wasm'+(simd?'':'_nosimd')+'_internal';
- for(const ext of ['.js','.wasm'])fetch(base+ext,{cache:'force-cache'}).catch(()=>{});
-}
-const runtime=import(hosted?root+'vision_bundle.mjs':root+'+esm');
- const modelURL=hosted?root+'hand_landmarker.task':'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
- const [lib,buffer]=await Promise.all([runtime,fetch(modelURL,{cache:"force-cache"}).then(r=>{if(!r.ok)throw Error('Hand model unavailable');return r.arrayBuffer()})]);
- return lib.HandLandmarker.createFromOptions(await lib.FilesetResolver.forVisionTasks(root+'wasm'),{baseOptions:{modelAssetBuffer:new Uint8Array(buffer)},runningMode:'VIDEO',numHands:1})
+ const base='wasm/vision_wasm'+(simd?'':'_nosimd')+'_internal';
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),50000);
+ const urls=[];
+ const asset=(bytes,type)=>{const url=URL.createObjectURL(new Blob([bytes],{type}));urls.push(url);return url};
+ const load=async path=>{
+  const response=await fetch(root+path,{cache:'force-cache',signal:controller.signal});
+  if(!response.ok)throw Error('Missing hand asset '+path);
+  return new Uint8Array(await response.arrayBuffer());
+ };
+ try{
+  const [lib,model,loader,wasm]=await Promise.all([import(root+'vision_bundle.mjs'),load('hand_landmarker.task'),load(base+'.js'),load(base+'.wasm')]);
+  const files={wasmLoaderPath:asset(loader,'text/javascript'),wasmBinaryPath:asset(wasm,'application/wasm')};
+  return await lib.HandLandmarker.createFromOptions(files,{baseOptions:{modelAssetBuffer:model},runningMode:'VIDEO',numHands:1});
+ }finally{
+  clearTimeout(timeout);controller.abort();urls.forEach(u=>URL.revokeObjectURL(u));
+ }
 }
 let handReady=null;
 function prepareHands(){
@@ -3639,7 +3863,10 @@ function prepareHands(){
 }
 $('#cam').addEventListener('pointerdown',prepareHands);
 if(bundledPreview||location.protocol!=='file:'){
- const warm=()=>{if(!document.hidden)prepareHands()};
+ const warm=()=>{
+  if(document.hidden){document.addEventListener('visibilitychange',warm,{once:true});return}
+  if(!navigator.connection?.saveData&&!/^(slow-)?2g$/.test(navigator.connection?.effectiveType||''))prepareHands();
+ };
  window.addEventListener('load',()=>{if(window.requestIdleCallback)requestIdleCallback(warm,{timeout:650});else setTimeout(warm,350)},{once:true});
 }
 function stopHands(msg){attempt++;starting=false;$('#monitor').hidden=true;tracking=false;handPoint=null;stream?.getTracks().forEach(t=>t.stop());stream=null;$('#handVideo').srcObject=null;vision=null;$('#cam').textContent='开启手势';$('#message').textContent=msg}
@@ -3659,7 +3886,7 @@ $('#cam').onclick=async()=>{
  if(id!==attempt)return;phase='model';$('#message').textContent='摄像头已打开，正在加载手势模型…';
  const detector=await ready;if(id!==attempt)return;vision=detector;starting=false;$('#poseLabel').textContent='伸出一只手';$('#monitor').hidden=false;tracking=true;btn.textContent='关闭手势';$('#message').textContent='张掌散开 · 指向星星捏合摘取 · 握拳收拢';
  let previous='',candidate='',since=0,lastFrame=-1,lastPalm=null,lastDetect=-100;
- function frame(now){if(!tracking||id!==attempt)return;try{if(encodeClock===null&&now-lastDetect>=55&&video.currentTime!==lastFrame){lastDetect=now;lastFrame=video.currentTime;const lm=vision.detectForVideo(video,now).landmarks[0];
+ function frame(now){if(!tracking||id!==attempt)return;try{if(!exportEdge&&now-lastDetect>=55&&video.currentTime!==lastFrame){lastDetect=now;lastFrame=video.currentTime;const lm=vision.detectForVideo(video,now).landmarks[0];
  if(lm){let dist=(a,b)=>Math.hypot(lm[a].x-lm[b].x,lm[a].y-lm[b].y),size=Math.max(.03,dist(0,9)),extension=[8,12,16,20].reduce((v,i)=>v+dist(0,i),0)/(4*size);
  handPoint={x:(1-lm[8].x)*cv.clientWidth,y:lm[8].y*cv.clientHeight};let pose=extension<1.13?'fist':dist(4,8)/size<.38?'pinch':extension>1.65?'open':'rest';
  if(pose===candidate&&now-since>=75){$('#poseLabel').textContent=({open:'张掌',fist:'握拳',pinch:'捏合',rest:'手已识别'})[pose];
@@ -3667,11 +3894,14 @@ $('#cam').onclick=async()=>{
  lastPalm=lm[9].x;
  if(trial)steer(handPoint.x,handPoint.y);
  if(pose!==candidate){candidate=pose;since=now}
- if(now-since>75&&previous!==pose){previous=pose;if(!document.querySelector('dialog[open]')){if(trial)trialMove(pose,handPoint.x,handPoint.y);else if(placement){if(pose==='pinch')tapScene(handPoint.x,handPoint.y)}else if(drafting){if(pose==='pinch')placeStar(handPoint.x,handPoint.y);if(pose==='fist'&&dots.length>=2)$('#saveStars').click()}else {if(pose==='open')enter();if(pose==='fist')gather();if(pose==='pinch'){if(nebulous){let nearest=targets.slice().sort((a,b)=>Math.hypot(a.x-handPoint.x,a.y-handPoint.y)-Math.hypot(b.x-handPoint.x,b.y-handPoint.y))[0];if(nearest&&Math.hypot(nearest.x-handPoint.x,nearest.y-handPoint.y)<85)pick(nearest.i)}else if(images.length)showPhoto((photoIndex+1)%images.length)}}}}}
+ if(now-since>75&&previous!==pose){previous=pose;if(!document.querySelector('dialog[open]')&&$('#studio').hidden){if(trial)trialMove(pose,handPoint.x,handPoint.y);else if(placement){if(pose==='pinch')tapScene(handPoint.x,handPoint.y)}else if(drafting){if(pose==='pinch')placeStar(handPoint.x,handPoint.y);if(pose==='fist'&&dots.length>=2)$('#saveStars').click()}else {if(pose==='open')enter();if(pose==='fist')gather();if(pose==='pinch'){if(nebulous){let nearest=targets.slice().sort((a,b)=>Math.hypot(a.x-handPoint.x,a.y-handPoint.y)-Math.hypot(b.x-handPoint.x,b.y-handPoint.y))[0];if(nearest&&Math.hypot(nearest.x-handPoint.x,nearest.y-handPoint.y)<85)pick(nearest.i)}else if(images.length)showPhoto((photoIndex+1)%images.length)}}}}}
  else{handPoint=null;lastPalm=null;$('#poseLabel').textContent='伸出一只手';previous='';candidate=''}}requestAnimationFrame(frame)}catch{stopHands('识别中断，可点击摘星')}}
  if(video.readyState>=HTMLMediaElement.HAVE_CURRENT_DATA)frame(performance.now());else requestAnimationFrame(frame)
  }catch(err){if(id===attempt)stopHands(cameraError(err,phase))}finally{clearTimeout(deadline)}
 };
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&(starting||tracking))stopHands('已暂停摄像头，点「开启手势」继续');
+});
 window.addEventListener('pagehide',()=>{stopHands('');const pending=handReady;handReady=null;pending?.then(model=>model.close(),()=>{})});
-$('#send').onclick=()=>{apply();let copy=document.documentElement.cloneNode(true);copy.setAttribute('data-shared-card','');copy.querySelector('#restoreDraft')?.remove();copy.querySelector('#removeFrame')?.remove();copy.querySelector('#photoView img').removeAttribute('src');copy.querySelector('#studioNote').replaceChildren();copy.querySelector('#clip').disabled=false;copy.querySelector('#clip').textContent='导出视频';copy.querySelectorAll('script[data-hand-asset],script[src^="blob:"]').forEach(el=>el.remove());copy.querySelector('#concertActions').hidden=true;copy.querySelector('#musicDock').hidden=true;copy.querySelector('body').classList.remove('listening');copy.querySelector('#trialBar').hidden=true;copy.querySelector('body').classList.remove('hunting');copy.querySelector('#playArea').replaceChildren();copy.querySelector('#presentText').textContent='';copy.querySelector('#giftImage').removeAttribute('src');copy.querySelector('#giftImage').hidden=true;copy.querySelector('#swatches').replaceChildren();copy.querySelector('#studio').hidden=true;copy.querySelector('body').classList.remove('studioOpen');copy.querySelectorAll('dialog').forEach(el=>el.removeAttribute('open'));copy.querySelector('#monitor').hidden=true;copy.querySelector('#cam').textContent='开启手势';copy.querySelector('#cam').disabled=false;copy.querySelector('#message').textContent='';copy.querySelector('#card').textContent=JSON.stringify(data).replace(/</g,'\\u003c');let url=URL.createObjectURL(new Blob(['<!doctype html>'+copy.outerHTML],{type:'text/html;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='冬夜来信.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);$('#status').textContent='把下载的 HTML 贺卡发给朋友，在浏览器打开即可。'};
+$('#send').onclick=()=>{apply();let copy=document.documentElement.cloneNode(true);copy.setAttribute('data-shared-card','');copy.querySelector('#restoreDraft')?.remove();copy.querySelector('#removeFrame')?.remove();copy.querySelector('#photoView img').removeAttribute('src');copy.querySelector('#studioNote').replaceChildren();copy.querySelector('#exportResult').replaceChildren();copy.querySelector('#clip').disabled=false;copy.querySelector('#clip').textContent='导出视频';copy.querySelectorAll('script[data-hand-asset],script[src^="blob:"]').forEach(el=>el.remove());copy.querySelector('#concertActions').hidden=true;copy.querySelector('#musicDock').hidden=true;copy.querySelector('body').classList.remove('listening');copy.querySelector('#trialBar').hidden=true;copy.querySelector('body').classList.remove('hunting');copy.querySelector('#playArea').replaceChildren();copy.querySelector('#presentText').textContent='';copy.querySelector('#giftImage').removeAttribute('src');copy.querySelector('#giftImage').hidden=true;copy.querySelector('#swatches').replaceChildren();copy.querySelector('#studio').hidden=true;copy.querySelector('body').classList.remove('studioOpen');copy.querySelectorAll('dialog').forEach(el=>el.removeAttribute('open'));copy.querySelector('#monitor').hidden=true;copy.querySelector('#cam').textContent='开启手势';copy.querySelector('#cam').disabled=false;copy.querySelector('#message').textContent='';copy.querySelector('#card').textContent=JSON.stringify(data).replace(/</g,'\\u003c');let url=URL.createObjectURL(new Blob(['<!doctype html>'+copy.outerHTML],{type:'text/html;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='冬夜来信.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);$('#status').textContent='把下载的 HTML 贺卡发给朋友，在浏览器打开即可。'};
 </script></html>
